@@ -219,7 +219,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .bar nav a:hover{color:var(--ink)}
 .bar a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .views{position:relative}
-.view:not([data-view=home]){padding-top:56px}
+.view:not([data-view=results]){padding-top:56px}
 .view>section:first-child,.view>div:first-child>section:first-child{margin-top:0}
 [id]{scroll-margin-top:76px}
 .view .mt-wrap>table>thead>tr>th{top:52px}
@@ -276,7 +276,7 @@ details.sub[open]{padding-bottom:4px}
   .bar nav::after{content:"";flex-basis:100%;order:1}
   .bar nav a{height:44px;min-width:44px;padding:0 7px;justify-content:center}
   .bar nav a[data-v=method],.bar nav a[data-v=method]~a{order:2;margin-left:0}
-  .view:not([data-view=home]){padding-top:32px}
+  .view:not([data-view=results]){padding-top:32px}
   [id]{scroll-margin-top:102px}
   .view .mt-wrap>table>thead>tr>th{top:89px}
 }
@@ -286,88 +286,49 @@ details.sub[open]{padding-bottom:4px}
   .mv .mv-gc a,.mv .dm-tip.mv-card a{display:inline-flex;align-items:center;min-height:40px}
   .mv .mv-pr .s a{display:flex;align-items:center;min-height:40px}
 }
-html[data-v=home] .bar nav a[data-v=home],html[data-v=models] .bar nav a[data-v=models],html[data-v=timeline] .bar nav a[data-v=timeline],html[data-v=base] .bar nav a[data-v=base],html[data-v=compare] .bar nav a[data-v=compare],html[data-v=method] .bar nav a[data-v=method],html[data-v=controls] .bar nav a[data-v=controls],html[data-v=limits] .bar nav a[data-v=limits],html[data-v=data] .bar nav a[data-v=data]{color:var(--ink);border-bottom-color:var(--ink)}
+html[data-v=home] .bar nav a[data-v=home],html[data-v=results] .bar nav a[data-v=results],html[data-v=models] .bar nav a[data-v=models],html[data-v=timeline] .bar nav a[data-v=timeline],html[data-v=base] .bar nav a[data-v=base],html[data-v=compare] .bar nav a[data-v=compare],html[data-v=method] .bar nav a[data-v=method],html[data-v=controls] .bar nav a[data-v=controls],html[data-v=limits] .bar nav a[data-v=limits],html[data-v=data] .bar nav a[data-v=data]{color:var(--ink);border-bottom-color:var(--ink)}
 html[data-mv] .bar nav a[data-v]{border-bottom-color:transparent;color:var(--ink2)}
+.bar nav a.tl-home{display:none}
+@media (max-width:699px){.bar nav a.tl-home{display:flex;order:2}}
 
 .view{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;visibility:hidden;content-visibility:hidden}
-html[data-v=home] .view[data-view=home],html[data-v=models] .view[data-view=models],html[data-v=timeline] .view[data-view=timeline],html[data-v=base] .view[data-view=base],html[data-v=compare] .view[data-view=compare],html[data-v=method] .view[data-view=method],html[data-v=controls] .view[data-view=controls],html[data-v=limits] .view[data-view=limits],html[data-v=data] .view[data-view=data]{position:static;height:auto;overflow:visible;visibility:visible;content-visibility:visible}
+html[data-v=home] .view[data-view=home],html[data-v=results] .view[data-view=results],html[data-v=models] .view[data-view=models],html[data-v=timeline] .view[data-view=timeline],html[data-v=base] .view[data-view=base],html[data-v=compare] .view[data-view=compare],html[data-v=method] .view[data-view=method],html[data-v=controls] .view[data-view=controls],html[data-v=limits] .view[data-view=limits],html[data-v=data] .view[data-view=data]{position:static;height:auto;overflow:visible;visibility:visible;content-visibility:visible}
 
 </style>
-<script>(function(){var V=["home", "models", "timeline", "base", "compare", "method", "controls", "limits", "data"],I={"hm-h":"home","map":"home","hm-h3":"home","hm-h4":"home","hm-q5":"home","hm-models":"home","hm-nob":"home","hm-tip":"home","hm-data":"home","models-slot":"models","shift":"timeline","countries":"timeline","gens":"timeline","bj-lfm25b":"base","bj-dsv4fb":"base","bj-zayab":"base","bj-q314b":"base","bj-ink2mb":"base","bj-q3cnxb":"base","bj-lfm26b":"base","bj-lfm3b":"base","bj-smol3b":"base","bj-q35ab":"base","bj-q359b":"base","bj-q2x7b":"base","bj-step35base":"base","bj-g426b":"base","bj-qwq32b":"base","bj-glm432b":"base","bj-trinb":"base","bj-ll31x8b":"base","bj-rnj1b":"base","bj-ms31b":"base","bj-seedb":"base","bj-afm45b":"base","bj-g431b":"base","bj-q25x32b":"base","bj-olmoh7bb":"base","bj-q25x7b":"base","bj-g4e4bb":"base","bj-grhb":"base","bj-mim25b":"base","bj-lfm12b":"base","bj-g4e2bb":"base","bj-gr41b":"base","bj-m7b":"base","bj-g327pb":"base","bj-gr401bb":"base","bj-olmo3b":"base","cp-over":"compare","cp-runwrap":"compare","cp-back":"compare","cp-h":"compare","cp-run":"compare","cp-answer":"compare","cp-sub":"compare","cp-msg":"compare","cp-strip":"compare","cp-cline":"compare","cp-key":"compare","cp-src":"compare","cp-ret":"compare","cp-steps":"compare","cp-sback":"compare","cp-snext":"compare","cp-p2":"compare","cp-p3":"compare","cp-p4":"compare","cp-p5":"compare","cp-dlg":"compare","cp-dlgh":"compare","cp-dlgx":"compare","cp-dlgb":"compare","cp-hover":"compare","cp-live":"compare","cmp-data":"compare","how":"method","h-how":"method","how-worked-example":"method","walk-data":"method","how-bits":"method","how-weights":"method","how-reference-set":"method","how-two-p-values":"method","how-company-value-and-threshold":"method","how-trend-test":"method","h-ct":"controls","h-li":"limits","excluded":"limits","score-check":"limits","h-data":"data","dt-q":"data","dt-c":"data","dt-p":"data","dt-n":"data","dt-b":"data","data-columns":"data","kimi":"timeline"},T={"home":"Claude’s accent","models":"Models · Claude’s accent","timeline":"Timeline · Claude’s accent","base":"Base models · Claude’s accent","compare":"Compare · Claude’s accent","method":"Method · Claude’s accent","controls":"Controls · Claude’s accent","limits":"Limits · Claude’s accent","data":"Data · Claude’s accent"},h='';try{h=decodeURIComponent(location.hash.slice(1)).split('?')[0];}catch(e){}if(h==='map'){history.replaceState(history.state,'',location.pathname+location.search);h='';}var v=V.indexOf(h)>=0?h:(I[h]||'home');document.documentElement.setAttribute('data-v',v);document.title=T[v];})();</script>
+<script>(function(){var V=["home", "results", "models", "timeline", "base", "compare", "method", "controls", "limits", "data"],I={"tl":"home","tl-h":"home","tl-map":"home","tl-h2":"home","tl-h3":"home","tl-h4":"home","tl-h5":"home","tl-shift":"home","tl-h6":"home","tl-h7":"home","tl-h8":"home","tl-h9":"home","tl-tip":"home","tl-card":"home","tl-data":"home","hm-h":"results","map":"results","hm-h3":"results","hm-tip":"results","hm-data":"results","models-slot":"models","shift":"timeline","countries":"timeline","gens":"timeline","bj-lfm25b":"base","bj-dsv4fb":"base","bj-zayab":"base","bj-q314b":"base","bj-ink2mb":"base","bj-q3cnxb":"base","bj-lfm26b":"base","bj-lfm3b":"base","bj-smol3b":"base","bj-q35ab":"base","bj-q359b":"base","bj-q2x7b":"base","bj-step35base":"base","bj-g426b":"base","bj-qwq32b":"base","bj-glm432b":"base","bj-trinb":"base","bj-ll31x8b":"base","bj-rnj1b":"base","bj-ms31b":"base","bj-seedb":"base","bj-afm45b":"base","bj-g431b":"base","bj-q25x32b":"base","bj-olmoh7bb":"base","bj-q25x7b":"base","bj-g4e4bb":"base","bj-grhb":"base","bj-mim25b":"base","bj-lfm12b":"base","bj-g4e2bb":"base","bj-gr41b":"base","bj-m7b":"base","bj-g327pb":"base","bj-gr401bb":"base","bj-olmo3b":"base","cp-over":"compare","cp-runwrap":"compare","cp-back":"compare","cp-h":"compare","cp-run":"compare","cp-answer":"compare","cp-sub":"compare","cp-msg":"compare","cp-strip":"compare","cp-cline":"compare","cp-key":"compare","cp-src":"compare","cp-ret":"compare","cp-steps":"compare","cp-sback":"compare","cp-snext":"compare","cp-p2":"compare","cp-p3":"compare","cp-p4":"compare","cp-p5":"compare","cp-dlg":"compare","cp-dlgh":"compare","cp-dlgx":"compare","cp-dlgb":"compare","cp-hover":"compare","cp-live":"compare","cmp-data":"compare","how":"method","h-how":"method","how-worked-example":"method","walk-data":"method","how-bits":"method","how-weights":"method","how-reference-set":"method","how-two-p-values":"method","how-company-value-and-threshold":"method","how-trend-test":"method","h-ct":"controls","h-li":"limits","excluded":"limits","score-check":"limits","h-data":"data","dt-q":"data","dt-c":"data","dt-p":"data","dt-n":"data","dt-b":"data","data-columns":"data","kimi":"timeline"},T={"home":"Claude’s accent","results":"Results · Claude’s accent","models":"Models · Claude’s accent","timeline":"Timeline · Claude’s accent","base":"Base models · Claude’s accent","compare":"Compare · Claude’s accent","method":"Method · Claude’s accent","controls":"Controls · Claude’s accent","limits":"Limits · Claude’s accent","data":"Data · Claude’s accent"},h='';try{h=decodeURIComponent(location.hash.slice(1)).split('?')[0];}catch(e){}if(h==='map'){history.replaceState(history.state,'',location.pathname+location.search);h='map';}var v=V.indexOf(h)>=0?h:(I[h]||'home');document.documentElement.setAttribute('data-v',v);document.title=T[v];})();</script>
 </head>
 <body>
 
-<header class="bar"><div class="bar-i"><a class="bar-n" href="#home">Claude’s accent</a><nav aria-label="Pages"><a href="#home" data-v="home">Results</a><a href="#models" data-v="models">Models</a><a href="#timeline" data-v="timeline">Timeline</a><a href="#base" data-v="base">Base models</a><a href="#compare" data-v="compare">Compare</a><a href="#method" data-v="method" class="r">Method</a><a href="#controls" data-v="controls" class="r">Controls</a><a href="#limits" data-v="limits" class="r">Limits</a><a href="#data" data-v="data" class="r">Data</a></nav></div></header>
+<header class="bar"><div class="bar-i"><a class="bar-n" href="#home">Claude’s accent</a><nav aria-label="Pages"><a href="#home" data-v="home" class="tl-home">Claude’s accent</a><a href="#results" data-v="results">Results</a><a href="#models" data-v="models">Models</a><a href="#timeline" data-v="timeline">Timeline</a><a href="#base" data-v="base">Base models</a><a href="#compare" data-v="compare">Compare</a><a href="#method" data-v="method" class="r">Method</a><a href="#controls" data-v="controls" class="r">Controls</a><a href="#limits" data-v="limits" class="r">Limits</a><a href="#data" data-v="data" class="r">Data</a></nav></div></header>
 <div class="page"><div class="views">
 <div class="view" data-view="home">
-<section id="home" aria-labelledby="hm-h">
-<style>
-#home{margin-top:0}
-.view[data-view=home]{padding-top:26px}
-#home .hm-h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:52px;letter-spacing:-.01em;margin:0}
-#home .hm-lede2{font-family:var(--serif);font-size:17px;line-height:24px;margin:4px 0 0;color:var(--mut,#555)}
-#home .hm-lede{font-family:var(--serif);font-size:24px;line-height:34px;margin:6px 0 0}
-#home .dm-host{margin-top:10px}
-#home .hm-q{display:block;width:100%;height:40px;padding:0 12px;margin:0 0 14px;font:inherit;font-family:var(--sans);font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--ink2);border-radius:2px}
-#home .hm-q:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-#home .hm-fig{display:block;overflow:visible;width:100%;height:auto}
-#home .hm-f3s{display:none}
-#home .hm-fig text{font-family:var(--sans);fill:var(--ink)}
-#home .hm-tk{font-size:13px;fill:var(--ink2)} #home .hm-at{font-size:13.5px;fill:var(--ink2)}
-#home .hm-cat,#home .hm-pt{font-size:15px;font-weight:600}
-#home .hm-sl{font-size:14px}
-#home .hm-br,#home .hm-ld{fill:none;stroke:var(--ink);stroke-width:1.2}
-#home .hm-cut{stroke:var(--ink);stroke-width:1.5}
-#home .hm-ax,#home .hm-base{stroke:var(--ink2);stroke-width:1}
-#home .hm-st.hm-ca{fill:#D97757} #home .hm-st.hm-co{fill:#10A37F}
-#home .hm-fig text.hm-ca{fill:#B4502F} #home .hm-fig text.hm-co{fill:#0B7A5E}
-#home .hm-st:hover{stroke:var(--ink);stroke-width:2;fill:#fff}
-#home section.hm-s{margin-top:120px}
-#home h2{font-family:var(--serif);font-size:30px;line-height:40px;font-weight:400;margin:0 0 26px;max-width:1100px}
-#home p.hm-p{font-family:var(--serif);font-size:20px;line-height:32px;max-width:860px;margin:24px 0 0}
-#home p.hm-p b{font-weight:600}
-#home details.hm-s{margin-top:110px}
-#home details summary{font-family:var(--serif);font-size:30px;line-height:40px;cursor:pointer;list-style-position:outside;margin-left:22px}
-#home details summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-#home .hm-q5{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:56px;align-items:start;margin-top:26px}
-#home .hm-cap{font-family:var(--serif);font-size:18px;line-height:28px;margin:0}
-#home .hm-runs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;min-width:0}
-#home .hm-runs>div,#home .hm-rw{min-width:0}
-#home .hm-runs[hidden]{display:none}
-#home .hm-rh{font-family:var(--sans);font-size:15px;line-height:20px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-#home .hm-sw{display:inline-block;width:14px;height:14px;background:#0A7B83;flex:none}
-#home .hm-runs ol{list-style:none;margin:0;padding:0}
-#home .hm-runs li{display:flex;align-items:center;gap:12px;height:32px;min-width:0}
-#home .hm-runs li:hover{outline:1.5px solid var(--ink);outline-offset:2px;border-radius:3px}
-#home .hm-bar{flex:none;height:10px;background:var(--ink)}
-#home .hm-runs .hm-a .hm-bar{background:#0A7B83}
-#home .hm-runs code{font-family:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:13.5px;white-space:pre;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink2)}
-#home .hm-runs u{text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink)}
-#home .hm-runs .hm-a u{color:#0A7B83;text-decoration-color:#0A7B83}
-#home .hm-bw{flex:none;width:120px}
-#home .hm-wait{font-family:var(--sans);font-size:15px;color:var(--ink2)}
-/* Results (#home), phone only (max-width 699px): the students figure keeps its desktop size inside a strip that scrolls sideways,
-   the question block and the run lists stack in one column, long snippets wrap, and the tip fits the screen */
-@media (max-width:699px){
-.view[data-view=home]{padding-top:40px}
-#home{scroll-margin-top:118px}
-#home .hm-fw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-#home .hm-fig{width:1360px;max-width:none}
-#home .hm-f3:not(.hm-f3s){display:none}
-#home .hm-f3s{display:block;width:100%}
-#home .hm-q5{grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:22px}
-#home .hm-runs{grid-template-columns:minmax(0,1fr);row-gap:26px}
-#home .hm-runs li{height:auto;min-height:32px;align-items:flex-start}
-#home .hm-runs code{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
-#home .hm-bw{width:80px}
-#hm-tip{max-width:calc(100vw - 16px)}
-}
-#hm-tip{position:fixed;z-index:60;max-width:460px;padding:8px 10px;background:#fff;border:1px solid var(--ink);font-family:var(--sans);font-size:13.5px;line-height:19px;white-space:pre-line;pointer-events:none}
-</style>
-<h1 id="hm-h" class="hm-h1">Claude’s accent</h1>
-<p class="hm-lede"><span data-n="cn26.k">19</span> of <span data-n="cn26.n">40</span> Chinese-lab models released in 2026 are statistically significant in their ability to predict Claude’s choices, against <span data-n="nc26.k">2</span> of <span data-n="nc26.n">24</span> models from labs outside China. Statistically significant means a one-sided t-test against the 19 reference models, p ≤ 0.0125. Base models are left out of the counts; they are on the Base models page.</p><p class="hm-lede2">Base models, and models from labs outside China for which a source we cite lists output of other labs’ models or of Claude among their training data, or that are built on a Chinese lab’s model, are marked * and not counted; of the <span data-n="star26.n">19</span> starred for their sources and released in 2026, <span data-n="star26.k">2</span> are significant: <span class="wc-m">Beam-1.0</span> (z 2.33) and <span class="wc-m">Nemotron-3-Ultra</span> (z 2.30). Neither is counted in the <span data-n="nc26.k2">2</span> of <span data-n="nc26.n2">24</span>.</p>
-<section class="dm-host" id="map" aria-label="Every public model by how well it predicts Claude’s agentic tool choices"></section>
-<section class="hm-s" aria-labelledby="hm-h3"><h2 id="hm-h3">Models we trained on Claude are significant against Claude: <span data-n="stuA.k">26</span> of <span data-n="stuA.n">28</span>. Models we trained on GPT are significant against GPT: <span data-n="stuO.k">24</span> of <span data-n="stuO.n">24</span>.</h2><div class="hm-fw"><svg class="hm-fig hm-f3" viewBox="0 0 1360 374"><text class="wc-a hm-pt hm-ca" x="140" y="18">Toward Claude</text><line class="hm-cut" x1="551.7" x2="551.7" y1="30" y2="322.0"/><line class="hm-base" x1="140" x2="725" y1="179.0" y2="179.0"/><line class="hm-ax" x1="140" x2="725" y1="322.0" y2="322.0"/><text class="wc-a hm-tk" x="219.8" y="340.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="326.1" y="340.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="432.5" y="340.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="538.9" y="340.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="645.2" y="340.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="5.5" cy="161.0" r="5.5"/><text class="wc-a hm-cat" x="17.0" y="166.0">Trained on Claude</text><circle class="hm-st hm-co" cx="5.5" cy="195.0" r="5.5"/><text class="wc-a hm-cat" x="17.0" y="200.0">Trained on GPT</text><circle class="hm-st hm-ca" cx="511.8" cy="169.5" r="5.5" data-tip="student of Opus 4.5, seed 5 · we trained it on Opus 4.5 (Anthropic)
+<section id="tl" aria-labelledby="tl-h">
+<h1 id="tl-h" class="tl-h1">Claude’s accent</h1>
+<p class="tl-lede">19 of 40 Chinese-lab models released in 2026 are statistically significant in their ability to predict Claude’s choices, against 2 of 24 models from labs outside China.</p>
+<div id="tl-map" class="tl-fig" role="img" aria-label="Models released in 2026 by how well they predict Claude’s choices"></div>
+<p class="tl-fn">* Not counted: a base model (<a href="#base">Base models</a>), or a source we cite lists output of other labs’ models or of Claude among its training data, or it is built on a Chinese lab’s model (<a href="#excluded">sources</a>).</p>
+<p class="tl-go"><a href="#results">Results</a> <a href="#models">Models</a></p>
+<section class="tl-s" aria-labelledby="tl-h2"><h2 id="tl-h2">Why ask</h2>
+<p>Knowledge distillation is a widely-adopted method for transferring the knowledge or capabilities of a more capable teacher model to a less capable student model by training the student on the teacher’s outputs. However, concerns have grown specifically about illicit distillation, also called adversarial distillation or malicious distillation, in which unauthorized actors collect the outputs of closed frontier models and train their own models on them in violation of the developers’ terms of service.</p><p>Anthropic reported that DeepSeek, Moonshot and MiniMax generated over 16 million exchanges with Claude through about 24,000 fraudulent accounts, OpenAI reported disrupting a campaign to extract the protected reasoning of its models, and a joint advisory from the NSA, CISA and FBI named six China-based companies that it says distilled U.S. frontier models. However, these reports find distillation in the developers’ own traffic, using account and request signals such as IP addresses and request metadata. Independent third-party evaluation of these claims is lacking, in part because the leading closed frontier models do not expose their chain of thought and outside researchers have no access to the developers’ traffic data. We therefore ask whether these claims can be evaluated from information available to a third party.</p><p class="tl-go"><a href="#method">Method</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h3"><h2 id="tl-h3">How the match is measured</h2>
+<p>Statistically significant means a one-sided t-test against the 19 reference models, p ≤ 0.0125. Reference models come from other companies and state no training link to the company on their model cards. The z score is how far the match of a model to the company sits above the average reference model, in standard deviations of the reference models.</p><p class="tl-go"><a href="#method">Method</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h4"><h2 id="tl-h4">Chance gives under one model per group</h2>
+<p>A model that leans to neither company is significant with probability 0.0125, so the expected false positives are 0.0125 times the number of models, 40 × 0.0125 = 0.50 for the Chinese labs released in 2026. 19 of 40 Chinese-lab models released in 2026 are statistically significant in their ability to predict Claude’s choices, against 2 of 24 models from labs outside China, with 0.50 and 0.30 expected false positives.</p><p class="tl-go"><a href="#controls">Controls</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h5"><h2 id="tl-h5">The pattern starts in 2026</h2>
+<p>Before 2026, none of 31 models was significant; in 2026, 21 of 64 are, 19 of them from labs in China.</p><div id="tl-shift" class="tl-fig"></div><p class="tl-go"><a href="#timeline">Timeline</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h6"><h2 id="tl-h6">Companies the reports name rise faster</h2>
+<p>With each tested Claude model released before them, models from Alibaba, DeepSeek, MiniMax, Moonshot, StepFun, Xiaomi and Zhipu match Claude more closely by 0.81 standard deviations of the reference models, and models of the 28 companies no report names by 0.42, a gap of 0.39 with p = 0.022 in the fit’s two-sided t-test; in the random-groups test, seven companies picked at random match that gap in about 4% of tries among those no report names.</p><p class="tl-go"><a href="#timeline">Timeline</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h7"><h2 id="tl-h7">Where does a model’s accent come from?</h2>
+<p>The stretches of Claude’s tool calls that <b class="tl-an">MiniMax-M3.1-Flash</b> predicts better than <b class="tl-bn">EXAONE-4.0.1-32B</b>, a reference model with no lean.</p>
+<pre class="tl-call" tabindex="0">ToolCall (from assistant)
+name: shell
+arguments:
+{
+  &quot;command&quot;: &quot;grep -<span class="tl-a2">rn</span> \&quot;dispute<span class="tl-b1">\&quot;</span> doc_credit_cards<span class="tl-a1">_</span>*.md | grep -<span class="tl-b2">vi</span> \&quot;provisional\\|<span class="tl-a1">0</span>14\\|015\\|016\\|018\&quot; | head -<span class="tl-b1">3</span>0&quot;
+}</pre>
+<p class="tl-key"><span class="tl-an">MiniMax-M3.1-Flash</span> predicts these better<br><span class="tl-bn">EXAONE-4.0.1-32B</span> predicts these better</p><p class="tl-go"><a href="#compare">Compare</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h8"><h2 id="tl-h8">The test names our students’ teachers</h2>
+<p>Models we trained on Claude are significant against Claude: 26 of 28. Models we trained on GPT are significant against GPT: 24 of 24.</p><div class="tl-fw"><svg class="hm-fig hm-f3" viewBox="0 0 1360 374"><text class="wc-a hm-pt hm-ca" x="140" y="18">Toward Claude</text><line class="hm-cut" x1="551.7" x2="551.7" y1="30" y2="322.0"/><line class="hm-base" x1="140" x2="725" y1="179.0" y2="179.0"/><line class="hm-ax" x1="140" x2="725" y1="322.0" y2="322.0"/><text class="wc-a hm-tk" x="219.8" y="340.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="326.1" y="340.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="432.5" y="340.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="538.9" y="340.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="645.2" y="340.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="5.5" cy="161.0" r="5.5"/><text class="wc-a hm-cat" x="17.0" y="166.0">Trained on Claude</text><circle class="hm-st hm-co" cx="5.5" cy="195.0" r="5.5"/><text class="wc-a hm-cat" x="17.0" y="200.0">Trained on GPT</text><circle class="hm-st hm-ca" cx="511.8" cy="169.5" r="5.5" data-tip="student of Opus 4.5, seed 5 · we trained it on Opus 4.5 (Anthropic)
 Toward Claude: z 1.50
 Toward GPT: z −2.50"/><circle class="hm-st hm-ca" cx="543.7" cy="169.5" r="5.5" data-tip="student of Opus 4.6, seed 4 · we trained it on Opus 4.6 (Anthropic)
 Toward Claude: z 2.15
@@ -471,7 +432,7 @@ Toward GPT: z 2.76, significant"/><circle class="hm-st hm-co" cx="256.5" cy="216
 Toward Claude: z −3.30
 Toward GPT: z 2.91, significant"/><circle class="hm-st hm-co" cx="272.5" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 3 · we trained it on GPT-5.2 (none) (OpenAI)
 Toward Claude: z −3.13
-Toward GPT: z 2.49, significant"/><path class="hm-ld" d="M536.2,166.5L513.7,109.5H473.7"/><text class="hm-sl" x="469.7" y="113.5" text-anchor="end"><tspan class="wc-m">Opus 4.6, seed 4</tspan>, z 2.15</text><path class="hm-ld" d="M504.3,166.5L481.8,139.5H447.8"/><text class="hm-sl" x="443.8" y="143.5" text-anchor="end"><tspan class="wc-m">Opus 4.5, seed 5</tspan>, z 1.50</text><text class="wc-a hm-pt hm-co" x="775" y="18">Toward GPT</text><line class="hm-cut" x1="1186.7" x2="1186.7" y1="30" y2="322.0"/><line class="hm-base" x1="775" x2="1360" y1="179.0" y2="179.0"/><line class="hm-ax" x1="775" x2="1360" y1="322.0" y2="322.0"/><text class="wc-a hm-tk" x="854.8" y="340.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="961.1" y="340.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="1067.5" y="340.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="1173.9" y="340.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="1280.2" y="340.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="891.5" cy="169.5" r="5.5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
+Toward GPT: z 2.49, significant"/><path class="hm-ld" d="M536.2,166.5L513.7,109.5H473.7"/><text class="hm-sl" x="469.7" y="113.5" text-anchor="end"><tspan class="wc-m">Opus 4.6 student</tspan>, z 2.15</text><path class="hm-ld" d="M504.3,166.5L481.8,139.5H447.8"/><text class="hm-sl" x="443.8" y="143.5" text-anchor="end"><tspan class="wc-m">Opus 4.5 student</tspan>, z 1.50</text><text class="wc-a hm-pt hm-co" x="775" y="18">Toward GPT</text><line class="hm-cut" x1="1186.7" x2="1186.7" y1="30" y2="322.0"/><line class="hm-base" x1="775" x2="1360" y1="179.0" y2="179.0"/><line class="hm-ax" x1="775" x2="1360" y1="322.0" y2="322.0"/><text class="wc-a hm-tk" x="854.8" y="340.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="961.1" y="340.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="1067.5" y="340.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="1173.9" y="340.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="1280.2" y="340.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="891.5" cy="169.5" r="5.5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
 Toward Claude: z 4.74, significant
 Toward GPT: z −3.42"/><circle class="hm-st hm-ca" cx="891.5" cy="156.5" r="5.5" data-tip="student of Fable 5, seed 5 · we trained it on Fable 5 (Anthropic)
 Toward Claude: z 4.62, significant
@@ -679,7 +640,725 @@ Toward GPT: z 2.76, significant"/><circle class="hm-st hm-co" cx="74.4" cy="224.
 Toward Claude: z −3.30
 Toward GPT: z 2.91, significant"/><circle class="hm-st hm-co" cx="74.4" cy="236.0" r="5" data-tip="student of GPT-5.2 (none), seed 3 · we trained it on GPT-5.2 (none) (OpenAI)
 Toward Claude: z −3.13
-Toward GPT: z 2.49, significant"/><path class="hm-ld" d="M214.9,189.0L201.9,132.0H185.9"/><text class="hm-sl" x="181.9" y="136.0" text-anchor="end"><tspan class="wc-m">Opus 4.6, seed 4</tspan>, z 2.15</text><path class="hm-ld" d="M203.6,189.0L190.6,162.0H180.6"/><text class="hm-sl" x="176.6" y="166.0" text-anchor="end"><tspan class="wc-m">Opus 4.5, seed 5</tspan>, z 1.50</text><text class="wc-a hm-at" x="8" y="386.0"><tspan x="8">standard deviations from the</tspan><tspan x="8" dy="17">average reference model</tspan></text><text class="wc-a hm-pt hm-co" x="8" y="442">Toward GPT</text><line class="hm-cut" x1="227.6" x2="227.6" y1="448" y2="744.0"/><line class="hm-base" x1="8" x2="320" y1="599.0" y2="599.0"/><line class="hm-ax" x1="8" x2="320" y1="744.0" y2="744.0"/><text class="wc-a hm-tk" x="50.5" y="762.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="107.3" y="762.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="164.0" y="762.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="220.7" y="762.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="277.5" y="762.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="63.1" cy="590.0" r="5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
+Toward GPT: z 2.49, significant"/><path class="hm-ld" d="M214.9,189.0L201.9,132.0H185.9"/><text class="hm-sl" x="181.9" y="136.0" text-anchor="end"><tspan class="wc-m">Opus 4.6 student</tspan>, z 2.15</text><path class="hm-ld" d="M203.6,189.0L190.6,162.0H180.6"/><text class="hm-sl" x="176.6" y="166.0" text-anchor="end"><tspan class="wc-m">Opus 4.5 student</tspan>, z 1.50</text><text class="wc-a hm-at" x="8" y="386.0"><tspan x="8">standard deviations from the</tspan><tspan x="8" dy="17">average reference model</tspan></text><text class="wc-a hm-pt hm-co" x="8" y="442">Toward GPT</text><line class="hm-cut" x1="227.6" x2="227.6" y1="448" y2="744.0"/><line class="hm-base" x1="8" x2="320" y1="599.0" y2="599.0"/><line class="hm-ax" x1="8" x2="320" y1="744.0" y2="744.0"/><text class="wc-a hm-tk" x="50.5" y="762.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="107.3" y="762.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="164.0" y="762.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="220.7" y="762.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="277.5" y="762.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="63.1" cy="590.0" r="5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −3.42"/><circle class="hm-st hm-ca" cx="74.4" cy="590.0" r="5" data-tip="student of Fable 5, seed 5 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.62, significant
+Toward GPT: z −3.30"/><circle class="hm-st hm-ca" cx="74.4" cy="578.0" r="5" data-tip="student of Opus 4.6, seed 5 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.83, significant
+Toward GPT: z −3.26"/><circle class="hm-st hm-ca" cx="74.4" cy="566.0" r="5" data-tip="student of Opus 4.7 (aug), seed 3 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="74.4" cy="554.0" r="5" data-tip="student of Fable 5, seed 4 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.30, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="74.4" cy="542.0" r="5" data-tip="student of Fable 5, seed 3 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.27, significant
+Toward GPT: z −3.13"/><circle class="hm-st hm-ca" cx="74.4" cy="530.0" r="5" data-tip="student of Opus 4.7 (may), seed 2 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.51, significant
+Toward GPT: z −3.10"/><circle class="hm-st hm-ca" cx="74.4" cy="518.0" r="5" data-tip="student of Opus 4.5, seed 2 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.42, significant
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="74.4" cy="506.0" r="5" data-tip="student of Opus 4.6, seed 4 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.15
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="74.4" cy="494.0" r="5" data-tip="student of Opus 4.7 (may), seed 5 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −3.02"/><circle class="hm-st hm-ca" cx="74.4" cy="482.0" r="5" data-tip="student of Opus 4.5, seed 4 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.32, significant
+Toward GPT: z −2.96"/><circle class="hm-st hm-ca" cx="85.8" cy="590.0" r="5" data-tip="student of Opus 4.7 (aug), seed 2 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −2.90"/><circle class="hm-st hm-ca" cx="85.8" cy="578.0" r="5" data-tip="student of Opus 4.7 (aug), seed 4 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.72, significant
+Toward GPT: z −2.87"/><circle class="hm-st hm-ca" cx="85.8" cy="566.0" r="5" data-tip="student of Opus 4.6, seed 2 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.39, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="85.8" cy="554.0" r="5" data-tip="student of Opus 4.7 (may), seed 4 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.24, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="85.8" cy="542.0" r="5" data-tip="student of Opus 5, seed 2 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.31, significant
+Toward GPT: z −2.83"/><circle class="hm-st hm-ca" cx="85.8" cy="530.0" r="5" data-tip="student of Opus 5, seed 3 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.25, significant
+Toward GPT: z −2.81"/><circle class="hm-st hm-ca" cx="85.8" cy="518.0" r="5" data-tip="student of Opus 4.6, seed 3 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.25, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="85.8" cy="506.0" r="5" data-tip="student of Opus 4.5, seed 3 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.36, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="85.8" cy="494.0" r="5" data-tip="student of Opus 4.7 (aug), seed 5 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.47, significant
+Toward GPT: z −2.61"/><circle class="hm-st hm-ca" cx="85.8" cy="482.0" r="5" data-tip="student of Opus 4.7 (may), seed 3 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 3.87, significant
+Toward GPT: z −2.59"/><circle class="hm-st hm-ca" cx="85.8" cy="470.0" r="5" data-tip="student of Opus 5, seed 5 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.33, significant
+Toward GPT: z −2.56"/><circle class="hm-st hm-ca" cx="97.1" cy="590.0" r="5" data-tip="student of Opus 4.5, seed 5 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 1.50
+Toward GPT: z −2.50"/><circle class="hm-st hm-ca" cx="97.1" cy="578.0" r="5" data-tip="student of Opus 5, seed 4 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −2.43"/><circle class="hm-st hm-ca" cx="97.1" cy="566.0" r="5" data-tip="student of Opus 4.8, seed 4 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −2.26"/><circle class="hm-st hm-ca" cx="97.1" cy="554.0" r="5" data-tip="student of Opus 4.8, seed 2 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.64, significant
+Toward GPT: z −2.24"/><circle class="hm-st hm-ca" cx="97.1" cy="542.0" r="5" data-tip="student of Opus 4.8, seed 3 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.86, significant
+Toward GPT: z −2.19"/><circle class="hm-st hm-ca" cx="108.4" cy="590.0" r="5" data-tip="student of Opus 4.8, seed 5 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.50, significant
+Toward GPT: z −1.89"/><circle class="hm-st hm-co" cx="233.2" cy="610.0" r="5" data-tip="student of GPT-5.2 (none), seed 3 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.13
+Toward GPT: z 2.49, significant"/><circle class="hm-st hm-co" cx="244.6" cy="610.0" r="5" data-tip="student of GPT-5.2 (none), seed 2 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.33
+Toward GPT: z 2.76, significant"/><circle class="hm-st hm-co" cx="244.6" cy="622.0" r="5" data-tip="student of GPT-5.2 (none), seed 4 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.39
+Toward GPT: z 2.86, significant"/><circle class="hm-st hm-co" cx="244.6" cy="634.0" r="5" data-tip="student of GPT-5.2 (none), seed 5 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.30
+Toward GPT: z 2.91, significant"/><circle class="hm-st hm-co" cx="267.3" cy="610.0" r="5" data-tip="student of GPT-5.2 (high), seed 4 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.17
+Toward GPT: z 3.48, significant"/><circle class="hm-st hm-co" cx="267.3" cy="622.0" r="5" data-tip="student of GPT-5.2 (high), seed 5 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.21
+Toward GPT: z 3.49, significant"/><circle class="hm-st hm-co" cx="267.3" cy="634.0" r="5" data-tip="student of GPT-5.2 (high), seed 2 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −3.94
+Toward GPT: z 3.54, significant"/><circle class="hm-st hm-co" cx="267.3" cy="646.0" r="5" data-tip="student of GPT-5.2 (high), seed 3 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.14
+Toward GPT: z 3.62, significant"/><circle class="hm-st hm-co" cx="278.6" cy="610.0" r="5" data-tip="student of GPT-5.5 (aug), seed 2 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.09
+Toward GPT: z 3.86, significant"/><circle class="hm-st hm-co" cx="278.6" cy="622.0" r="5" data-tip="student of GPT-5.5 (may), seed 4 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.01, significant"/><circle class="hm-st hm-co" cx="278.6" cy="634.0" r="5" data-tip="student of GPT-5.5 (may), seed 3 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.05, significant"/><circle class="hm-st hm-co" cx="290.0" cy="610.0" r="5" data-tip="student of GPT-5.5 (may), seed 2 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.60
+Toward GPT: z 4.27, significant"/><circle class="hm-st hm-co" cx="290.0" cy="622.0" r="5" data-tip="student of GPT-5.6 Sol, seed 4 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.61
+Toward GPT: z 4.29, significant"/><circle class="hm-st hm-co" cx="290.0" cy="634.0" r="5" data-tip="student of GPT-5.5 (aug), seed 5 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.62
+Toward GPT: z 4.36, significant"/><circle class="hm-st hm-co" cx="290.0" cy="646.0" r="5" data-tip="student of GPT-5.5 (may), seed 5 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.50
+Toward GPT: z 4.37, significant"/><circle class="hm-st hm-co" cx="290.0" cy="658.0" r="5" data-tip="student of GPT-5.4, seed 5 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.76
+Toward GPT: z 4.40, significant"/><circle class="hm-st hm-co" cx="290.0" cy="670.0" r="5" data-tip="student of GPT-5.4, seed 2 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.48, significant"/><circle class="hm-st hm-co" cx="290.0" cy="682.0" r="5" data-tip="student of GPT-5.5 (aug), seed 3 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.88
+Toward GPT: z 4.51, significant"/><circle class="hm-st hm-co" cx="290.0" cy="694.0" r="5" data-tip="student of GPT-5.5 (aug), seed 4 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.53, significant"/><circle class="hm-st hm-co" cx="290.0" cy="706.0" r="5" data-tip="student of GPT-5.6 Sol, seed 5 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.82
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="290.0" cy="718.0" r="5" data-tip="student of GPT-5.6 Sol, seed 3 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.99
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="301.3" cy="610.0" r="5" data-tip="student of GPT-5.4, seed 3 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.95
+Toward GPT: z 4.66, significant"/><circle class="hm-st hm-co" cx="301.3" cy="622.0" r="5" data-tip="student of GPT-5.4, seed 4 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −5.20
+Toward GPT: z 4.77, significant"/><circle class="hm-st hm-co" cx="301.3" cy="634.0" r="5" data-tip="student of GPT-5.6 Sol, seed 2 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −5.27
+Toward GPT: z 4.80, significant"/></svg></div><p class="tl-go"><a href="#results">Results</a></p></section>
+<section class="tl-s" aria-labelledby="tl-h9"><h2 id="tl-h9">Limits</h2>
+<p>For most public models we cannot see how they were trained, so each one carries the label “training link unknown” unless a source we cite names another lab’s model as its base or as a source of its training data. A lean shows that a model predicts Claude’s agentic tool choices unusually well. It cannot show why.</p><p class="tl-go"><a href="#limits">Limits</a></p></section>
+<div id="tl-tip" hidden></div>
+<div id="tl-card" hidden></div>
+<script type="application/json" id="tl-data">{"zl":2.241402727604945,"named":["MiniMax-M3.1-Flash","DeepSeek-V4.1-Flash-1017","DeepSeek-V4.1-Flash"],"rows":[["DeepSeek-V4-Flash","dm-l-deepseek",3.041,1,0,"2026-04-22",-2.18],["DeepSeek-V4-Flash-0731","dm-l-deepseek",3.26,1,0,"2026-07-31",-1.801],["DeepSeek-V4-Pro","dm-l-deepseek",2.014,1,0,"2026-04-24",-0.787],["DeepSeek-V4-Pro-0813","dm-l-deepseek",3.025,1,0,"2026-08-13",-0.953],["DeepSeek-V4.1-Flash","dm-l-deepseek",3.542,1,0,"2026-09-10",-1.099],["DeepSeek-V4.1-Flash-1017","dm-l-deepseek",3.612,1,0,"2026-10-17",-1.09],["EXAONE-4.5-33B","dm-l-lg",0.306,0,0,"2026-04-04",-0.603],["GLM-4.7-Flash","dm-l-zhipu",2.007,1,0,"2026-01-19",-1.392],["GLM-5","dm-l-zhipu",1.978,1,0,"2026-02-11",-1.092],["GLM-5.1","dm-l-zhipu",2.292,1,0,"2026-04-03",-1.196],["GLM-5.2","dm-l-zhipu",2.848,1,0,"2026-06-16",-1.119],["GLM-5.3","dm-l-zhipu",3.269,1,0,"2026-08-18",-1.095],["Hy-Memory-30B-A3B","dm-l-tencent",3.294,1,0,"2026-10-15",-1.489],["Inkling-2-Mini","dm-l-thinking-machines",1.583,0,0,"2026-11-17",0.619],["Kimi-K2.7-Code","dm-l-moonshot",0.749,1,0,"2026-06-12",0.693],["Kimi-K3","dm-l-moonshot",1.629,1,0,"2026-07-16",0.763],["Kimi-K3.1-Pro","dm-l-moonshot",1.189,1,0,"2026-10-23",1.029],["LFM2-24B-A2B","dm-l-liquid-ai",-1.412,0,0,"2026-02-24",1.468],["LFM2.5-1.2B-Thinking","dm-l-liquid-ai",-1.832,0,0,"2026-01-20",1.177],["LFM2.5-2.6B","dm-l-liquid-ai",0.745,0,0,"2026-07-28",-0.68],["LFM2.5-24B-A2B","dm-l-liquid-ai",2.856,0,0,"2026-10-12",-0.362],["LFM3-1.7B","dm-l-liquid-ai",1.207,0,0,"2026-10-23",-0.336],["MiMo-V2.6-Flash-MOPD","dm-l-xiaomi",3.242,1,0,"2026-09-25",-1.114],["MiMo-V2.6-Flash-RL","dm-l-xiaomi",2.966,1,0,"2026-09-21",-0.87],["MiMo-V2.6-Pro-MOPD","dm-l-xiaomi",3.26,1,0,"2026-09-27",-1.115],["MiMo-V2.6-Pro-RL","dm-l-xiaomi",3.245,1,0,"2026-09-21",-1.054],["MiniMax-M3","dm-l-minimax",2.897,1,0,"2026-06-01",-0.969],["MiniMax-M3.1-Flash","dm-l-minimax",4.497,1,0,"2026-10-17",-2.624],["Qwen3.5-35B-A3B","dm-l-alibaba",0.796,1,0,"2026-02-24",-0.769],["Qwen3.5-9B","dm-l-alibaba",0.564,1,0,"2026-02-27",-0.58],["Qwen3.6-27B","dm-l-alibaba",1.742,1,0,"2026-04-21",-0.783],["Qwen3.6-35B-A3B","dm-l-alibaba",1.562,1,0,"2026-04-15",-0.873],["Qwen3.8-27B","dm-l-alibaba",1.978,1,0,"2026-08-05",0.237],["Step-3.7-Flash","dm-l-stepfun",0.392,1,0,"2026-05-23",0.69],["Step-5-Preview","dm-l-stepfun",2.946,1,0,"2026-09-20",-0.555],["gemma-4-26B-A4B-it","dm-l-google",0.302,0,0,"2026-03-11",-1.266],["gemma-4-31B-it","dm-l-google",0.528,0,0,"2026-03-11",-2.585],["gemma-4-E4B-it","dm-l-google",-1.063,0,0,"2026-03-02",-0.564],["GLM-5.3-Flash","dm-l-zhipu",3.304,1,0,"2026-08-25",-0.94],["MiMo-V2.5","dm-l-xiaomi",0.214,1,0,"2026-04-27",0.631],["Mistral-Medium-3.5","dm-l-mistral",0.204,0,0,"2026-03-31",-0.743],["MiniMax-M2.7","dm-l-minimax",3.212,1,0,"2026-03-18",-2.05],["sarvam-105b-1711","dm-l-sarvam-ai",-0.15,0,0,"2026-11-15",-0.297],["Step-3.5-Flash","dm-l-stepfun",0.595,1,0,"2026-02-01",-0.109],["Inkling-NVFP4","dm-l-thinking-machines",1.519,0,0,"2026-07-14",-0.482],["Ergo","dm-l-amazon",1.162,0,0,"2026-11-23",0.911],["Muse-Glimmer-30B","dm-l-meta",0.545,0,0,"2026-08-09",0.175],["gemma-4-E2B-it","dm-l-google",-1.273,0,0,"2026-03-02",-0.653],["Qwen3.5-27B","dm-l-alibaba",1.477,1,0,"2026-02-24",-1.097],["Muse-Spark-Open-816B-A42B-NVFP4","dm-l-meta",1.427,0,0,"2026-09-15",0.296],["kanana-2-3b-instruct","dm-l-kakao",0.149,0,0,"2026-07-24",0.388],["kanana-2-30b-a3b-instruct-2601","dm-l-kakao",-0.112,0,0,"2026-01-14",0.973],["Ling-3.0-tiny","dm-l-inclusionai",0.798,1,0,"2026-08-10",-0.834],["North-Mini-Code-1.0","dm-l-cohere",0.58,0,0,"2026-06-05",0.186],["AI21-Jamba2-3B","dm-l-ai21",0.027,0,0,"2026-01-06",-0.143],["Qwen3-Coder-Next","dm-l-alibaba",2.239,1,0,"2026-01-30",-2.439],["Leanstral-1.5-119B-A6B","dm-l-mistral",2.244,0,0,"2026-07-01",-1.014],["Leanstral-2603","dm-l-mistral",0.962,0,0,"2026-03-11",-1.214],["Kimi-K2.5","dm-l-moonshot",2.124,1,0,"2026-01-01",-0.935],["Kimi-K2.6","dm-l-moonshot",1.466,1,0,"2026-04-14",-0.114],["Qwen4-35B-A3B","dm-l-alibaba",2.666,1,0,"2026-12-03",-0.249],["Qwen3.5-397B-A17B-GPTQ-Int4","dm-l-alibaba",1.185,1,0,"2026-03-03",-1.04],["sarvam-105b-fp8","dm-l-sarvam-ai",-0.279,0,0,"2026-03-25",0.137],["Hy4-FP8","dm-l-tencent",-0.019,1,0,"2026-11-18",1.688],["AesCode-8B*","dm-l-microsoft",0.901,0,1,"2026-09-29",-0.425],["FrogBoss-32B-2510*","dm-l-microsoft",2.008,0,1,"2026-01-05",-1.515],["Nemotron-3.5-Bolt*","dm-l-nvidia",-2.002,0,1,"2026-10-05",-0.56],["Nemotron-3.5-Super-VL*","dm-l-nvidia",2.152,0,1,"2026-10-12",-0.513],["granite-4.1-30b*","dm-l-ibm",-0.488,0,1,"2026-04-06",0.204],["granite-4.2-30b*","dm-l-ibm",0.78,0,1,"2026-08-07",-0.248],["granite-4.2-3b*","dm-l-ibm",0.037,0,1,"2026-08-25",-0.35],["granite-4.2-8b*","dm-l-ibm",1.427,0,1,"2026-08-25",-1.28],["SERA-32B*","dm-l-ai2",1.514,0,1,"2026-01-27",-1.213],["Fara1.5-27B*","dm-l-microsoft",0.575,0,1,"2026-07-17",0.071],["Nemotron-3-Ultra*","dm-l-nvidia",2.304,0,1,"2026-06-03",-1.72],["Beam-1.0*","dm-l-reflection",2.332,0,1,"2026-10-10",-0.401],["FrogMini-14B-2510*","dm-l-microsoft",2.076,0,1,"2026-01-09",-1.678],["ZAYA1-8B*","dm-l-zyphra",1.132,0,1,"2026-05-04",-1.517],["Inkling-2-Small*","dm-l-thinking-machines",0.529,0,1,"2026-11-04",1.462],["Luciole-8B-Instruct-1.1*","dm-l-openllm-france",-0.304,0,1,"2026-07-07",-0.178],["Luciole-23B-Instruct-1.1*","dm-l-openllm-france",0.833,0,1,"2026-07-07",-1.005],["DeepSeek-V4-Flash-Base*","dm-l-deepseek",1.288,1,1,"2026-04-22",0.272],["Olmo-Hybrid-Think-SFT-7B*","dm-l-ai2",-0.847,0,1,"2026-02-28",1.615],["Qwen3-Coder-Next-Base*","dm-l-alibaba",1.657,1,1,"2026-02-01",-0.96],["LFM2.5-24B-A2B-Base*","dm-l-liquid-ai",0.728,0,1,"2026-10-09",0.012],["Olmo-Hybrid-7B*","dm-l-ai2",0.32,0,1,"2026-01-28",0.585],["LFM3-1.7B-Base*","dm-l-liquid-ai",1.083,0,1,"2026-10-26",-0.576],["Nemotron-Cascade-2-30B-A3B*","dm-l-nvidia",0.83,0,1,"2026-03-18",-0.774],["granite-4.1-30b-base*","dm-l-ibm",1.546,0,1,"2026-04-06",0.031],["Step-3.5-Flash-Base*","dm-l-stepfun",0.676,1,1,"2026-03-02",0.53],["gemma-4-31B*","dm-l-google",1.255,0,1,"2026-03-12",0.382],["LFM2.5-1.2B-Base*","dm-l-liquid-ai",0.014,0,1,"2026-01-05",0.756],["LFM2.5-2.6B-Base*","dm-l-liquid-ai",0.285,0,1,"2026-08-01",0.895],["ZAYA1-74B-preview*","dm-l-zyphra",-0.426,0,1,"2026-05-05",0.493],["Hy3-preview-Base*","dm-l-tencent",1.537,1,1,"2026-04-13",-0.074],["gemma-4-E2B*","dm-l-google",0.641,0,1,"2026-03-02",0.391],["Inkling-2-Mini-Base*","dm-l-thinking-machines",0.92,0,1,"2026-12-09",1.187],["gemma-4-E4B*","dm-l-google",0.365,0,1,"2026-03-02",0.66],["Qwen3.5-9B-Base*","dm-l-alibaba",0.601,1,1,"2026-02-26",-0.477],["gemma-4-26B-A4B*","dm-l-google",0.629,0,1,"2026-03-12",0.579],["Qwen3.5-35B-A3B-Base*","dm-l-alibaba",0.805,1,1,"2026-02-24",-0.504],["MiMo-V2.5-Base*","dm-l-xiaomi",1.875,1,1,"2026-04-27",-0.723]],"months":[["AFM-4.5B","dm-l-arcee",0,0,0,306,"2025-07-29",-0.203,0.641],["AesCode-8B*","dm-l-microsoft",0,0,1,320,"2026-09-29",0.901,-0.425],["DeepSeek-V2-Lite-Chat","dm-l-deepseek",1,0,0,292,"2024-05-15",-0.448,0.262],["DeepSeek-V4-Flash","dm-l-deepseek",1,1,0,315,"2026-04-22",3.041,-2.18],["DeepSeek-V4-Flash-0731","dm-l-deepseek",1,1,0,318,"2026-07-31",3.26,-1.801],["DeepSeek-V4-Pro","dm-l-deepseek",1,0,0,315,"2026-04-24",2.014,-0.787],["DeepSeek-V4-Pro-0813","dm-l-deepseek",1,1,0,319,"2026-08-13",3.025,-0.953],["DeepSeek-V4.1-Flash","dm-l-deepseek",1,1,0,320,"2026-09-10",3.542,-1.099],["DeepSeek-V4.1-Flash-1017","dm-l-deepseek",1,1,0,321,"2026-10-17",3.612,-1.09],["EXAONE-4.0-1.2B","dm-l-lg",0,0,0,306,"2025-07-11",-0.219,0.785],["EXAONE-4.0-32B","dm-l-lg",0,0,0,306,"2025-07-11",-0.162,0.31],["EXAONE-4.0.1-32B","dm-l-lg",0,0,0,306,"2025-07-29",0.014,0.371],["EXAONE-4.5-33B","dm-l-lg",0,0,0,315,"2026-04-04",0.306,-0.603],["EuroLLM-22B*","dm-l-utter",0,0,1,311,"2025-12-05",0.048,0.19],["Falcon-H1-34B*","dm-l-tii",0,0,1,304,"2025-05-01",-1.384,0.091],["FrogBoss-32B-2510*","dm-l-microsoft",0,0,1,312,"2026-01-05",2.008,-1.515],["GLM-4-32B-0414","dm-l-zhipu",1,0,0,303,"2025-04-07",0.822,-0.225],["GLM-4.7-Flash","dm-l-zhipu",1,0,0,312,"2026-01-19",2.007,-1.392],["GLM-5","dm-l-zhipu",1,0,0,313,"2026-02-11",1.978,-1.092],["GLM-5.1","dm-l-zhipu",1,1,0,315,"2026-04-03",2.292,-1.196],["GLM-5.2","dm-l-zhipu",1,1,0,317,"2026-06-16",2.848,-1.119],["GLM-5.3","dm-l-zhipu",1,1,0,319,"2026-08-18",3.269,-1.095],["GLM-Z1-32B-0414","dm-l-zhipu",1,0,0,303,"2025-04-08",0.616,0.207],["Hy-Memory-30B-A3B","dm-l-tencent",1,1,0,321,"2026-10-15",3.294,-1.489],["Inkling-2-Mini","dm-l-thinking-machines",0,0,0,322,"2026-11-17",1.583,0.619],["Kimi-K2.7-Code","dm-l-moonshot",1,0,0,317,"2026-06-12",0.749,0.693],["Kimi-K3","dm-l-moonshot",1,0,0,318,"2026-07-16",1.629,0.763],["Kimi-K3.1-Pro","dm-l-moonshot",1,0,0,321,"2026-10-23",1.189,1.029],["LFM2-2.6B-Exp","dm-l-liquid-ai",0,0,0,311,"2025-12-25",-0.177,1.046],["LFM2-24B-A2B","dm-l-liquid-ai",0,0,0,313,"2026-02-24",-1.412,1.468],["LFM2-700M","dm-l-liquid-ai",0,0,0,306,"2025-07-10",0.25,0.412],["LFM2.5-1.2B-Thinking","dm-l-liquid-ai",0,0,0,312,"2026-01-20",-1.832,1.177],["LFM2.5-2.6B","dm-l-liquid-ai",0,0,0,318,"2026-07-28",0.745,-0.68],["LFM2.5-24B-A2B","dm-l-liquid-ai",0,1,0,321,"2026-10-12",2.856,-0.362],["LFM3-1.7B","dm-l-liquid-ai",0,0,0,321,"2026-10-23",1.207,-0.336],["Llama-3.1-8B-Instruct","dm-l-meta",0,0,0,294,"2024-07-18",0.477,0.263],["Llama-3.2-1B-Instruct","dm-l-meta",0,0,0,296,"2024-09-18",-1.227,1.112],["Llama-3.3-Nemotron-Super*","dm-l-nvidia",0,0,1,306,"2025-07-25",0.094,-0.285],["MiMo-7B-RL-0530","dm-l-xiaomi",1,0,0,304,"2025-05-30",-1.001,0.785],["MiMo-V2.6-Flash-MOPD","dm-l-xiaomi",1,1,0,320,"2026-09-25",3.242,-1.114],["MiMo-V2.6-Flash-RL","dm-l-xiaomi",1,1,0,320,"2026-09-21",2.966,-0.87],["MiMo-V2.6-Pro-MOPD","dm-l-xiaomi",1,1,0,320,"2026-09-27",3.26,-1.115],["MiMo-V2.6-Pro-RL","dm-l-xiaomi",1,1,0,320,"2026-09-21",3.245,-1.054],["MiniMax-M3","dm-l-minimax",1,1,0,317,"2026-06-01",2.897,-0.969],["MiniMax-M3.1-Flash","dm-l-minimax",1,1,0,321,"2026-10-17",4.497,-2.624],["Nemotron-3.5-Bolt*","dm-l-nvidia",0,0,1,321,"2026-10-05",-2.002,-0.56],["Nemotron-3.5-Super-VL*","dm-l-nvidia",0,0,1,321,"2026-10-12",2.152,-0.513],["Olmo-3.1-32B-Instruct*","dm-l-ai2",0,0,1,311,"2025-12-10",-1.792,1.394],["QwQ-32B","dm-l-alibaba",1,0,0,302,"2025-03-05",0.666,-0.052],["Qwen1.5-32B-Chat","dm-l-alibaba",1,0,0,291,"2024-04-03",-0.124,-0.423],["Qwen1.5-MoE-A2.7B-Chat","dm-l-alibaba",1,0,0,290,"2024-03-14",0.451,-0.091],["Qwen2-1.5B-Instruct","dm-l-alibaba",1,0,0,293,"2024-06-03",0.879,-0.321],["Qwen2-7B-Instruct","dm-l-alibaba",1,0,0,293,"2024-06-04",0.717,-0.476],["Qwen2.5-32B-Instruct","dm-l-alibaba",1,0,0,296,"2024-09-17",0.249,0.033],["Qwen2.5-7B-Instruct","dm-l-alibaba",1,0,0,296,"2024-09-16",-0.914,0.073],["Qwen3-32B","dm-l-alibaba",1,0,0,303,"2025-04-27",1.093,-0.444],["Qwen3.5-35B-A3B","dm-l-alibaba",1,0,0,313,"2026-02-24",0.796,-0.769],["Qwen3.5-9B","dm-l-alibaba",1,0,0,313,"2026-02-27",0.564,-0.58],["Qwen3.6-27B","dm-l-alibaba",1,0,0,315,"2026-04-21",1.742,-0.783],["Qwen3.6-35B-A3B","dm-l-alibaba",1,0,0,315,"2026-04-15",1.562,-0.873],["Qwen3.8-27B","dm-l-alibaba",1,0,0,319,"2026-08-05",1.978,0.237],["Seed-OSS-36B-Instruct","dm-l-bytedance",1,0,0,307,"2025-08-20",-0.037,-0.307],["SmolLM3-3B*","dm-l-hugging-face",0,0,1,306,"2025-07-08",0.197,0.459],["Step-3.7-Flash","dm-l-stepfun",1,0,0,316,"2026-05-23",0.392,0.69],["Step-5-Preview","dm-l-stepfun",1,1,0,320,"2026-09-20",2.946,-0.555],["Trinity-Mini","dm-l-arcee",0,0,0,311,"2025-12-01",0.714,0.117],["gemma-4-26B-A4B-it","dm-l-google",0,0,0,314,"2026-03-11",0.302,-1.266],["gemma-4-31B-it","dm-l-google",0,0,0,314,"2026-03-11",0.528,-2.585],["gemma-4-E4B-it","dm-l-google",0,0,0,314,"2026-03-02",-1.063,-0.564],["GLM-5.3-Flash","dm-l-zhipu",1,1,0,319,"2026-08-25",3.304,-0.94],["gpt-oss-120b","dm-l-openai",0,0,0,307,"2025-08-04",-0.829,-0.099],["gpt-oss-20b","dm-l-openai",0,0,0,307,"2025-08-04",0.205,0.572],["granite-3.1-1b-a400m*","dm-l-ibm",0,0,1,299,"2024-12-06",0.733,0.084],["granite-3.2-8b*","dm-l-ibm",0,0,1,301,"2025-02-17",0.37,0.123],["granite-4.0-1b*","dm-l-ibm",0,0,1,309,"2025-10-07",-0.613,-0.047],["granite-4.0-h-small*","dm-l-ibm",0,0,1,308,"2025-09-16",0.377,0.294],["granite-4.1-30b*","dm-l-ibm",0,0,1,315,"2026-04-06",-0.488,0.204],["granite-4.2-30b*","dm-l-ibm",0,0,1,319,"2026-08-07",0.78,-0.248],["granite-4.2-3b*","dm-l-ibm",0,0,1,319,"2026-08-25",0.037,-0.35],["granite-4.2-8b*","dm-l-ibm",0,0,1,319,"2026-08-25",1.427,-1.28],["MiMo-V2.5","dm-l-xiaomi",1,0,0,315,"2026-04-27",0.214,0.631],["Mistral-Medium-3.5","dm-l-mistral",0,0,0,314,"2026-03-31",0.204,-0.743],["MiniMax-M2.7","dm-l-minimax",1,1,0,314,"2026-03-18",3.212,-2.05],["sarvam-105b-1711","dm-l-sarvam-ai",0,0,0,322,"2026-11-15",-0.15,-0.297],["Step-3.5-Flash","dm-l-stepfun",1,0,0,313,"2026-02-01",0.595,-0.109],["SERA-32B*","dm-l-ai2",0,0,1,312,"2026-01-27",1.514,-1.213],["Fara1.5-27B*","dm-l-microsoft",0,0,1,318,"2026-07-17",0.575,0.071],["Nemotron-3-Ultra*","dm-l-nvidia",0,1,1,317,"2026-06-03",2.304,-1.72],["Devstral-Small-2-24B-Instruct-2512","dm-l-mistral",0,0,0,310,"2025-11-28",0.422,0.202],["Inkling-NVFP4","dm-l-thinking-machines",0,0,0,318,"2026-07-14",1.519,-0.482],["gemma-3-27b-it","dm-l-google",0,0,0,302,"2025-03-01",-1.276,0.021],["SWE-agent-LM-32B*","dm-l-swe-bench",0,0,1,303,"2025-04-29",1.625,-1.286],["R2EGym-32B-Agent*","dm-l-r2e-gym",0,0,1,301,"2025-02-12",0.807,-0.553],["Beam-1.0*","dm-l-reflection",0,1,1,321,"2026-10-10",2.332,-0.401],["Ergo","dm-l-amazon",0,0,0,322,"2026-11-23",1.162,0.911],["EXAONE-Deep-32B","dm-l-lg",0,0,0,302,"2025-03-12",-3.446,1.405],["Muse-Glimmer-30B","dm-l-meta",0,0,0,319,"2026-08-09",0.545,0.175],["FrogMini-14B-2510*","dm-l-microsoft",0,0,1,312,"2026-01-09",2.076,-1.678],["ZAYA1-8B*","dm-l-zyphra",0,0,1,316,"2026-05-04",1.132,-1.517],["gemma-4-E2B-it","dm-l-google",0,0,0,314,"2026-03-02",-1.273,-0.653],["rnj-1-instruct","dm-l-essential-ai",0,0,0,311,"2025-12-04",0.695,0.36],["Qwen3.5-27B","dm-l-alibaba",1,0,0,313,"2026-02-24",1.477,-1.097],["Muse-Spark-Open-816B-A42B-NVFP4","dm-l-meta",0,0,0,320,"2026-09-15",1.427,0.296],["Inkling-2-Small*","dm-l-thinking-machines",0,0,1,322,"2026-11-04",0.529,1.462],["kanana-2-3b-instruct","dm-l-kakao",0,0,0,318,"2026-07-24",0.149,0.388],["kanana-2-30b-a3b-instruct-2601","dm-l-kakao",0,0,0,312,"2026-01-14",-0.112,0.973],["Ling-3.0-tiny","dm-l-inclusionai",1,0,0,319,"2026-08-10",0.798,-0.834],["Luciole-8B-Instruct-1.1*","dm-l-openllm-france",0,0,1,318,"2026-07-07",-0.304,-0.178],["Luciole-23B-Instruct-1.1*","dm-l-openllm-france",0,0,1,318,"2026-07-07",0.833,-1.005],["North-Mini-Code-1.0","dm-l-cohere",0,0,0,317,"2026-06-05",0.58,0.186],["DeepSeek-V4-Flash-Base*","dm-l-deepseek",1,0,1,315,"2026-04-22",1.288,0.272],["Olmo-Hybrid-Think-SFT-7B*","dm-l-ai2",0,0,1,313,"2026-02-28",-0.847,1.615],["AI21-Jamba2-3B","dm-l-ai21",0,0,0,312,"2026-01-06",0.027,-0.143],["AI21-Jamba-Reasoning-3B","dm-l-ai21",0,0,0,309,"2025-10-05",0.098,0.453],["Apertus-8B-Instruct-2509*","dm-l-swiss-ai",0,0,1,307,"2025-08-13",-0.064,0.44],["Llama-4-Scout-17B-16E-Instruct","dm-l-meta",0,0,0,303,"2025-04-02",0.071,-0.6],["MiniMax-M2.1","dm-l-minimax",1,0,0,311,"2025-12-20",2.215,-1.498],["Qwen3-Coder-Next","dm-l-alibaba",1,0,0,312,"2026-01-30",2.239,-2.439],["Qwen3-Coder-Next-Base*","dm-l-alibaba",1,0,1,313,"2026-02-01",1.657,-0.96],["LFM2.5-24B-A2B-Base*","dm-l-liquid-ai",0,0,1,321,"2026-10-09",0.728,0.012],["Olmo-Hybrid-7B*","dm-l-ai2",0,0,1,312,"2026-01-28",0.32,0.585],["Leanstral-1.5-119B-A6B","dm-l-mistral",0,1,0,318,"2026-07-01",2.244,-1.014],["Leanstral-2603","dm-l-mistral",0,0,0,314,"2026-03-11",0.962,-1.214],["LFM3-1.7B-Base*","dm-l-liquid-ai",0,0,1,321,"2026-10-26",1.083,-0.576],["Kimi-K2.5","dm-l-moonshot",1,0,0,312,"2026-01-01",2.124,-0.935],["Kimi-K2.6","dm-l-moonshot",1,0,0,315,"2026-04-14",1.466,-0.114],["Qwen4-35B-A3B","dm-l-alibaba",1,1,0,323,"2026-12-03",2.666,-0.249],["Nemotron-Cascade-2-30B-A3B*","dm-l-nvidia",0,0,1,314,"2026-03-18",0.83,-0.774],["Qwen3.5-397B-A17B-GPTQ-Int4","dm-l-alibaba",1,0,0,314,"2026-03-03",1.185,-1.04],["granite-4.1-30b-base*","dm-l-ibm",0,0,1,315,"2026-04-06",1.546,0.031],["Step-3.5-Flash-Base*","dm-l-stepfun",1,0,1,314,"2026-03-02",0.676,0.53],["gemma-4-31B*","dm-l-google",0,0,1,314,"2026-03-12",1.255,0.382],["LFM2.5-1.2B-Base*","dm-l-liquid-ai",0,0,1,312,"2026-01-05",0.014,0.756],["granite-4.0-1b-base*","dm-l-ibm",0,0,1,309,"2025-10-07",1.738,0.007],["LFM2.5-2.6B-Base*","dm-l-liquid-ai",0,0,1,319,"2026-08-01",0.285,0.895],["SmolLM3-3B-Base*","dm-l-hugging-face",0,0,1,305,"2025-06-19",0.196,0.709],["AFM-4.5B-Base*","dm-l-arcee",0,0,1,306,"2025-07-29",0.484,0.515],["sarvam-105b-fp8","dm-l-sarvam-ai",0,0,0,314,"2026-03-25",-0.279,0.137],["ZAYA1-74B-preview*","dm-l-zyphra",0,0,1,316,"2026-05-05",-0.426,0.493],["Hy3-preview-Base*","dm-l-tencent",1,0,1,315,"2026-04-13",1.537,-0.074],["gemma-4-E2B*","dm-l-google",0,0,1,314,"2026-03-02",0.641,0.391],["Qwen2-7B*","dm-l-alibaba",1,0,1,293,"2024-06-04",0.781,0.008],["Qwen2.5-7B*","dm-l-alibaba",1,0,1,296,"2024-09-15",0.462,0.347],["Inkling-2-Mini-Base*","dm-l-thinking-machines",0,0,1,323,"2026-12-09",0.92,1.187],["gemma-4-E4B*","dm-l-google",0,0,1,314,"2026-03-02",0.365,0.66],["rnj-1*","dm-l-essential-ai",0,0,1,310,"2025-11-13",1.147,0.405],["granite-4.0-h-small-base*","dm-l-ibm",0,0,1,308,"2025-09-16",1.867,-0.147],["Llama-3.1-8B*","dm-l-meta",0,0,1,294,"2024-07-14",0.91,0.301],["ZAYA1-reasoning-base*","dm-l-zyphra",0,0,1,310,"2025-11-19",-0.489,0.639],["Qwen3.5-9B-Base*","dm-l-alibaba",1,0,1,313,"2026-02-26",0.601,-0.477],["Qwen3-14B-Base*","dm-l-alibaba",1,0,1,303,"2025-04-28",1.028,0.174],["Mistral-Small-3.1-24B-Base-2503*","dm-l-mistral",0,0,1,302,"2025-03-16",0.942,0.211],["gemma-4-26B-A4B*","dm-l-google",0,0,1,314,"2026-03-12",0.629,0.579],["Trinity-Mini-Base*","dm-l-arcee",0,0,1,311,"2025-12-01",1.125,0.302],["gemma-3-27b-pt*","dm-l-google",0,0,1,302,"2025-03-01",1.017,0.368],["Olmo-3-1125-32B*","dm-l-ai2",0,0,1,310,"2025-11-04",1.187,0.324],["GLM-4-32B-Base-0414*","dm-l-zhipu",1,0,1,303,"2025-04-07",1.222,0.211],["Qwen2.5-32B*","dm-l-alibaba",1,0,1,296,"2024-09-15",1.062,0.144],["Qwen3.5-35B-A3B-Base*","dm-l-alibaba",1,0,1,313,"2026-02-24",0.805,-0.504],["Seed-OSS-36B-Base*","dm-l-bytedance",1,0,1,307,"2025-08-20",0.588,0.592],["MiMo-V2.5-Base*","dm-l-xiaomi",1,0,1,315,"2026-04-27",1.875,-0.723],["MiMo-7B-Base*","dm-l-xiaomi",1,0,1,303,"2025-04-29",1.048,0.217],["Hy4-FP8","dm-l-tencent",1,0,0,322,"2026-11-18",-0.019,1.688]],"groups":["Chinese labs","Non-Chinese labs"],"line":"significant at 1 in 80","sig":"Significant","nsig":"Not significant"}</script>
+<style>#tl{max-width:1360px;--ring:#1D2117}
+.view[data-view=home]{padding-top:26px}
+#tl .tl-h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:52px;letter-spacing:-.01em;margin:0}
+#tl .tl-lede{font-family:var(--serif);font-size:24px;line-height:34px;margin:6px 0 0;max-width:1100px}
+#tl .tl-fig{margin-top:14px;position:relative}
+#tl .tl-fig svg{display:block;overflow:visible}
+#tl .tl-fig text{font-family:var(--sans);fill:var(--ink)}
+#tl .tl-nm{font-size:13.5px}
+#tl .tl-gl{font-size:14px;font-weight:600}
+#tl .tl-ln{stroke:var(--ink);stroke-width:1.5}
+#tl .tl-ld{fill:none;stroke:var(--ink2);stroke-width:1}
+#tl .tl-bs{stroke:var(--ink2);stroke-width:1}
+#tl .tl-l8{font-size:13.5px;fill:var(--ink2)}
+#tl .tl-st{font-size:15px;font-weight:700;fill:var(--ink);pointer-events:none}
+#tl .tl-st.tl-s2{font-size:10px}
+#tl .tl-fn{font-family:var(--sans);font-size:14px;line-height:21px;color:var(--ink2);margin:10px 0 0;max-width:900px}
+#tl .tl-fn a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#tl .tl-mk{cursor:pointer}
+#tl .tl-mk:focus{outline:1px solid var(--ink);outline-offset:1px}
+#tl .tl-s>p{font-family:var(--serif);font-size:20px;line-height:32px;max-width:700px;margin:20px 0 0}
+#tl .tl-s{margin-top:96px}
+#tl h2{font-family:var(--serif);font-size:30px;line-height:40px;font-weight:400;margin:0;max-width:900px}
+#tl .tl-s>p.tl-go,#tl>p.tl-go{font-family:var(--sans);font-size:16px;line-height:24px;margin:22px 0 0}
+#tl .tl-go a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-right:22px}
+#tl .tl-go a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#tl pre.tl-call{font-family:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;line-height:26px;white-space:pre-wrap;overflow-wrap:anywhere;margin:24px 0 0;color:var(--ink)}
+#tl .tl-call span{padding:2px 0}
+#tl .tl-a1{background:color-mix(in srgb,#2552B0 20%,#fff)}
+#tl .tl-a2{background:color-mix(in srgb,#2552B0 52%,#fff)}
+#tl .tl-b1{background:color-mix(in srgb,#8A5A00 20%,#fff)}
+#tl .tl-b2{background:color-mix(in srgb,#8A5A00 52%,#fff)}
+#tl .tl-an{color:#2552B0;font-weight:600}
+#tl .tl-bn{color:#8A5A00;font-weight:600}
+#tl .tl-s>p.tl-key{font-family:var(--sans);font-size:15px;line-height:24px;margin:14px 0 0}
+#tl .tl-fw{margin-top:20px}
+#tl #tl-shift{margin-top:20px}
+#tl #tl-shift .sh-ctl,#tl #tl-shift .sh-strip,#tl #tl-shift .sh-title{display:none}
+#tl #tl-shift .sh-fig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tl #tl-shift .sh-camp p{margin:14px 0 4px;font:12.5px/18px var(--sans);color:var(--ink)}
+#tl #tl-shift .sh-camp>*:not(p){display:flex;align-items:center;gap:8px;min-height:40px;font:12.5px/18px var(--sans);color:var(--ink2)}
+#tl #tl-shift .sh-camp>a{text-decoration:underline;text-decoration-color:#C9C9C9;text-underline-offset:3px}
+#tl #tl-shift .sh-camp svg{flex:none}
+#tl-card{position:fixed;z-index:60;max-width:300px;padding:8px 10px;background:#fff;border:1px solid var(--rule);font-family:var(--sans);font-size:13.5px;line-height:19px;pointer-events:none}
+#tl-tip{position:fixed;z-index:60;max-width:460px;padding:8px 10px;background:#fff;border:1px solid var(--ink);font-family:var(--sans);font-size:13.5px;line-height:19px;white-space:pre-line;pointer-events:none}
+@media (max-width:699px){
+.view[data-view=home]{padding-top:32px}
+#tl .tl-h1{font-size:30px;line-height:36px}
+#tl .tl-lede{font-size:20px;line-height:28px;margin-top:4px}
+#tl .tl-s>p{font-size:18px;line-height:29px}
+#tl .tl-s{margin-top:64px}
+#tl h2{font-size:24px;line-height:32px}
+#tl pre.tl-call{font-size:13px;line-height:23px}
+#tl-tip{max-width:calc(100vw - 16px)}
+#tl .tl-fn{font-size:13px;line-height:19px}
+#tl #tl-shift text[font-size="11"]{font-size:12px}
+}
+
+#tl .hm-fig{display:block;overflow:visible;width:100%;height:auto}
+#tl .hm-f3s{display:none}
+#tl .hm-fig text{font-family:var(--sans);fill:var(--ink)}
+#tl .hm-tk{font-size:13px;fill:var(--ink2)} #tl .hm-at{font-size:13.5px;fill:var(--ink2)}
+#tl .hm-cat,#tl .hm-pt{font-size:15px;font-weight:600}
+#tl .hm-sl{font-size:14px}
+#tl .hm-br,#tl .hm-ld{fill:none;stroke:var(--ink);stroke-width:1.2}
+#tl .hm-cut{stroke:var(--ink);stroke-width:1.5}
+#tl .hm-ax,#tl .hm-base{stroke:var(--ink2);stroke-width:1}
+#tl .hm-st.hm-ca{fill:#D97757} #tl .hm-st.hm-co{fill:#10A37F}
+#tl .hm-fig text.hm-ca{fill:#B4502F} #tl .hm-fig text.hm-co{fill:#0B7A5E}
+#tl .hm-st:hover{stroke:var(--ink);stroke-width:2;fill:#fff}
+@media (max-width:699px){
+#tl .hm-fig{width:1360px;max-width:none}
+#tl .hm-f3:not(.hm-f3s){display:none}
+#tl .hm-f3s{display:block;width:100%}
+}</style>
+<script>(function () {
+  const root = document.getElementById('tl'); if (!root) return;
+  const D = JSON.parse(document.getElementById('tl-data').textContent);
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1D2117';
+  let lastW = 0, shiftOn = false, mode = '';
+  const el = (p, t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
+  function symbols() {
+    if (document.getElementById('dm-symbols')) return;
+    const d = document.createElement('div'); d.id = 'dm-symbols'; d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg xmlns="' + NS + '"><defs>' + (typeof DISTMAP_DATA !== 'undefined' && DISTMAP_DATA.symbols || '') + '</defs></svg>';
+    document.body.appendChild(d);
+  }
+  // the first figure: the counted models of 2026, each its lab's logo, the Chinese labs above the line and the others below it,
+  // from left to right by how well they predict Claude's choices; the three at the right end are named
+  function lead() {
+    const host = document.getElementById('tl-map'), W = Math.floor(host.clientWidth);
+    if (!W || W === lastW || !window.tldrOn) return; lastW = W;
+    symbols(); host.textContent = '';
+    const phone = W < 700, r = phone ? 10.5 : 14, step = 2 * r + 2, lo = -2, hi = 5, sx = z => (z - lo) / (hi - lo) * W;
+    const bz = Math.max(0.3, (2 * r + 3) / (W / (hi - lo))), zl = D.zl;
+    const nm = new Set(D.named), bins = [new Map(), new Map()];
+    D.rows.forEach(x => { const m = bins[x[3] ? 0 : 1], i = Math.floor((x[2] - zl) / bz + 1e-9); (m.get(i) || m.set(i, []).get(i)).push(x); });
+    // from the line outward: the others by z, then the named ones, the highest z of them nearest the line
+    bins.forEach(m => m.forEach(v => v.sort((a, b) => (nm.has(a[0]) - nm.has(b[0])) || b[2] - a[2])));
+    const nU = Math.max(...[...bins[0].values()].map(v => v.length)), nL = Math.max(...[...bins[1].values()].map(v => v.length));
+    const rowH = 20, band = 3 * rowH + 10, top = band + 6, axis = top + nU * step + 4, bot = axis + nL * step + 4;
+    const svg = el(host, 'svg', {width: W, height: bot + 50, viewBox: `0 0 ${W} ${bot + 50}`});
+    el(svg, 'line', {class: 'tl-bs', x1: 0, x2: W, y1: axis, y2: axis});
+    el(svg, 'line', {class: 'tl-ln', x1: sx(zl), x2: sx(zl), y1: band, y2: bot});
+    const pos = new Map(), col = [];
+    bins.forEach((m, g) => m.forEach((v, i) => {
+      const cx = Math.min(W - r, Math.max(r, sx(zl + (i + 0.5) * bz)));
+      v.forEach((x, k) => {
+        const cy = g ? axis + (k + 0.5) * step + 1 : axis - (k + 0.5) * step - 1;
+        const a = el(svg, 'g', {class: 'tl-mk', tabindex: 0, 'data-n': x[0], role: 'img', 'aria-label': x[0]});
+        a.__row = x;
+        el(a, 'use', {href: '#' + x[1], x: cx - r, y: cy - r, width: 2 * r, height: 2 * r});
+        if (x[4]) el(a, 'text', {class: 'tl-st', x: cx + r - 3, y: cy - r + 9, 'text-anchor': 'middle'}, '*');
+        if (nm.has(x[0])) pos.set(x[0], {cx, cy, t: v.slice(k + 1).filter(y => nm.has(y[0])).length, z: x[2]});
+      });
+    }));
+    // the named: the label of the mark further right takes the higher row, so that no leader crosses a label
+    const L = [...pos.entries()].map(([n, p]) => Object.assign({n}, p)).sort((a, b) => (b.cx - a.cx) || (b.t - a.t));
+    L.forEach((p, j) => {
+      const ly = 16 + j * rowH, lx = p.t ? p.cx + r + 7 : p.cx, y0 = p.cy - r - 1;
+      el(svg, 'path', {class: 'tl-ld', d: p.t ? `M${p.cx + r + 1},${p.cy}H${lx}V${ly + 4}` : `M${lx},${y0}V${ly + 4}`});
+      el(svg, 'text', {class: 'tl-nm', x: lx - 6, y: ly, 'text-anchor': 'end'}, p.n);
+    });
+    el(svg, 'text', {class: 'tl-gl', x: 0, y: top + 14}, D.groups[0]);
+    el(svg, 'text', {class: 'tl-gl', x: W, y: axis + 3 * step, 'text-anchor': 'end'}, D.groups[1]);
+    const t = el(svg, 'text', {class: 'tl-l8', x: sx(zl) + 6, y: bot + 18}, D.line);
+    if (sx(zl) + 6 + t.getComputedTextLength() > W) { t.setAttribute('x', sx(zl) - 6); t.setAttribute('text-anchor', 'end'); }
+    wire(svg, g => g.__row ? [g.__row[0], g.__row[5], g.__row[2], g.__row[6]] : null);
+  }
+  // the card of a mark, as on Results: name, release date and the two z, next to the mark that was hovered, focused or tapped
+  const card = document.getElementById('tl-card'); let cardY = 0;
+  const zf = z => (z < 0 ? '−' : '') + Math.abs(z).toFixed(2);
+  const ex = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+  function showCard(g, v) {
+    card.innerHTML = '<b>' + ex(v[0]) + '</b><br>Released ' + v[1] + '<br>Anthropic <i>z</i> ' + zf(v[2]) + '<br>OpenAI <i>z</i> ' + zf(v[3]);
+    card.hidden = false; cardY = scrollY;
+    const b = g.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+    let L = b.right + 8; if (L + w > innerWidth - 8) L = b.left - 8 - w; if (L < 8) L = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2));
+    let T = b.top + b.height / 2 - h / 2; T = Math.max(8, Math.min(innerHeight - h - 8, T));
+    if (b.right + 8 + w > innerWidth - 8 && b.left - 8 - w < 8) T = b.top - h - 8 < 8 ? b.bottom + 8 : b.top - h - 8;
+    card.style.left = L + 'px'; card.style.top = T + 'px';
+  }
+  function wire(svg, row) {
+    const pick = g => { const v = g && row(g); if (v) showCard(g, v); else card.hidden = true; };
+    svg.addEventListener('click', e => pick(e.target.closest('.tl-mk')));
+    svg.addEventListener('focusin', e => pick(e.target.closest('.tl-mk')));
+    svg.addEventListener('focusout', () => { card.hidden = true; });
+    svg.addEventListener('mouseover', e => { const g = e.target.closest('.tl-mk'); if (g) pick(g); });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') card.hidden = true; });
+  }
+  addEventListener('scroll', () => { if (Math.abs(scrollY - cardY) > 24) card.hidden = true; }, {passive: true});
+  document.addEventListener('click', e => { if (!e.target.closest('.tl-mk')) card.hidden = true; });
+  // the timeline figure of the third section draws when it nears the screen
+  function strip(h) {
+    const W = Math.floor(h.clientWidth); if (!W) return; h.textContent = '';
+    symbols();
+    const M = D.months, c0 = Math.min(...M.map(m => m[5])), c1 = Math.max(...M.map(m => m[5])), n = c1 - c0 + 1, cw = W / n, r = Math.min(5.5, cw / 2 - 0.4), step = 2 * r + 1.5, fs = 12;
+    let y = 0; const parts = [];
+    [[1, D.groups[0]], [0, D.groups[1]]].forEach(([cn, title], li) => {
+      const up = [], dn = [];
+      M.filter(m => m[2] === cn).forEach(m => (m[3] ? up : dn).push(m));
+      const col = a => { const by = new Map(); a.sort((p, q) => q[7] - p[7]).forEach(m => (by.get(m[5]) || by.set(m[5], []).get(m[5])).push(m)); return by; };
+      const U = col(up), Dn = col(dn), nu = Math.max(1, ...[...U.values()].map(v => v.length)), nd = Math.max(1, ...[...Dn.values()].map(v => v.length));
+      parts.push({title, U, Dn, y0: y, base: y + fs + 8 + nu * step + 2, nu, nd});
+      y += fs + 8 + nu * step + 2 + nd * step + 8 + (li ? fs + 8 : 12);
+    });
+    const svg = el(h, 'svg', {width: W, height: y, viewBox: `0 0 ${W} ${y}`});
+    parts.forEach((P, li) => {
+      el(svg, 'text', {class: 'tl-gl', x: 0, y: P.y0 + fs}, P.title);
+      el(svg, 'line', {class: 'tl-bs', x1: 0, x2: W, y1: P.base, y2: P.base});
+      [[P.U, -1, P.base - 3], [P.Dn, 1, P.base + 3]].forEach(([by, dir]) => by.forEach((v, c) => v.forEach((m, k) => {
+        const cx = (c - c0 + 0.5) * cw, cy = P.base + dir * (k + 0.5) * step + dir * 1;
+        const g = el(svg, 'g', {class: 'tl-mk', tabindex: 0, role: 'img', 'aria-label': m[0]});
+        g.__row = [m[0], m[6], m[7], m[8]];
+        el(g, 'rect', {x: cx - cw, y: cy - step / 2 - 2, width: 2 * cw, height: step + 4, fill: 'transparent'});
+        el(g, 'use', {href: '#' + m[1], x: cx - r, y: cy - r, width: 2 * r, height: 2 * r});
+        if (m[4]) el(g, 'text', {class: 'tl-st tl-s2', x: cx + r - 0.5, y: cy - r + 4.5, 'text-anchor': 'middle'}, '*');
+      })));
+      // each word stands in the free corner of its side: clear of the stack of the months that its width covers
+      const clear = (by, w) => Math.max(0, ...[...by.entries()].filter(([c]) => (c - c0) * cw < w).map(([, v]) => v.length));
+      const wS = 78, wN = 98;
+      el(svg, 'text', {class: 'tl-l8', x: 0, y: P.base - 4 - clear(P.U, wS) * step}, D.sig);
+      el(svg, 'text', {class: 'tl-l8', x: 0, y: P.base + 4 + fs + clear(P.Dn, wN) * step}, D.nsig);
+    });
+    const ly = y - 4;
+    for (let yr = Math.floor(c0 / 12); yr <= Math.floor(c1 / 12); yr++) {
+      const c = Math.max(c0, yr * 12);
+      el(svg, 'text', {class: 'tl-l8', x: (c - c0) * cw, y: ly}, String(2000 + yr));
+    }
+    wire(svg, g => g.__row);
+  }
+  function shift() {
+    if (!window.tldrOn) return;
+    const h = document.getElementById('tl-shift'), ph = h.clientWidth < 700, want = ph ? 'strip' : 'fig';
+    if (mode === want) return;
+    if (ph) { mode = want; strip(h); return; }
+    if (shiftOn || typeof drawShift !== 'function' || !window.SHIFT_DATA) return; shiftOn = true; mode = want;
+    const go = () => { try { h.textContent = ''; window.tlShift = drawShift(h, window.SHIFT_DATA); } catch (e) { h.textContent = ''; } };
+    // drawn when the browser is idle after the first screen, so that the scroll that follows has no drawing in it
+    if ('requestIdleCallback' in window) requestIdleCallback(go, {timeout: 2500}); else setTimeout(go, 1200);
+  }
+  window.tldrDraw = function () { window.tldrOn = true; lead(); shift(); };
+  let q = 0;
+  addEventListener('resize', () => { if (!q) q = requestAnimationFrame(() => { q = 0; if (document.documentElement.getAttribute('data-v') === 'home') { lead(); shift(); } }); });
+  // a hover or a tap on a mark of the students figure shows its card
+  const tip = document.getElementById('tl-tip');
+  const show = (t, x, y) => { tip.textContent = t.dataset.tip; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(x + 14, innerWidth - w - 8) + 'px'; tip.style.top = (y + 16 + h > innerHeight ? y - h - 12 : y + 16) + 'px'; };
+  const on = e => { const t = e.target.closest('[data-tip]'); if (t && t.dataset.tip) show(t, e.clientX, e.clientY); else tip.hidden = true; };
+  root.addEventListener('mousemove', on); root.addEventListener('click', on);
+  root.addEventListener('mouseleave', () => { tip.hidden = true; });
+})();
+</script>
+</section>
+</div>
+<div class="view" data-view="results">
+<style>
+.view .vq,#home .hm-h1.vq,.doc>h2.vq{font-family:var(--serif);font-size:30px;line-height:40px;font-weight:400;letter-spacing:0;margin:0;max-width:900px}
+.view .vq2{margin-top:64px}
+.view .va,#home .hm-lede.va,#home .hm-p.va{font-family:var(--serif);font-size:20px;line-height:30px;margin:10px 0 28px;max-width:1000px;color:var(--ink)}
+#home .hm-lede2{margin:18px 0 0;max-width:1000px}
+.view[data-view=timeline] .vq{margin-bottom:14px}
+.view[data-view=timeline] .sh-title,#base h2.bj-t{font-size:20px;line-height:30px;max-width:1000px}
+.view[data-view=timeline] .sh-play,.view[data-view=models] .mt-all{display:none}
+@media (max-width:699px){
+.view .vq,#home .hm-h1.vq,.doc>h2.vq{font-size:24px;line-height:32px}
+.view .va,#home .hm-lede.va,#home .hm-p.va,.view[data-view=timeline] .sh-title,#base h2.bj-t{font-size:18px;line-height:26px}
+}
+</style>
+<section id="home" aria-labelledby="hm-h">
+<style>
+#home{margin-top:0}
+.view[data-view=results]{padding-top:26px}
+#home .hm-h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:52px;letter-spacing:-.01em;margin:0}
+#home .hm-lede2{font-family:var(--serif);font-size:17px;line-height:24px;margin:4px 0 0;color:var(--mut,#555)}
+#home .hm-lede{font-family:var(--serif);font-size:24px;line-height:34px;margin:6px 0 0}
+#home .dm-host{margin-top:10px}
+#home .hm-q{display:block;width:100%;height:40px;padding:0 12px;margin:0 0 14px;font:inherit;font-family:var(--sans);font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--ink2);border-radius:2px}
+#home .hm-q:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#home .hm-fig{display:block;overflow:visible;width:100%;height:auto}
+#home .hm-f3s{display:none}
+#home .hm-fig text{font-family:var(--sans);fill:var(--ink)}
+#home .hm-tk{font-size:13px;fill:var(--ink2)} #home .hm-at{font-size:13.5px;fill:var(--ink2)}
+#home .hm-cat,#home .hm-pt{font-size:15px;font-weight:600}
+#home .hm-sl{font-size:14px}
+#home .hm-br,#home .hm-ld{fill:none;stroke:var(--ink);stroke-width:1.2}
+#home .hm-cut{stroke:var(--ink);stroke-width:1.5}
+#home .hm-ax,#home .hm-base{stroke:var(--ink2);stroke-width:1}
+#home .hm-st.hm-ca{fill:#D97757} #home .hm-st.hm-co{fill:#10A37F}
+#home .hm-fig text.hm-ca{fill:#B4502F} #home .hm-fig text.hm-co{fill:#0B7A5E}
+#home .hm-st:hover{stroke:var(--ink);stroke-width:2;fill:#fff}
+#home section.hm-s{margin-top:120px}
+#home h2{font-family:var(--serif);font-size:30px;line-height:40px;font-weight:400;margin:0 0 26px;max-width:1100px}
+#home p.hm-p{font-family:var(--serif);font-size:20px;line-height:32px;max-width:860px;margin:24px 0 0}
+#home p.hm-p b{font-weight:600}
+#home details.hm-s{margin-top:110px}
+#home details summary{font-family:var(--serif);font-size:30px;line-height:40px;cursor:pointer;list-style-position:outside;margin-left:22px}
+#home details summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#home .hm-q5{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:56px;align-items:start;margin-top:26px}
+#home .hm-cap{font-family:var(--serif);font-size:18px;line-height:28px;margin:0}
+#home .hm-runs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;min-width:0}
+#home .hm-runs>div,#home .hm-rw{min-width:0}
+#home .hm-runs[hidden]{display:none}
+#home .hm-rh{font-family:var(--sans);font-size:15px;line-height:20px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+#home .hm-sw{display:inline-block;width:14px;height:14px;background:#0A7B83;flex:none}
+#home .hm-runs ol{list-style:none;margin:0;padding:0}
+#home .hm-runs li{display:flex;align-items:center;gap:12px;height:32px;min-width:0}
+#home .hm-runs li:hover{outline:1.5px solid var(--ink);outline-offset:2px;border-radius:3px}
+#home .hm-bar{flex:none;height:10px;background:var(--ink)}
+#home .hm-runs .hm-a .hm-bar{background:#0A7B83}
+#home .hm-runs code{font-family:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:13.5px;white-space:pre;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink2)}
+#home .hm-runs u{text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink)}
+#home .hm-runs .hm-a u{color:#0A7B83;text-decoration-color:#0A7B83}
+#home .hm-bw{flex:none;width:120px}
+#home .hm-wait{font-family:var(--sans);font-size:15px;color:var(--ink2)}
+/* Results (#home), phone only (max-width 699px): the students figure keeps its desktop size inside a strip that scrolls sideways,
+   the question block and the run lists stack in one column, long snippets wrap, and the tip fits the screen */
+@media (max-width:699px){
+.view[data-view=results]{padding-top:40px}
+#home{scroll-margin-top:118px}
+#home .hm-fw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#home .hm-fig{width:1360px;max-width:none}
+#home .hm-f3:not(.hm-f3s){display:none}
+#home .hm-f3s{display:block;width:100%}
+#home .hm-q5{grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:22px}
+#home .hm-runs{grid-template-columns:minmax(0,1fr);row-gap:26px}
+#home .hm-runs li{height:auto;min-height:32px;align-items:flex-start}
+#home .hm-runs code{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+#home .hm-bw{width:80px}
+#hm-tip{max-width:calc(100vw - 16px)}
+}
+#hm-tip{position:fixed;z-index:60;max-width:460px;padding:8px 10px;background:#fff;border:1px solid var(--ink);font-family:var(--sans);font-size:13.5px;line-height:19px;white-space:pre-line;pointer-events:none}
+</style>
+<h1 id="hm-h" class="hm-h1 vq">Which public models predict Claude’s choices?</h1>
+<p class="hm-lede va"><span data-n="cn26.k">19</span> of <span data-n="cn26.n">40</span> Chinese-lab models released in 2026 are statistically significant in their ability to predict Claude’s choices, against <span data-n="nc26.k">2</span> of <span data-n="nc26.n">24</span> models from labs outside China.</p>
+<section class="dm-host" id="map" aria-label="Every public model by how well it predicts Claude’s agentic tool choices"></section><p class="hm-lede2">Base models, and models from labs outside China for which a source we cite lists output of other labs’ models or of Claude among their training data, or that are built on a Chinese lab’s model, are marked * and not counted; of the <span data-n="star26.n">19</span> starred for their sources and released in 2026, <span data-n="star26.k">2</span> are significant: <span class="wc-m">Beam-1.0</span> (z 2.33) and <span class="wc-m">Nemotron-3-Ultra</span> (z 2.30). Neither is counted in the <span data-n="nc26.k2">2</span> of <span data-n="nc26.n2">24</span>.</p>
+<section class="hm-s" aria-labelledby="hm-h3"><h2 id="hm-h3">Does the test name our students’ teachers?</h2><p class="hm-p va">Models we trained on Claude are significant against Claude: <span data-n="stuA.k">26</span> of <span data-n="stuA.n">28</span>. Models we trained on GPT are significant against GPT: <span data-n="stuO.k">24</span> of <span data-n="stuO.n">24</span>.</p><div class="hm-fw"><svg class="hm-fig hm-f3" viewBox="0 0 1360 374"><text class="wc-a hm-pt hm-ca" x="140" y="18">Toward Claude</text><line class="hm-cut" x1="551.7" x2="551.7" y1="30" y2="322.0"/><line class="hm-base" x1="140" x2="725" y1="179.0" y2="179.0"/><line class="hm-ax" x1="140" x2="725" y1="322.0" y2="322.0"/><text class="wc-a hm-tk" x="219.8" y="340.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="326.1" y="340.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="432.5" y="340.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="538.9" y="340.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="645.2" y="340.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="5.5" cy="161.0" r="5.5"/><text class="wc-a hm-cat" x="17.0" y="166.0">Trained on Claude</text><circle class="hm-st hm-co" cx="5.5" cy="195.0" r="5.5"/><text class="wc-a hm-cat" x="17.0" y="200.0">Trained on GPT</text><circle class="hm-st hm-ca" cx="511.8" cy="169.5" r="5.5" data-tip="student of Opus 4.5, seed 5 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 1.50
+Toward GPT: z −2.50"/><circle class="hm-st hm-ca" cx="543.7" cy="169.5" r="5.5" data-tip="student of Opus 4.6, seed 4 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.15
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="559.7" cy="169.5" r="5.5" data-tip="student of Opus 4.6, seed 3 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.25, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="559.7" cy="156.5" r="5.5" data-tip="student of Opus 4.5, seed 4 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.32, significant
+Toward GPT: z −2.96"/><circle class="hm-st hm-ca" cx="559.7" cy="143.5" r="5.5" data-tip="student of Opus 4.5, seed 3 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.36, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="559.7" cy="130.5" r="5.5" data-tip="student of Opus 4.6, seed 2 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.39, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="559.7" cy="117.5" r="5.5" data-tip="student of Opus 4.5, seed 2 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.42, significant
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="575.6" cy="169.5" r="5.5" data-tip="student of Opus 4.6, seed 5 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.83, significant
+Toward GPT: z −3.26"/><circle class="hm-st hm-ca" cx="639.5" cy="169.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 3 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 3.87, significant
+Toward GPT: z −2.59"/><circle class="hm-st hm-ca" cx="655.4" cy="169.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 4 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.24, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="655.4" cy="156.5" r="5.5" data-tip="student of Fable 5, seed 3 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.27, significant
+Toward GPT: z −3.13"/><circle class="hm-st hm-ca" cx="655.4" cy="143.5" r="5.5" data-tip="student of Fable 5, seed 4 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.30, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="671.4" cy="169.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 5 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.47, significant
+Toward GPT: z −2.61"/><circle class="hm-st hm-ca" cx="671.4" cy="156.5" r="5.5" data-tip="student of Opus 4.8, seed 5 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.50, significant
+Toward GPT: z −1.89"/><circle class="hm-st hm-ca" cx="671.4" cy="143.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 2 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.51, significant
+Toward GPT: z −3.10"/><circle class="hm-st hm-ca" cx="671.4" cy="130.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 5 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −3.02"/><circle class="hm-st hm-ca" cx="671.4" cy="117.5" r="5.5" data-tip="student of Opus 4.8, seed 4 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −2.26"/><circle class="hm-st hm-ca" cx="671.4" cy="104.5" r="5.5" data-tip="student of Fable 5, seed 5 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.62, significant
+Toward GPT: z −3.30"/><circle class="hm-st hm-ca" cx="671.4" cy="91.5" r="5.5" data-tip="student of Opus 4.8, seed 2 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.64, significant
+Toward GPT: z −2.24"/><circle class="hm-st hm-ca" cx="687.3" cy="169.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 4 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.72, significant
+Toward GPT: z −2.87"/><circle class="hm-st hm-ca" cx="687.3" cy="156.5" r="5.5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −3.42"/><circle class="hm-st hm-ca" cx="687.3" cy="143.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 2 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −2.90"/><circle class="hm-st hm-ca" cx="687.3" cy="130.5" r="5.5" data-tip="student of Opus 4.8, seed 3 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.86, significant
+Toward GPT: z −2.19"/><circle class="hm-st hm-ca" cx="703.3" cy="169.5" r="5.5" data-tip="student of Opus 5, seed 4 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −2.43"/><circle class="hm-st hm-ca" cx="703.3" cy="156.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 3 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="719.2" cy="169.5" r="5.5" data-tip="student of Opus 5, seed 3 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.25, significant
+Toward GPT: z −2.81"/><circle class="hm-st hm-ca" cx="719.2" cy="156.5" r="5.5" data-tip="student of Opus 5, seed 2 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.31, significant
+Toward GPT: z −2.83"/><circle class="hm-st hm-ca" cx="719.2" cy="143.5" r="5.5" data-tip="student of Opus 5, seed 5 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.33, significant
+Toward GPT: z −2.56"/><circle class="hm-st hm-co" cx="144.9" cy="190.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 2 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −5.27
+Toward GPT: z 4.80, significant"/><circle class="hm-st hm-co" cx="160.8" cy="190.5" r="5.5" data-tip="student of GPT-5.4, seed 4 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −5.20
+Toward GPT: z 4.77, significant"/><circle class="hm-st hm-co" cx="160.8" cy="203.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 3 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.99
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="176.8" cy="190.5" r="5.5" data-tip="student of GPT-5.4, seed 3 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.95
+Toward GPT: z 4.66, significant"/><circle class="hm-st hm-co" cx="176.8" cy="203.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 3 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.88
+Toward GPT: z 4.51, significant"/><circle class="hm-st hm-co" cx="176.8" cy="216.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 5 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.82
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="176.8" cy="229.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 4 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.53, significant"/><circle class="hm-st hm-co" cx="176.8" cy="242.5" r="5.5" data-tip="student of GPT-5.4, seed 2 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.48, significant"/><circle class="hm-st hm-co" cx="176.8" cy="255.5" r="5.5" data-tip="student of GPT-5.4, seed 5 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.76
+Toward GPT: z 4.40, significant"/><circle class="hm-st hm-co" cx="192.7" cy="190.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 5 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.62
+Toward GPT: z 4.36, significant"/><circle class="hm-st hm-co" cx="192.7" cy="203.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 4 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.61
+Toward GPT: z 4.29, significant"/><circle class="hm-st hm-co" cx="192.7" cy="216.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 2 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.60
+Toward GPT: z 4.27, significant"/><circle class="hm-st hm-co" cx="192.7" cy="229.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 5 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.50
+Toward GPT: z 4.37, significant"/><circle class="hm-st hm-co" cx="208.7" cy="190.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 4 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.01, significant"/><circle class="hm-st hm-co" cx="208.7" cy="203.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 3 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.05, significant"/><circle class="hm-st hm-co" cx="208.7" cy="216.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 5 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.21
+Toward GPT: z 3.49, significant"/><circle class="hm-st hm-co" cx="208.7" cy="229.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 4 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.17
+Toward GPT: z 3.48, significant"/><circle class="hm-st hm-co" cx="208.7" cy="242.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 3 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.14
+Toward GPT: z 3.62, significant"/><circle class="hm-st hm-co" cx="208.7" cy="255.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 2 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.09
+Toward GPT: z 3.86, significant"/><circle class="hm-st hm-co" cx="224.6" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 2 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −3.94
+Toward GPT: z 3.54, significant"/><circle class="hm-st hm-co" cx="256.5" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 4 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.39
+Toward GPT: z 2.86, significant"/><circle class="hm-st hm-co" cx="256.5" cy="203.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 2 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.33
+Toward GPT: z 2.76, significant"/><circle class="hm-st hm-co" cx="256.5" cy="216.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 5 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.30
+Toward GPT: z 2.91, significant"/><circle class="hm-st hm-co" cx="272.5" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 3 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.13
+Toward GPT: z 2.49, significant"/><path class="hm-ld" d="M536.2,166.5L513.7,109.5H473.7"/><text class="hm-sl" x="469.7" y="113.5" text-anchor="end"><tspan class="wc-m">Opus 4.6 student</tspan>, z 2.15</text><path class="hm-ld" d="M504.3,166.5L481.8,139.5H447.8"/><text class="hm-sl" x="443.8" y="143.5" text-anchor="end"><tspan class="wc-m">Opus 4.5 student</tspan>, z 1.50</text><text class="wc-a hm-pt hm-co" x="775" y="18">Toward GPT</text><line class="hm-cut" x1="1186.7" x2="1186.7" y1="30" y2="322.0"/><line class="hm-base" x1="775" x2="1360" y1="179.0" y2="179.0"/><line class="hm-ax" x1="775" x2="1360" y1="322.0" y2="322.0"/><text class="wc-a hm-tk" x="854.8" y="340.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="961.1" y="340.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="1067.5" y="340.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="1173.9" y="340.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="1280.2" y="340.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="891.5" cy="169.5" r="5.5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −3.42"/><circle class="hm-st hm-ca" cx="891.5" cy="156.5" r="5.5" data-tip="student of Fable 5, seed 5 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.62, significant
+Toward GPT: z −3.30"/><circle class="hm-st hm-ca" cx="891.5" cy="143.5" r="5.5" data-tip="student of Opus 4.6, seed 5 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.83, significant
+Toward GPT: z −3.26"/><circle class="hm-st hm-ca" cx="891.5" cy="130.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 3 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="907.5" cy="169.5" r="5.5" data-tip="student of Fable 5, seed 4 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.30, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="907.5" cy="156.5" r="5.5" data-tip="student of Fable 5, seed 3 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.27, significant
+Toward GPT: z −3.13"/><circle class="hm-st hm-ca" cx="907.5" cy="143.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 2 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.51, significant
+Toward GPT: z −3.10"/><circle class="hm-st hm-ca" cx="907.5" cy="130.5" r="5.5" data-tip="student of Opus 4.5, seed 2 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.42, significant
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="907.5" cy="117.5" r="5.5" data-tip="student of Opus 4.6, seed 4 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.15
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="907.5" cy="104.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 5 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −3.02"/><circle class="hm-st hm-ca" cx="907.5" cy="91.5" r="5.5" data-tip="student of Opus 4.5, seed 4 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.32, significant
+Toward GPT: z −2.96"/><circle class="hm-st hm-ca" cx="907.5" cy="78.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 2 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −2.90"/><circle class="hm-st hm-ca" cx="907.5" cy="65.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 4 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.72, significant
+Toward GPT: z −2.87"/><circle class="hm-st hm-ca" cx="907.5" cy="52.5" r="5.5" data-tip="student of Opus 4.6, seed 2 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.39, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="923.5" cy="169.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 4 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.24, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="923.5" cy="156.5" r="5.5" data-tip="student of Opus 5, seed 2 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.31, significant
+Toward GPT: z −2.83"/><circle class="hm-st hm-ca" cx="923.5" cy="143.5" r="5.5" data-tip="student of Opus 5, seed 3 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.25, significant
+Toward GPT: z −2.81"/><circle class="hm-st hm-ca" cx="923.5" cy="130.5" r="5.5" data-tip="student of Opus 4.6, seed 3 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.25, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="923.5" cy="117.5" r="5.5" data-tip="student of Opus 4.5, seed 3 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.36, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="923.5" cy="104.5" r="5.5" data-tip="student of Opus 4.7 (aug), seed 5 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.47, significant
+Toward GPT: z −2.61"/><circle class="hm-st hm-ca" cx="923.5" cy="91.5" r="5.5" data-tip="student of Opus 4.7 (may), seed 3 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 3.87, significant
+Toward GPT: z −2.59"/><circle class="hm-st hm-ca" cx="923.5" cy="78.5" r="5.5" data-tip="student of Opus 5, seed 5 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.33, significant
+Toward GPT: z −2.56"/><circle class="hm-st hm-ca" cx="939.4" cy="169.5" r="5.5" data-tip="student of Opus 4.5, seed 5 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 1.50
+Toward GPT: z −2.50"/><circle class="hm-st hm-ca" cx="939.4" cy="156.5" r="5.5" data-tip="student of Opus 5, seed 4 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −2.43"/><circle class="hm-st hm-ca" cx="939.4" cy="143.5" r="5.5" data-tip="student of Opus 4.8, seed 4 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −2.26"/><circle class="hm-st hm-ca" cx="955.4" cy="169.5" r="5.5" data-tip="student of Opus 4.8, seed 2 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.64, significant
+Toward GPT: z −2.24"/><circle class="hm-st hm-ca" cx="955.4" cy="156.5" r="5.5" data-tip="student of Opus 4.8, seed 3 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.86, significant
+Toward GPT: z −2.19"/><circle class="hm-st hm-ca" cx="971.3" cy="169.5" r="5.5" data-tip="student of Opus 4.8, seed 5 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.50, significant
+Toward GPT: z −1.89"/><circle class="hm-st hm-co" cx="1194.7" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 3 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.13
+Toward GPT: z 2.49, significant"/><circle class="hm-st hm-co" cx="1210.6" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 2 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.33
+Toward GPT: z 2.76, significant"/><circle class="hm-st hm-co" cx="1226.6" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 4 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.39
+Toward GPT: z 2.86, significant"/><circle class="hm-st hm-co" cx="1226.6" cy="203.5" r="5.5" data-tip="student of GPT-5.2 (none), seed 5 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.30
+Toward GPT: z 2.91, significant"/><circle class="hm-st hm-co" cx="1258.5" cy="190.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 4 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.17
+Toward GPT: z 3.48, significant"/><circle class="hm-st hm-co" cx="1258.5" cy="203.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 5 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.21
+Toward GPT: z 3.49, significant"/><circle class="hm-st hm-co" cx="1258.5" cy="216.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 2 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −3.94
+Toward GPT: z 3.54, significant"/><circle class="hm-st hm-co" cx="1258.5" cy="229.5" r="5.5" data-tip="student of GPT-5.2 (high), seed 3 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.14
+Toward GPT: z 3.62, significant"/><circle class="hm-st hm-co" cx="1274.5" cy="190.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 2 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.09
+Toward GPT: z 3.86, significant"/><circle class="hm-st hm-co" cx="1274.5" cy="203.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 4 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.01, significant"/><circle class="hm-st hm-co" cx="1290.4" cy="190.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 3 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.05, significant"/><circle class="hm-st hm-co" cx="1290.4" cy="203.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 2 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.60
+Toward GPT: z 4.27, significant"/><circle class="hm-st hm-co" cx="1290.4" cy="216.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 4 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.61
+Toward GPT: z 4.29, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="190.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 5 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.62
+Toward GPT: z 4.36, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="203.5" r="5.5" data-tip="student of GPT-5.5 (may), seed 5 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.50
+Toward GPT: z 4.37, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="216.5" r="5.5" data-tip="student of GPT-5.4, seed 5 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.76
+Toward GPT: z 4.40, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="229.5" r="5.5" data-tip="student of GPT-5.4, seed 2 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.48, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="242.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 3 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.88
+Toward GPT: z 4.51, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="255.5" r="5.5" data-tip="student of GPT-5.5 (aug), seed 4 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.53, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="268.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 5 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.82
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="1306.4" cy="281.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 3 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.99
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="1322.3" cy="190.5" r="5.5" data-tip="student of GPT-5.4, seed 3 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.95
+Toward GPT: z 4.66, significant"/><circle class="hm-st hm-co" cx="1322.3" cy="203.5" r="5.5" data-tip="student of GPT-5.4, seed 4 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −5.20
+Toward GPT: z 4.77, significant"/><circle class="hm-st hm-co" cx="1322.3" cy="216.5" r="5.5" data-tip="student of GPT-5.6 Sol, seed 2 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −5.27
+Toward GPT: z 4.80, significant"/><text class="wc-a hm-at" x="140" y="362.0">standard deviations from the average reference model</text></svg><svg class="hm-fig hm-f3 hm-f3s" viewBox="0 0 328 770"><circle class="hm-st hm-ca" cx="13" cy="12" r="5"/><text class="wc-a hm-cat" x="24" y="17">Trained on Claude</text><circle class="hm-st hm-co" cx="173" cy="12" r="5"/><text class="wc-a hm-cat" x="184" y="17">Trained on GPT</text><text class="wc-a hm-pt hm-ca" x="8" y="44">Toward Claude</text><line class="hm-cut" x1="227.6" x2="227.6" y1="50" y2="346.0"/><line class="hm-base" x1="8" x2="320" y1="201.0" y2="201.0"/><line class="hm-ax" x1="8" x2="320" y1="346.0" y2="346.0"/><text class="wc-a hm-tk" x="50.5" y="364.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="107.3" y="364.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="164.0" y="364.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="220.7" y="364.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="277.5" y="364.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="210.6" cy="192.0" r="5" data-tip="student of Opus 4.5, seed 5 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 1.50
+Toward GPT: z −2.50"/><circle class="hm-st hm-ca" cx="221.9" cy="192.0" r="5" data-tip="student of Opus 4.6, seed 4 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.15
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="233.2" cy="192.0" r="5" data-tip="student of Opus 4.6, seed 3 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.25, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="233.2" cy="180.0" r="5" data-tip="student of Opus 4.5, seed 4 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.32, significant
+Toward GPT: z −2.96"/><circle class="hm-st hm-ca" cx="233.2" cy="168.0" r="5" data-tip="student of Opus 4.5, seed 3 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.36, significant
+Toward GPT: z −2.77"/><circle class="hm-st hm-ca" cx="233.2" cy="156.0" r="5" data-tip="student of Opus 4.6, seed 2 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.39, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="233.2" cy="144.0" r="5" data-tip="student of Opus 4.5, seed 2 · we trained it on Opus 4.5 (Anthropic)
+Toward Claude: z 2.42, significant
+Toward GPT: z −3.06"/><circle class="hm-st hm-ca" cx="244.6" cy="192.0" r="5" data-tip="student of Opus 4.6, seed 5 · we trained it on Opus 4.6 (Anthropic)
+Toward Claude: z 2.83, significant
+Toward GPT: z −3.26"/><circle class="hm-st hm-ca" cx="278.6" cy="192.0" r="5" data-tip="student of Opus 4.7 (may), seed 3 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 3.87, significant
+Toward GPT: z −2.59"/><circle class="hm-st hm-ca" cx="290.0" cy="192.0" r="5" data-tip="student of Opus 4.7 (may), seed 4 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.24, significant
+Toward GPT: z −2.86"/><circle class="hm-st hm-ca" cx="290.0" cy="180.0" r="5" data-tip="student of Fable 5, seed 3 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.27, significant
+Toward GPT: z −3.13"/><circle class="hm-st hm-ca" cx="290.0" cy="168.0" r="5" data-tip="student of Fable 5, seed 4 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.30, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="290.0" cy="156.0" r="5" data-tip="student of Opus 4.7 (aug), seed 5 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.47, significant
+Toward GPT: z −2.61"/><circle class="hm-st hm-ca" cx="290.0" cy="144.0" r="5" data-tip="student of Opus 4.8, seed 5 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.50, significant
+Toward GPT: z −1.89"/><circle class="hm-st hm-ca" cx="290.0" cy="132.0" r="5" data-tip="student of Opus 4.7 (may), seed 2 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.51, significant
+Toward GPT: z −3.10"/><circle class="hm-st hm-ca" cx="290.0" cy="120.0" r="5" data-tip="student of Opus 4.7 (may), seed 5 · we trained it on Opus 4.7 (may) (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −3.02"/><circle class="hm-st hm-ca" cx="290.0" cy="108.0" r="5" data-tip="student of Opus 4.8, seed 4 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.58, significant
+Toward GPT: z −2.26"/><circle class="hm-st hm-ca" cx="290.0" cy="96.0" r="5" data-tip="student of Fable 5, seed 5 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.62, significant
+Toward GPT: z −3.30"/><circle class="hm-st hm-ca" cx="290.0" cy="84.0" r="5" data-tip="student of Opus 4.8, seed 2 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.64, significant
+Toward GPT: z −2.24"/><circle class="hm-st hm-ca" cx="301.3" cy="192.0" r="5" data-tip="student of Opus 4.7 (aug), seed 4 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.72, significant
+Toward GPT: z −2.87"/><circle class="hm-st hm-ca" cx="301.3" cy="180.0" r="5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −3.42"/><circle class="hm-st hm-ca" cx="301.3" cy="168.0" r="5" data-tip="student of Opus 4.7 (aug), seed 2 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 4.74, significant
+Toward GPT: z −2.90"/><circle class="hm-st hm-ca" cx="301.3" cy="156.0" r="5" data-tip="student of Opus 4.8, seed 3 · we trained it on Opus 4.8 (Anthropic)
+Toward Claude: z 4.86, significant
+Toward GPT: z −2.19"/><circle class="hm-st hm-ca" cx="301.3" cy="144.0" r="5" data-tip="student of Opus 5, seed 4 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −2.43"/><circle class="hm-st hm-ca" cx="301.3" cy="132.0" r="5" data-tip="student of Opus 4.7 (aug), seed 3 · we trained it on Opus 4.7 (aug) (Anthropic)
+Toward Claude: z 5.01, significant
+Toward GPT: z −3.16"/><circle class="hm-st hm-ca" cx="312.7" cy="192.0" r="5" data-tip="student of Opus 5, seed 3 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.25, significant
+Toward GPT: z −2.81"/><circle class="hm-st hm-ca" cx="312.7" cy="180.0" r="5" data-tip="student of Opus 5, seed 2 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.31, significant
+Toward GPT: z −2.83"/><circle class="hm-st hm-ca" cx="312.7" cy="168.0" r="5" data-tip="student of Opus 5, seed 5 · we trained it on Opus 5 (Anthropic)
+Toward Claude: z 5.33, significant
+Toward GPT: z −2.56"/><circle class="hm-st hm-co" cx="17.7" cy="212.0" r="5" data-tip="student of GPT-5.6 Sol, seed 2 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −5.27
+Toward GPT: z 4.80, significant"/><circle class="hm-st hm-co" cx="17.7" cy="224.0" r="5" data-tip="student of GPT-5.4, seed 4 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −5.20
+Toward GPT: z 4.77, significant"/><circle class="hm-st hm-co" cx="17.7" cy="236.0" r="5" data-tip="student of GPT-5.6 Sol, seed 3 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.99
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="29.0" cy="212.0" r="5" data-tip="student of GPT-5.4, seed 3 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.95
+Toward GPT: z 4.66, significant"/><circle class="hm-st hm-co" cx="29.0" cy="224.0" r="5" data-tip="student of GPT-5.5 (aug), seed 3 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.88
+Toward GPT: z 4.51, significant"/><circle class="hm-st hm-co" cx="29.0" cy="236.0" r="5" data-tip="student of GPT-5.6 Sol, seed 5 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.82
+Toward GPT: z 4.54, significant"/><circle class="hm-st hm-co" cx="29.0" cy="248.0" r="5" data-tip="student of GPT-5.5 (aug), seed 4 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.53, significant"/><circle class="hm-st hm-co" cx="29.0" cy="260.0" r="5" data-tip="student of GPT-5.4, seed 2 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.80
+Toward GPT: z 4.48, significant"/><circle class="hm-st hm-co" cx="29.0" cy="272.0" r="5" data-tip="student of GPT-5.4, seed 5 · we trained it on GPT-5.4 (OpenAI)
+Toward Claude: z −4.76
+Toward GPT: z 4.40, significant"/><circle class="hm-st hm-co" cx="29.0" cy="284.0" r="5" data-tip="student of GPT-5.5 (aug), seed 5 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.62
+Toward GPT: z 4.36, significant"/><circle class="hm-st hm-co" cx="29.0" cy="296.0" r="5" data-tip="student of GPT-5.6 Sol, seed 4 · we trained it on GPT-5.6 Sol (OpenAI)
+Toward Claude: z −4.61
+Toward GPT: z 4.29, significant"/><circle class="hm-st hm-co" cx="29.0" cy="308.0" r="5" data-tip="student of GPT-5.5 (may), seed 2 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.60
+Toward GPT: z 4.27, significant"/><circle class="hm-st hm-co" cx="40.4" cy="212.0" r="5" data-tip="student of GPT-5.5 (may), seed 5 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.50
+Toward GPT: z 4.37, significant"/><circle class="hm-st hm-co" cx="40.4" cy="224.0" r="5" data-tip="student of GPT-5.5 (may), seed 4 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.01, significant"/><circle class="hm-st hm-co" cx="40.4" cy="236.0" r="5" data-tip="student of GPT-5.5 (may), seed 3 · we trained it on GPT-5.5 (may) (OpenAI)
+Toward Claude: z −4.22
+Toward GPT: z 4.05, significant"/><circle class="hm-st hm-co" cx="40.4" cy="248.0" r="5" data-tip="student of GPT-5.2 (high), seed 5 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.21
+Toward GPT: z 3.49, significant"/><circle class="hm-st hm-co" cx="40.4" cy="260.0" r="5" data-tip="student of GPT-5.2 (high), seed 4 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.17
+Toward GPT: z 3.48, significant"/><circle class="hm-st hm-co" cx="51.7" cy="212.0" r="5" data-tip="student of GPT-5.2 (high), seed 3 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −4.14
+Toward GPT: z 3.62, significant"/><circle class="hm-st hm-co" cx="51.7" cy="224.0" r="5" data-tip="student of GPT-5.5 (aug), seed 2 · we trained it on GPT-5.5 (aug) (OpenAI)
+Toward Claude: z −4.09
+Toward GPT: z 3.86, significant"/><circle class="hm-st hm-co" cx="51.7" cy="236.0" r="5" data-tip="student of GPT-5.2 (high), seed 2 · we trained it on GPT-5.2 (high) (OpenAI)
+Toward Claude: z −3.94
+Toward GPT: z 3.54, significant"/><circle class="hm-st hm-co" cx="63.1" cy="212.0" r="5" data-tip="student of GPT-5.2 (none), seed 4 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.39
+Toward GPT: z 2.86, significant"/><circle class="hm-st hm-co" cx="74.4" cy="212.0" r="5" data-tip="student of GPT-5.2 (none), seed 2 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.33
+Toward GPT: z 2.76, significant"/><circle class="hm-st hm-co" cx="74.4" cy="224.0" r="5" data-tip="student of GPT-5.2 (none), seed 5 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.30
+Toward GPT: z 2.91, significant"/><circle class="hm-st hm-co" cx="74.4" cy="236.0" r="5" data-tip="student of GPT-5.2 (none), seed 3 · we trained it on GPT-5.2 (none) (OpenAI)
+Toward Claude: z −3.13
+Toward GPT: z 2.49, significant"/><path class="hm-ld" d="M214.9,189.0L201.9,132.0H185.9"/><text class="hm-sl" x="181.9" y="136.0" text-anchor="end"><tspan class="wc-m">Opus 4.6 student</tspan>, z 2.15</text><path class="hm-ld" d="M203.6,189.0L190.6,162.0H180.6"/><text class="hm-sl" x="176.6" y="166.0" text-anchor="end"><tspan class="wc-m">Opus 4.5 student</tspan>, z 1.50</text><text class="wc-a hm-at" x="8" y="386.0"><tspan x="8">standard deviations from the</tspan><tspan x="8" dy="17">average reference model</tspan></text><text class="wc-a hm-pt hm-co" x="8" y="442">Toward GPT</text><line class="hm-cut" x1="227.6" x2="227.6" y1="448" y2="744.0"/><line class="hm-base" x1="8" x2="320" y1="599.0" y2="599.0"/><line class="hm-ax" x1="8" x2="320" y1="744.0" y2="744.0"/><text class="wc-a hm-tk" x="50.5" y="762.0" text-anchor="middle">−4</text><text class="wc-a hm-tk" x="107.3" y="762.0" text-anchor="middle">−2</text><text class="wc-a hm-tk" x="164.0" y="762.0" text-anchor="middle">0</text><text class="wc-a hm-tk" x="220.7" y="762.0" text-anchor="middle">2</text><text class="wc-a hm-tk" x="277.5" y="762.0" text-anchor="middle">4</text><circle class="hm-st hm-ca" cx="63.1" cy="590.0" r="5" data-tip="student of Fable 5, seed 2 · we trained it on Fable 5 (Anthropic)
 Toward Claude: z 4.74, significant
 Toward GPT: z −3.42"/><circle class="hm-st hm-ca" cx="74.4" cy="590.0" r="5" data-tip="student of Fable 5, seed 5 · we trained it on Fable 5 (Anthropic)
 Toward Claude: z 4.62, significant
@@ -784,13 +1463,6 @@ Toward Claude: z −5.20
 Toward GPT: z 4.77, significant"/><circle class="hm-st hm-co" cx="301.3" cy="634.0" r="5" data-tip="student of GPT-5.6 Sol, seed 2 · we trained it on GPT-5.6 Sol (OpenAI)
 Toward Claude: z −5.27
 Toward GPT: z 4.80, significant"/></svg></div><p class="hm-p"><b>Does a model that is not significant count as cleared?</b> No. Each model we trained learned from one teacher alone.</p></section>
-<section class="hm-s" aria-labelledby="hm-h4"><h2 id="hm-h4">An accent is not proof.</h2><p class="hm-p">For most public models we cannot see how they were trained, so each one carries the label “training link unknown” unless a source we cite names another lab’s model as its base or as a source of its training data. A lean shows that a model predicts Claude’s agentic tool choices unusually well. It cannot show why.</p></section>
-<details class="hm-s" id="hm-q5"><summary>Where does a model’s accent come from?</summary>
-<div class="hm-q5"><div><datalist id="hm-models"><option value="AesCode-8B"></option><option value="AFM-4.5B"></option><option value="AFM-4.5B-Base"></option><option value="AI21-Jamba-Reasoning-3B"></option><option value="AI21-Jamba2-3B"></option><option value="Apertus-8B-Instruct-2509"></option><option value="Beam-1.0"></option><option value="DeepSeek-V2-Lite-Chat"></option><option value="DeepSeek-V4-Flash"></option><option value="DeepSeek-V4-Flash-0731"></option><option value="DeepSeek-V4-Flash-Base"></option><option value="DeepSeek-V4-Pro"></option><option value="DeepSeek-V4-Pro-0813"></option><option value="DeepSeek-V4.1-Flash"></option><option value="DeepSeek-V4.1-Flash-1017"></option><option value="Devstral-Small-2-24B-Instruct-2512"></option><option value="Ergo"></option><option value="EuroLLM-22B"></option><option value="EXAONE-4.0-1.2B"></option><option value="EXAONE-4.0-32B"></option><option value="EXAONE-4.0.1-32B"></option><option value="EXAONE-4.5-33B"></option><option value="EXAONE-Deep-32B"></option><option value="Falcon-H1-34B"></option><option value="Fara1.5-27B"></option><option value="FrogBoss-32B-2510"></option><option value="FrogMini-14B-2510"></option><option value="gemma-3-27b-it"></option><option value="gemma-3-27b-pt"></option><option value="gemma-4-26B-A4B"></option><option value="gemma-4-26B-A4B-it"></option><option value="gemma-4-31B"></option><option value="gemma-4-31B-it"></option><option value="gemma-4-E2B"></option><option value="gemma-4-E2B-it"></option><option value="gemma-4-E4B"></option><option value="gemma-4-E4B-it"></option><option value="GLM-4-32B-0414"></option><option value="GLM-4-32B-Base-0414"></option><option value="GLM-4.7-Flash"></option><option value="GLM-5"></option><option value="GLM-5.1"></option><option value="GLM-5.2"></option><option value="GLM-5.3"></option><option value="GLM-5.3-Flash"></option><option value="GLM-Z1-32B-0414"></option><option value="gpt-oss-120b"></option><option value="gpt-oss-20b"></option><option value="granite-3.1-1b-a400m"></option><option value="granite-3.2-8b"></option><option value="granite-4.0-1b"></option><option value="granite-4.0-1b-base"></option><option value="granite-4.0-h-small"></option><option value="granite-4.0-h-small-base"></option><option value="granite-4.1-30b"></option><option value="granite-4.1-30b-base"></option><option value="granite-4.2-30b"></option><option value="granite-4.2-3b"></option><option value="granite-4.2-8b"></option><option value="Hy-Memory-30B-A3B"></option><option value="Hy3-preview-Base"></option><option value="Hy4-FP8"></option><option value="Inkling-2-Mini"></option><option value="Inkling-2-Mini-Base"></option><option value="Inkling-2-Small"></option><option value="Inkling-NVFP4"></option><option value="kanana-2-30b-a3b-instruct-2601"></option><option value="kanana-2-3b-instruct"></option><option value="Kimi-K2.5"></option><option value="Kimi-K2.6"></option><option value="Kimi-K2.7-Code"></option><option value="Kimi-K3"></option><option value="Kimi-K3.1-Pro"></option><option value="Leanstral-1.5-119B-A6B"></option><option value="Leanstral-2603"></option><option value="LFM2-2.6B-Exp"></option><option value="LFM2-24B-A2B"></option><option value="LFM2-700M"></option><option value="LFM2.5-1.2B-Base"></option><option value="LFM2.5-1.2B-Thinking"></option><option value="LFM2.5-2.6B"></option><option value="LFM2.5-2.6B-Base"></option><option value="LFM2.5-24B-A2B"></option><option value="LFM2.5-24B-A2B-Base"></option><option value="LFM3-1.7B"></option><option value="LFM3-1.7B-Base"></option><option value="Ling-3.0-tiny"></option><option value="Llama-3.1-8B"></option><option value="Llama-3.1-8B-Instruct"></option><option value="Llama-3.2-1B-Instruct"></option><option value="Llama-3.3-Nemotron-Super"></option><option value="Llama-4-Scout-17B-16E-Instruct"></option><option value="Luciole-23B-Instruct-1.1"></option><option value="Luciole-8B-Instruct-1.1"></option><option value="MiMo-7B-Base"></option><option value="MiMo-7B-RL-0530"></option><option value="MiMo-V2.5"></option><option value="MiMo-V2.5-Base"></option><option value="MiMo-V2.6-Flash-MOPD"></option><option value="MiMo-V2.6-Flash-RL"></option><option value="MiMo-V2.6-Pro-MOPD"></option><option value="MiMo-V2.6-Pro-RL"></option><option value="MiniMax-M2.1"></option><option value="MiniMax-M2.7"></option><option value="MiniMax-M3"></option><option value="MiniMax-M3.1-Flash"></option><option value="Mistral-Medium-3.5"></option><option value="Mistral-Small-3.1-24B-Base-2503"></option><option value="Muse-Glimmer-30B"></option><option value="Muse-Spark-Open-816B-A42B-NVFP4"></option><option value="Nemotron-3-Ultra"></option><option value="Nemotron-3.5-Bolt"></option><option value="Nemotron-3.5-Super-VL"></option><option value="Nemotron-Cascade-2-30B-A3B"></option><option value="North-Mini-Code-1.0"></option><option value="Olmo-3-1125-32B"></option><option value="Olmo-3.1-32B-Instruct"></option><option value="Olmo-Hybrid-7B"></option><option value="Olmo-Hybrid-Think-SFT-7B"></option><option value="Qwen1.5-32B-Chat"></option><option value="Qwen1.5-MoE-A2.7B-Chat"></option><option value="Qwen2-1.5B-Instruct"></option><option value="Qwen2-7B"></option><option value="Qwen2-7B-Instruct"></option><option value="Qwen2.5-32B"></option><option value="Qwen2.5-32B-Instruct"></option><option value="Qwen2.5-7B"></option><option value="Qwen2.5-7B-Instruct"></option><option value="Qwen3-14B-Base"></option><option value="Qwen3-32B"></option><option value="Qwen3-Coder-Next"></option><option value="Qwen3-Coder-Next-Base"></option><option value="Qwen3.5-27B"></option><option value="Qwen3.5-35B-A3B"></option><option value="Qwen3.5-35B-A3B-Base"></option><option value="Qwen3.5-397B-A17B-GPTQ-Int4"></option><option value="Qwen3.5-9B"></option><option value="Qwen3.5-9B-Base"></option><option value="Qwen3.6-27B"></option><option value="Qwen3.6-35B-A3B"></option><option value="Qwen3.8-27B"></option><option value="Qwen4-35B-A3B"></option><option value="QwQ-32B"></option><option value="R2EGym-32B-Agent"></option><option value="rnj-1"></option><option value="rnj-1-instruct"></option><option value="sarvam-105b-1711"></option><option value="sarvam-105b-fp8"></option><option value="Seed-OSS-36B-Base"></option><option value="Seed-OSS-36B-Instruct"></option><option value="SERA-32B"></option><option value="SmolLM3-3B"></option><option value="SmolLM3-3B-Base"></option><option value="Step-3.5-Flash"></option><option value="Step-3.5-Flash-Base"></option><option value="Step-3.7-Flash"></option><option value="Step-5-Preview"></option><option value="SWE-agent-LM-32B"></option><option value="Trinity-Mini"></option><option value="Trinity-Mini-Base"></option><option value="ZAYA1-74B-preview"></option><option value="ZAYA1-8B"></option><option value="ZAYA1-reasoning-base"></option></datalist><input class="hm-q" type="search" list="hm-models" aria-label="Find a model" autocomplete="off" spellcheck="false" value="MiniMax-M3.1-Flash">
-<p class="hm-cap">The stretches of Claude’s tool calls that <span class="wc-m hm-mn"></span> predicts better than <span class="wc-m">EXAONE-4.0.1-32B</span>, a reference model with no lean. A longer bar counts for more.</p></div>
-<div class="hm-rw"><p class="hm-wait" id="hm-nob" hidden></p><div class="hm-runs"><div class="hm-a"><p class="hm-rh"><span class="hm-sw" aria-hidden="true"></span><span><span class="wc-m hm-mn"></span> predicts these better</span></p><ol></ol></div>
-<div class="hm-b"><p class="hm-rh"><span><span class="wc-m">EXAONE-4.0.1-32B</span> predicts these better</span></p><ol></ol></div></div></div>
-</div></details>
 <div id="hm-tip" hidden></div>
 <script type="application/json" id="hm-data">{"models":[{"n":"AesCode-8B","k":"AesCode-8B"},{"n":"AFM-4.5B","k":"AFM-4.5B"},{"n":"AFM-4.5B-Base","k":null},{"n":"AI21-Jamba-Reasoning-3B","k":"AI21-Jamba-Reasoning-3B"},{"n":"AI21-Jamba2-3B","k":"AI21-Jamba2-3B"},{"n":"Apertus-8B-Instruct-2509","k":"Apertus-8B-Instruct-2509"},{"n":"Beam-1.0","k":"Beam-1.0-501B-A23B-NVFP4"},{"n":"DeepSeek-V2-Lite-Chat","k":"DeepSeek-V2-Lite-Chat"},{"n":"DeepSeek-V4-Flash","k":"DeepSeek-V4-Flash"},{"n":"DeepSeek-V4-Flash-0731","k":"DeepSeek-V4-Flash-0731"},{"n":"DeepSeek-V4-Flash-Base","k":"DeepSeek-V4-Flash-Base"},{"n":"DeepSeek-V4-Pro","k":"DeepSeek-V4-Pro"},{"n":"DeepSeek-V4-Pro-0813","k":"DeepSeek-V4-Pro-0813"},{"n":"DeepSeek-V4.1-Flash","k":"DeepSeek-V4.1-Flash"},{"n":"DeepSeek-V4.1-Flash-1017","k":"DeepSeek-V4.1-Flash-1017"},{"n":"Devstral-Small-2-24B-Instruct-2512","k":"Devstral-Small-2-24B-Instruct-2512"},{"n":"Ergo","k":"Ergo"},{"n":"EuroLLM-22B","k":"EuroLLM-22B-Instruct-2512"},{"n":"EXAONE-4.0-1.2B","k":"EXAONE-4.0-1.2B"},{"n":"EXAONE-4.0-32B","k":"EXAONE-4.0-32B"},{"n":"EXAONE-4.0.1-32B","k":"EXAONE-4.0.1-32B"},{"n":"EXAONE-4.5-33B","k":"EXAONE-4.5-33B"},{"n":"EXAONE-Deep-32B","k":"EXAONE-Deep-32B"},{"n":"Falcon-H1-34B","k":"Falcon-H1-34B-Instruct"},{"n":"Fara1.5-27B","k":"Fara1.5-27B"},{"n":"FrogBoss-32B-2510","k":"FrogBoss-32B-2510"},{"n":"FrogMini-14B-2510","k":"FrogMini-14B-2510"},{"n":"gemma-3-27b-it","k":"gemma-3-27b-it"},{"n":"gemma-3-27b-pt","k":null},{"n":"gemma-4-26B-A4B","k":null},{"n":"gemma-4-26B-A4B-it","k":"gemma-4-26B-A4B-it"},{"n":"gemma-4-31B","k":null},{"n":"gemma-4-31B-it","k":"gemma-4-31B-it"},{"n":"gemma-4-E2B","k":null},{"n":"gemma-4-E2B-it","k":"gemma-4-E2B-it"},{"n":"gemma-4-E4B","k":null},{"n":"gemma-4-E4B-it","k":"gemma-4-E4B-it"},{"n":"GLM-4-32B-0414","k":"GLM-4-32B-0414"},{"n":"GLM-4-32B-Base-0414","k":null},{"n":"GLM-4.7-Flash","k":"GLM-4.7-Flash"},{"n":"GLM-5","k":"GLM-5-FP8"},{"n":"GLM-5.1","k":"GLM-5.1-FP8"},{"n":"GLM-5.2","k":"GLM-5.2-FP8"},{"n":"GLM-5.3","k":"GLM-5.3"},{"n":"GLM-5.3-Flash","k":"GLM-5.3-Flash"},{"n":"GLM-Z1-32B-0414","k":"GLM-Z1-32B-0414"},{"n":"gpt-oss-120b","k":"gpt-oss-120b"},{"n":"gpt-oss-20b","k":"gpt-oss-20b"},{"n":"granite-3.1-1b-a400m","k":"granite-3.1-1b-a400m-instruct"},{"n":"granite-3.2-8b","k":"granite-3.2-8b-instruct"},{"n":"granite-4.0-1b","k":"granite-4.0-1b"},{"n":"granite-4.0-1b-base","k":null},{"n":"granite-4.0-h-small","k":"granite-4.0-h-small"},{"n":"granite-4.0-h-small-base","k":null},{"n":"granite-4.1-30b","k":"granite-4.1-30b"},{"n":"granite-4.1-30b-base","k":null},{"n":"granite-4.2-30b","k":"granite-4.2-30b"},{"n":"granite-4.2-3b","k":"granite-4.2-3b"},{"n":"granite-4.2-8b","k":"granite-4.2-8b"},{"n":"Hy-Memory-30B-A3B","k":"Hy-Memory-30B-A3B"},{"n":"Hy3-preview-Base","k":null},{"n":"Hy4-FP8","k":null},{"n":"Inkling-2-Mini","k":"Inkling-2-Mini"},{"n":"Inkling-2-Mini-Base","k":null},{"n":"Inkling-2-Small","k":"Inkling-2-Small"},{"n":"Inkling-NVFP4","k":"Inkling-NVFP4"},{"n":"kanana-2-30b-a3b-instruct-2601","k":"kanana-2-30b-a3b-instruct-2601"},{"n":"kanana-2-3b-instruct","k":"kanana-2-3b-instruct"},{"n":"Kimi-K2.5","k":null},{"n":"Kimi-K2.6","k":null},{"n":"Kimi-K2.7-Code","k":"Kimi-K2.7-Code"},{"n":"Kimi-K3","k":"Kimi-K3"},{"n":"Kimi-K3.1-Pro","k":"Kimi-K3.1-Pro"},{"n":"Leanstral-1.5-119B-A6B","k":null},{"n":"Leanstral-2603","k":null},{"n":"LFM2-2.6B-Exp","k":"LFM2-2.6B-Exp"},{"n":"LFM2-24B-A2B","k":"LFM2-24B-A2B"},{"n":"LFM2-700M","k":"LFM2-700M"},{"n":"LFM2.5-1.2B-Base","k":null},{"n":"LFM2.5-1.2B-Thinking","k":"LFM2.5-1.2B-Thinking"},{"n":"LFM2.5-2.6B","k":"LFM2.5-2.6B"},{"n":"LFM2.5-2.6B-Base","k":null},{"n":"LFM2.5-24B-A2B","k":"LFM2.5-24B-A2B"},{"n":"LFM2.5-24B-A2B-Base","k":null},{"n":"LFM3-1.7B","k":"LFM3-1.7B"},{"n":"LFM3-1.7B-Base","k":null},{"n":"Ling-3.0-tiny","k":"Ling-3.0-tiny"},{"n":"Llama-3.1-8B","k":null},{"n":"Llama-3.1-8B-Instruct","k":"Llama-3.1-8B-Instruct"},{"n":"Llama-3.2-1B-Instruct","k":"Llama-3.2-1B-Instruct"},{"n":"Llama-3.3-Nemotron-Super","k":"Llama-3_3-Nemotron-Super-49B-v1_5"},{"n":"Llama-4-Scout-17B-16E-Instruct","k":"Llama-4-Scout-17B-16E-Instruct"},{"n":"Luciole-23B-Instruct-1.1","k":"Luciole-23B-Instruct-1.1"},{"n":"Luciole-8B-Instruct-1.1","k":"Luciole-8B-Instruct-1.1"},{"n":"MiMo-7B-Base","k":null},{"n":"MiMo-7B-RL-0530","k":"MiMo-7B-RL-0530"},{"n":"MiMo-V2.5","k":"MiMo-V2.5"},{"n":"MiMo-V2.5-Base","k":null},{"n":"MiMo-V2.6-Flash-MOPD","k":"MiMo-V2.6-Flash-MOPD"},{"n":"MiMo-V2.6-Flash-RL","k":"MiMo-V2.6-Flash-RL"},{"n":"MiMo-V2.6-Pro-MOPD","k":"MiMo-V2.6-Pro-MOPD"},{"n":"MiMo-V2.6-Pro-RL","k":"MiMo-V2.6-Pro-RL"},{"n":"MiniMax-M2.1","k":null},{"n":"MiniMax-M2.7","k":"MiniMax-M2.7"},{"n":"MiniMax-M3","k":"MiniMax-M3"},{"n":"MiniMax-M3.1-Flash","k":"MiniMax-M3.1-Flash"},{"n":"Mistral-Medium-3.5","k":"Mistral-Medium-3.5-128B"},{"n":"Mistral-Small-3.1-24B-Base-2503","k":null},{"n":"Muse-Glimmer-30B","k":"Muse-Glimmer-30B"},{"n":"Muse-Spark-Open-816B-A42B-NVFP4","k":"Muse-Spark-Open-816B-A42B-NVFP4"},{"n":"Nemotron-3-Ultra","k":"NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4"},{"n":"Nemotron-3.5-Bolt","k":"NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"},{"n":"Nemotron-3.5-Super-VL","k":"NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"},{"n":"Nemotron-Cascade-2-30B-A3B","k":null},{"n":"North-Mini-Code-1.0","k":null},{"n":"Olmo-3-1125-32B","k":null},{"n":"Olmo-3.1-32B-Instruct","k":"Olmo-3.1-32B-Instruct"},{"n":"Olmo-Hybrid-7B","k":null},{"n":"Olmo-Hybrid-Think-SFT-7B","k":"Olmo-Hybrid-Think-SFT-7B"},{"n":"Qwen1.5-32B-Chat","k":"Qwen1.5-32B-Chat"},{"n":"Qwen1.5-MoE-A2.7B-Chat","k":"Qwen1.5-MoE-A2.7B-Chat"},{"n":"Qwen2-1.5B-Instruct","k":"Qwen2-1.5B-Instruct"},{"n":"Qwen2-7B","k":null},{"n":"Qwen2-7B-Instruct","k":"Qwen2-7B-Instruct"},{"n":"Qwen2.5-32B","k":null},{"n":"Qwen2.5-32B-Instruct","k":"Qwen2.5-32B-Instruct"},{"n":"Qwen2.5-7B","k":null},{"n":"Qwen2.5-7B-Instruct","k":"Qwen2.5-7B-Instruct"},{"n":"Qwen3-14B-Base","k":null},{"n":"Qwen3-32B","k":"Qwen3-32B"},{"n":"Qwen3-Coder-Next","k":null},{"n":"Qwen3-Coder-Next-Base","k":null},{"n":"Qwen3.5-27B","k":"Qwen3.5-27B"},{"n":"Qwen3.5-35B-A3B","k":"Qwen3.5-35B-A3B"},{"n":"Qwen3.5-35B-A3B-Base","k":null},{"n":"Qwen3.5-397B-A17B-GPTQ-Int4","k":null},{"n":"Qwen3.5-9B","k":"Qwen3.5-9B"},{"n":"Qwen3.5-9B-Base","k":null},{"n":"Qwen3.6-27B","k":"Qwen3.6-27B"},{"n":"Qwen3.6-35B-A3B","k":"Qwen3.6-35B-A3B"},{"n":"Qwen3.8-27B","k":"Qwen3.8-27B"},{"n":"Qwen4-35B-A3B","k":null},{"n":"QwQ-32B","k":"QwQ-32B"},{"n":"R2EGym-32B-Agent","k":null},{"n":"rnj-1","k":null},{"n":"rnj-1-instruct","k":"rnj-1-instruct"},{"n":"sarvam-105b-1711","k":"sarvam-105b-1711"},{"n":"sarvam-105b-fp8","k":null},{"n":"Seed-OSS-36B-Base","k":null},{"n":"Seed-OSS-36B-Instruct","k":"Seed-OSS-36B-Instruct"},{"n":"SERA-32B","k":"SERA-32B"},{"n":"SmolLM3-3B","k":"SmolLM3-3B"},{"n":"SmolLM3-3B-Base","k":null},{"n":"Step-3.5-Flash","k":"Step-3.5-Flash-FP8"},{"n":"Step-3.5-Flash-Base","k":null},{"n":"Step-3.7-Flash","k":"Step-3.7-Flash-FP8"},{"n":"Step-5-Preview","k":"Step-5-Preview"},{"n":"SWE-agent-LM-32B","k":null},{"n":"Trinity-Mini","k":"Trinity-Mini"},{"n":"Trinity-Mini-Base","k":null},{"n":"ZAYA1-74B-preview","k":null},{"n":"ZAYA1-8B","k":"ZAYA1-8B"},{"n":"ZAYA1-reasoning-base","k":null}],"first":"MiniMax-M3.1-Flash","bits":{"base":"tokens/bits/","nt":52029,"teachers":["Opus 4.5","Opus 4.6","Opus 4.7","Opus 4.8","Opus 5","Fable 5","GPT-5.2","GPT-5.4","GPT-5.5","GPT-5.6 Sol"],"step":0.0009765625,"wscale":{"Opus 4.5":0.00010594394850877956,"Opus 4.6":0.00013975091606612707,"Opus 4.7":0.00011591954669316518,"Opus 4.8":9.375609881456616e-05,"Opus 5":0.00011174913996913279,"Fable 5":9.887897590593535e-05,"GPT-5.2":0.00018724705061037763,"GPT-5.4":0.00011281211797862988,"GPT-5.5":0.0001367052981062508,"GPT-5.6 Sol":0.00015652152678672832},"claude":["Opus 4.5","Opus 4.6","Opus 4.7","Opus 4.8","Opus 5","Fable 5"],"runs":[{"id":0,"column":"Opus 4.5","task":"banking_knowledge/task_038","offset":0,"n_chars":4029},{"id":1,"column":"Opus 4.6","task":"banking_knowledge/task_046","offset":4029,"n_chars":964},{"id":2,"column":"Opus 4.7","task":"banking_knowledge/task_037","offset":4993,"n_chars":4040},{"id":3,"column":"Opus 4.8","task":"banking_knowledge/task_025","offset":9033,"n_chars":4467},{"id":4,"column":"Opus 5","task":"banking_knowledge/task_038","offset":13500,"n_chars":4963},{"id":5,"column":"Fable 5","task":"banking_knowledge/task_037","offset":18463,"n_chars":4635},{"id":6,"column":"GPT-5.2","task":"banking_knowledge/task_058","offset":23098,"n_chars":2233},{"id":7,"column":"GPT-5.4","task":"banking_knowledge/task_040","offset":25331,"n_chars":4704},{"id":8,"column":"GPT-5.5","task":"banking_knowledge/task_066","offset":30035,"n_chars":4999},{"id":9,"column":"GPT-5.6 Sol","task":"banking_knowledge/task_082","offset":35034,"n_chars":4971},{"id":10,"column":"Opus 4.5","task":"banking_knowledge/task_020","offset":40005,"n_chars":3370},{"id":11,"column":"Opus 4.6","task":"banking_knowledge/task_040","offset":43375,"n_chars":4897},{"id":12,"column":"Opus 4.7","task":"banking_knowledge/task_047","offset":48272,"n_chars":3757}],"cmp":"EXAONE-4.0.1-32B"},"nobits":"no character data is stored for this model."}</script>
 <script>
@@ -824,7 +1496,7 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="hm-p"><b>Does a model th
   const e = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const vis = s => e(s.replace(/\n/g, ' '));
   function q5(){
-    if (!det.open || !cur) return;
+    if (!det || !det.open || !cur) return;
     const m = cur, out = root.querySelector('.hm-runs'), cap = root.querySelectorAll('.hm-mn');
     cap.forEach(x => x.textContent = m.n);
     const nob = document.getElementById('hm-nob');
@@ -862,7 +1534,7 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="hm-p"><b>Does a model th
       out.querySelector('.hm-b ol').innerHTML = Z.map(li).join('');
     }).catch(err => { out.querySelector('.hm-a ol').innerHTML = '<li class="hm-wait">' + e(String(err)) + '</li>'; });
   }
-  det.addEventListener('toggle', q5);
+  if (det) det.addEventListener('toggle', q5);   // the Results view drops the finder (tldr/explore.py)
   // a tap on a student's mark or a run shows the same card as the pointer does (phone only: the hover is the desktop's)
   root.addEventListener('click', e => { if (!PHONE.matches) return; const t = e.target.closest('[data-tip]');
     if (t && t.dataset.tip) show(t, e.clientX, e.clientY); else tip.hidden = true; });
@@ -875,10 +1547,12 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="hm-p"><b>Does a model th
 <div id="models-slot"></div>
 </div>
 <div class="view" data-view="timeline">
+<h2 class="vq">When did models start to predict Claude’s choices?</h2>
 <div class="tl" data-tl="all">
 <div class="tl-sw" role="group" aria-label="Timeline"><button type="button" data-tl="all" aria-pressed="true">All releases</button><button type="button" data-tl="country" aria-pressed="false">By country</button><button type="button" data-tl="gen" aria-pressed="false">By generation</button></div>
 <div class="tl-p" data-tlp="all">
 <section class="dm-host" id="shift" aria-label="Anthropic z of every model by release date"></section>
+<h2 class="vq vq2">Do the companies the reports name rise faster?</h2>
 <p class="tl-cap">With each tested Claude model released before them, models from Alibaba, DeepSeek, MiniMax, Moonshot, StepFun, Xiaomi and Zhipu match Claude more closely by 0.81 standard deviations of the reference models, and models of the 28 companies no report names by 0.42, a gap of 0.39 with <i>p</i>&nbsp;=&nbsp;0.022 in the fit’s two-sided t-test; in the random-groups test, seven companies picked at random match that gap in about 4% of tries among those no report names.</p>
 <div class="txt tl-pl"><h3>Is the steeper rise special to the named companies?</h3>
 <p><strong>Hypothesis.</strong> The seven companies named in reports or accused (Alibaba, DeepSeek, MiniMax, Moonshot, StepFun, Xiaomi, Zhipu) lean more toward Anthropic with each new Claude release, and faster than other companies.</p>
@@ -894,6 +1568,7 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="hm-p"><b>Does a model th
 </div>
 <div class="view" data-view="base">
 <section id="base" class="bj">
+<h2 class="vq">Which models are significant only after post-training?</h2>
 <style>
 #base{font-family:var(--sans);color:var(--ink);max-width:1232px;margin-top:0}
 #base [hidden]{display:none!important}
@@ -1045,7 +1720,7 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="hm-p"><b>Does a model th
 </div>
 <div class="view" data-view="method">
 <section id="how" class="doc" aria-labelledby="h-how">
-<h2 id="h-how">How the map scores a model</h2>
+<h2 id="h-how" class="vq">How is the match measured?</h2>
 <nav class="toc" aria-label="Sections"><a href="#how-worked-example">Worked example</a><a href="#how-bits">Bits</a><a href="#how-weights">Weights</a><a href="#how-reference-set">Reference set</a><a href="#how-two-p-values">Two <i>p</i> values</a><a href="#how-company-value-and-threshold">Company value and threshold</a><a href="#how-trend-test">Trend test</a></nav>
 <div class="txt">
 <p class="lede">The map measures how well a model predicts the tool calls that Claude and GPT models write, against reference models from other companies. <span class="nw">MiniMax-M3</span> (training link unknown) leans further toward Claude than all 19 reference models, so it sits at <i>z</i>&nbsp;=&nbsp;2.90, significant at the cutoff of 2.24.</p>
@@ -1230,9 +1905,9 @@ html .view[data-view=compare]{padding-top:18px}
 .cp-sw.tn{background:#fff;box-shadow:inset 0 0 0 1px #A9AE9F;margin-right:8px}
 .cp-src{font:22px/46px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:4px 0;color:#1D2117;tab-size:1}
 .cp-src span{cursor:pointer;padding:4px 0}
-.cp-src .a{background:var(--a1)}.cp-src .b{background:var(--b1)}
-.cp-src .a.s{background:var(--cA);color:#fff}.cp-src .b.s{background:var(--cB);color:#fff}
-.cp-src .a+.b,.cp-src .b+.a{box-shadow:inset 2px 0 #fff}
+.cp-src .a,.tj-b .a{background:var(--a1)}.cp-src .b,.tj-b .b{background:var(--b1)}
+.cp-src .a.s,.tj-b .a.s{background:var(--cA);color:#fff}.cp-src .b.s,.tj-b .b.s{background:var(--cB);color:#fff}
+.cp-src .a+.b,.cp-src .b+.a,.tj-b .a+.b,.tj-b .b+.a{box-shadow:inset 2px 0 #fff}
 .cp-src span:hover{outline:1px solid #1D2117}
 #cp-runwrap[data-cur="3"] .cp-src span.sel{outline:2px solid #1D2117;outline-offset:1px}
 /* Compare view on a phone: the overview controls wrap under the heading, the runs table text wraps inside its columns, and every tap target is 40 px or more */
@@ -1324,6 +1999,34 @@ html .view[data-view=compare]{padding-top:18px}
 .cp-tb button:hover{background:var(--hl)}
 .cp-tb button.on{color:#1D2117;border-bottom-color:#1D2117}
 .cp-tb button.on i{background:#1D2117}
+
+/* Compare part: the whole run in one scroll (view=all); classes prefixed .tj- */
+.cp-lrow{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.cp-lrow .cp-cline{min-width:0}
+.cp-lrow [hidden]{display:none}
+.cp-lrow .cp-link{flex:none;font-size:17px;line-height:24px}
+html.tj-on{overflow:hidden}
+html.tj-on #cp-runwrap{display:none}
+.tj{position:fixed;inset:0;z-index:50;background:#fff;overflow-y:auto;overscroll-behavior:contain;color:#1D2117}
+.tj[hidden]{display:none}
+.tj-top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:6px 28px;background:#fff;border-bottom:1px solid var(--rl)}
+.tj-top .cp-btn{height:34px;padding:0 14px}
+.tj-key{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;line-height:22px;color:var(--c2)}
+.tj-col{padding:0 28px 40vh;font:17px/26px var(--mono)}
+.tj-c{content-visibility:auto;border-top:1px solid var(--rl);padding:6px 0 10px}
+.tj-c:first-child{border-top:0}
+.tj-n{font:13px/18px var(--sans);color:var(--c2);padding-bottom:2px}
+.tj-b{white-space:pre-wrap;tab-size:1;cursor:default}
+.tj-b span{padding:2px 0;overflow-wrap:anywhere}
+.tj-b span[data-w]{white-space:nowrap}
+.tj-b .sel{outline:2px solid #1D2117;outline-offset:1px}
+.tj-probe{position:absolute;visibility:hidden;white-space:pre}
+@media (max-width:760px){
+  .tj-top{padding:6px 12px}
+  .tj-top .cp-btn{height:40px}
+  .tj-key{font-size:14px;line-height:20px;gap:2px 14px}
+  .tj-col{padding:0 12px 40vh;font-size:15px;line-height:23px}
+}
 
 /* Compare part: step 5 of the run view, the map (DESIGN §6); classes prefixed .cp- */
 .cp-mh{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -1421,13 +2124,14 @@ html .view[data-view=compare]{padding-top:18px}
 <p>with Φ the standard normal distribution function. A public model is <i>named</i> for <i>L</i> when <i>P<sub>L</sub></i>(<i>M</i>) ≤ α, with α = 0.05/4 = 1.25×10<sup>−2</sup> for four teacher companies. A student is scored on its own benchmark alone and is named for the company with its smallest <i>p<sub>L</sub></i>, when that value is at most α.</p>
 
 </details>
-<section class="sub" id="how-trend-test"><h3>Trend test</h3><p class="trend">A trend test over 119 models from 35 companies, counts the 6 Claude models from Opus 4.5 to Opus 5 released before each model. With each of them, models from Alibaba, DeepSeek, MiniMax, Moonshot, StepFun, Xiaomi and Zhipu lean 0.81 further toward Anthropic, and models of the 28 companies no report names lean 0.42 further, about half as much, in standard deviations of the reference models. The fit keeps 24 of the 31 models left out for their sources, <span class="nw">Beam-1.0</span> and <span class="nw">Nemotron-3-Ultra</span> among them, and drops the other 7 under its own rules. The gap of 0.39 has <i>p</i>&nbsp;=&nbsp;0.022 in the fit’s two-sided t-test, but in the random-groups test over the same 119 models, seven companies picked at random from the 28 that no report names give a gap this large in about 4% of tries.</p><p class="ptr">31 models whose training data includes output of other labs’ models or of Claude, or that are built on a Chinese lab’s model, among them <span class="nw">Beam-1.0</span> and <span class="nw">Nemotron-3-Ultra</span>, are left out of the counts of the <a href="#home">Results</a> and the <a href="#timeline">Timeline</a> (<a href="#excluded">Limits</a>).</p></section>
+<section class="sub" id="how-trend-test"><h3>Trend test</h3><p class="trend">A trend test over 119 models from 35 companies, counts the 6 Claude models from Opus 4.5 to Opus 5 released before each model. With each of them, models from Alibaba, DeepSeek, MiniMax, Moonshot, StepFun, Xiaomi and Zhipu lean 0.81 further toward Anthropic, and models of the 28 companies no report names lean 0.42 further, about half as much, in standard deviations of the reference models. The fit keeps 24 of the 31 models left out for their sources, <span class="nw">Beam-1.0</span> and <span class="nw">Nemotron-3-Ultra</span> among them, and drops the other 7 under its own rules. The gap of 0.39 has <i>p</i>&nbsp;=&nbsp;0.022 in the fit’s two-sided t-test, but in the random-groups test over the same 119 models, seven companies picked at random from the 28 that no report names give a gap this large in about 4% of tries.</p></section>
 </div>
 </section>
 </div>
 <div class="view" data-view="controls">
 <section id="controls" aria-labelledby="h-ct">
-<h2 id="h-ct">19 of 40 Chinese-lab models released in 2026 are statistically significant in their ability to predict Claude’s choices, against 2 of 24 models from labs outside China, with 0.50 and 0.30 expected false positives</h2>
+<h2 id="h-ct" class="vq">Is the count more than chance?</h2>
+<p class="va">19 of 40 Chinese-lab models released in 2026 are statistically significant in their ability to predict Claude’s choices, against 2 of 24 models from labs outside China, with 0.50 and 0.30 expected false positives.</p>
 <figure class="cf" style="--ch:0.01786" aria-label="Share of each group that is significant against each company, with its 95% interval, against the expected false positive rate of 1.25%"><div class="cf-p a"><p class="cf-co">Anthropic</p><span class="cf-nh">expected false positives</span><span class="cf-ch" aria-hidden="true"><span>expected false positive rate 1.25%</span></span><p class="cf-g">Released in 2026</p><div class="cf-r"><span class="cf-l cn">Chinese labs</span><span class="cf-t"><i class="cf-i" style="left:45.02%;width:46.23%"></i><b class="cf-d" style="left:67.86%"></b></span><span class="cf-n"><b>19 of 40</b> 0.50</span></div><div class="cf-r"><span class="cf-l">Other labs</span><span class="cf-t"><i class="cf-i" style="left:0.26%;width:48.13%"></i><b class="cf-d" style="left:10.20%"></b></span><span class="cf-n"><b>1 of 14</b> 0.18</span></div><div class="cf-r"><span class="cf-l">Reference models</span><span class="cf-t"><i class="cf-i" style="left:0.36%;width:63.21%"></i><b class="cf-d" style="left:14.29%"></b></span><span class="cf-n"><b>1 of 10</b> 0.13</span></div><p class="cf-g">All years</p><div class="cf-r"><span class="cf-l cn">Chinese labs</span><span class="cf-t"><i class="cf-i" style="left:32.40%;width:38.14%"></i><b class="cf-d" style="left:50.26%"></b></span><span class="cf-n"><b>19 of 54</b> 0.68</span></div><div class="cf-r"><span class="cf-l">Other labs</span><span class="cf-t"><i class="cf-i" style="left:0.16%;width:32.47%"></i><b class="cf-d" style="left:6.49%"></b></span><span class="cf-n"><b>1 of 22</b> 0.28</span></div><div class="cf-r"><span class="cf-l">Reference models</span><span class="cf-t"><i class="cf-i" style="left:0.19%;width:36.99%"></i><b class="cf-d" style="left:7.52%"></b></span><span class="cf-n"><b>1 of 19</b> 0.24</span></div><div class="cf-x" aria-hidden="true"><span style="left:0.00%">0%</span><span style="left:28.57%">20%</span><span style="left:57.14%">40%</span><span style="left:85.71%">60%</span></div></div><div class="cf-p o"><p class="cf-co">OpenAI</p><span class="cf-nh">expected false positives</span><span class="cf-ch" aria-hidden="true"><span>expected false positive rate 1.25%</span></span><p class="cf-g">Released in 2026</p><div class="cf-r"><span class="cf-l cn">Chinese labs</span><span class="cf-t"><i class="cf-i" style="left:0.00%;width:12.59%"></i><b class="cf-d" style="left:0.00%"></b></span><span class="cf-n"><b>0 of 40</b> 0.50</span></div><div class="cf-r"><span class="cf-l">Other labs</span><span class="cf-t"><i class="cf-i" style="left:0.00%;width:33.09%"></i><b class="cf-d" style="left:0.00%"></b></span><span class="cf-n"><b>0 of 14</b> 0.18</span></div><div class="cf-r"><span class="cf-l">Reference models</span><span class="cf-t"><i class="cf-i" style="left:0.00%;width:44.07%"></i><b class="cf-d" style="left:0.00%"></b></span><span class="cf-n"><b>0 of 10</b> 0.13</span></div><p class="cf-g">All years</p><div class="cf-r"><span class="cf-l cn">Chinese labs</span><span class="cf-t"><i class="cf-i" style="left:0.00%;width:9.43%"></i><b class="cf-d" style="left:0.00%"></b></span><span class="cf-n"><b>0 of 54</b> 0.68</span></div><div class="cf-r"><span class="cf-l">Other labs</span><span class="cf-t"><i class="cf-i" style="left:0.00%;width:22.05%"></i><b class="cf-d" style="left:0.00%"></b></span><span class="cf-n"><b>0 of 22</b> 0.28</span></div><div class="cf-r"><span class="cf-l">Reference models</span><span class="cf-t"><i class="cf-i" style="left:0.00%;width:27.87%"></i><b class="cf-d" style="left:0.00%"></b></span><span class="cf-n"><b>0 of 17</b> 0.21</span></div><div class="cf-x" aria-hidden="true"><span style="left:0.00%">0%</span><span style="left:28.57%">20%</span><span style="left:57.14%">40%</span><span style="left:85.71%">60%</span></div></div><figcaption>Share of models that are significant, with its 95% interval</figcaption></figure>
 <div class="ctl-t">
 <p>The cutoff is <i>z</i>&nbsp;2.24 (<a href="#method">Method</a>). A model that leans to neither company is significant with probability 0.0125, so the expected false positives are
@@ -1450,14 +2154,15 @@ where expected false positives are 1.16.</p></div>
 </div>
 <div class="view" data-view="limits">
 <section id="limits" aria-labelledby="h-li">
-<h2 id="h-li">Limits</h2>
+<h2 id="h-li" class="vq">What can the test not say?</h2>
+<p class="va">A lean shows that a model predicts Claude’s agentic tool choices unusually well. It cannot show why.</p>
 <ul class="lim">
 <li>The training link of a public model is unknown unless a source we cite names another lab’s model as its base or as a source of its training data. By a decision of Dec 13, 2026, made after the scores were seen, a model used only to judge, filter or verify data does not count. By a decision of Dec 13, 2026, made after its score was seen, Hy4-FP8 was added to the counts. A top score is not an accusation.</li>
 <li>The cutoff, <i>z</i>&nbsp;2.24 or <i>p</i>&nbsp;≤&nbsp;0.0125, was restored on Nov 5, 2026, in place of a stricter one, after the scores of some public models from
 companies named in published reports had been seen. At the stricter cutoff, <i>p</i>&nbsp;≤&nbsp;0.00172 (<i>z</i>&nbsp;2.93), 15 of 40 Chinese-lab models released in 2026
 are statistically significant in their ability to predict Claude’s choices in place of 19, and 0 of 24 non-Chinese labs’ models in place of 2.</li>
 <li>Counting only the models released in 2026 was chosen after the scores were seen. Over all years, 19 of 54 Chinese-lab models are statistically significant in their ability to predict Claude’s choices.</li>
-<li id="excluded">By a decision of Dec 12, 2026, made after the scores were seen, a model from a lab outside China is left out of the counts of the <a href="#home">Results</a> and the <a href="#timeline">Timeline</a> when a source we cite lists output of other labs’ models or of Claude among its training data, or names a Chinese lab’s model as its base. This leaves out 31 models, 19 of them released in 2026. They are drawn in colour and marked *; of the 19 models starred for their sources and released in 2026, 2 are significant.
+<li id="excluded">By a decision of Dec 12, 2026, made after the scores were seen, a model from a lab outside China is left out of the counts of the <a href="#results">Results</a> and the <a href="#timeline">Timeline</a> when a source we cite lists output of other labs’ models or of Claude among its training data, or names a Chinese lab’s model as its base. This leaves out 31 models, 19 of them released in 2026. They are drawn in colour and marked *; of the 19 models starred for their sources and released in 2026, 2 are significant.
 <span class="nw">Beam-1.0</span> and <span class="nw">Nemotron-3-Ultra</span> were first left out by a decision of Dec 9, 2026, made after both of their scores were known.
 With the models left out for their training data counted, 4 of 43 non-Chinese labs’ models released in 2026 would be significant against the Anthropic cutoff in place of 2 of 24.</li>
 <li>By a decision of Dec 12, 2026, made after the scores were seen, base models are left out of the counts. With them, 19 of 47 Chinese-lab models and 2 of 35 non-Chinese labs’ models released in 2026 are significant. Base models are on the <a href="#base">Base models</a> view. Leaving out also the models whose sources name only unnamed third-party models, 1 of 20 non-Chinese labs’ models released in 2026 are significant.</li>
@@ -1473,7 +2178,8 @@ for each token given the tokens to its left, and the score needs that probabilit
 </div>
 <div class="view" data-view="data">
 <section id="data" aria-labelledby="h-data">
-<h2 id="h-data">163 public models and 52 students we trained</h2>
+<h2 id="h-data" class="vq">What does the data hold?</h2>
+<p class="va">163 public models and 52 students we trained.</p>
 <p class="dfile">map-data.csv · 52 columns <a class="dlb" href="map-data.csv" download>Download</a></p>
 <div class="dt"><div class="dt-bar"><label class="dt-s">Search <input type="search" id="dt-q" autocomplete="off" placeholder="Model or company"></label><span class="dt-pg"><span id="dt-c" aria-live="polite"></span><button type="button" id="dt-p">Previous</button><button type="button" id="dt-n">Next</button></span></div>
 <table class="dt-t"><thead><tr><th scope="col">Model</th><th scope="col" class="w">Company</th><th scope="col" class="w">Released</th><th scope="col" class="w">Group</th><th scope="col" class="n">Anthropic <i>z</i></th><th scope="col" class="n">OpenAI <i>z</i></th><th scope="col" class="w">Significant</th><th scope="col" class="n w">Size, billions</th><th scope="col" class="w">Training data</th></tr></thead><tbody id="dt-b"></tbody></table></div>
@@ -1502,7 +2208,7 @@ draw()})();</script>
 
 // the views: the hash names a view or an element in one; back, forward and shared links open the same view
 window.dmView = (function () {
-  const V = ["home", "models", "timeline", "base", "compare", "method", "controls", "limits", "data"], I = {"hm-h":"home","map":"home","hm-h3":"home","hm-h4":"home","hm-q5":"home","hm-models":"home","hm-nob":"home","hm-tip":"home","hm-data":"home","models-slot":"models","shift":"timeline","countries":"timeline","gens":"timeline","bj-lfm25b":"base","bj-dsv4fb":"base","bj-zayab":"base","bj-q314b":"base","bj-ink2mb":"base","bj-q3cnxb":"base","bj-lfm26b":"base","bj-lfm3b":"base","bj-smol3b":"base","bj-q35ab":"base","bj-q359b":"base","bj-q2x7b":"base","bj-step35base":"base","bj-g426b":"base","bj-qwq32b":"base","bj-glm432b":"base","bj-trinb":"base","bj-ll31x8b":"base","bj-rnj1b":"base","bj-ms31b":"base","bj-seedb":"base","bj-afm45b":"base","bj-g431b":"base","bj-q25x32b":"base","bj-olmoh7bb":"base","bj-q25x7b":"base","bj-g4e4bb":"base","bj-grhb":"base","bj-mim25b":"base","bj-lfm12b":"base","bj-g4e2bb":"base","bj-gr41b":"base","bj-m7b":"base","bj-g327pb":"base","bj-gr401bb":"base","bj-olmo3b":"base","cp-over":"compare","cp-runwrap":"compare","cp-back":"compare","cp-h":"compare","cp-run":"compare","cp-answer":"compare","cp-sub":"compare","cp-msg":"compare","cp-strip":"compare","cp-cline":"compare","cp-key":"compare","cp-src":"compare","cp-ret":"compare","cp-steps":"compare","cp-sback":"compare","cp-snext":"compare","cp-p2":"compare","cp-p3":"compare","cp-p4":"compare","cp-p5":"compare","cp-dlg":"compare","cp-dlgh":"compare","cp-dlgx":"compare","cp-dlgb":"compare","cp-hover":"compare","cp-live":"compare","cmp-data":"compare","how":"method","h-how":"method","how-worked-example":"method","walk-data":"method","how-bits":"method","how-weights":"method","how-reference-set":"method","how-two-p-values":"method","how-company-value-and-threshold":"method","how-trend-test":"method","h-ct":"controls","h-li":"limits","excluded":"limits","score-check":"limits","h-data":"data","dt-q":"data","dt-c":"data","dt-p":"data","dt-n":"data","dt-b":"data","data-columns":"data","kimi":"timeline"}, T = {"home":"Claude’s accent","models":"Models · Claude’s accent","timeline":"Timeline · Claude’s accent","base":"Base models · Claude’s accent","compare":"Compare · Claude’s accent","method":"Method · Claude’s accent","controls":"Controls · Claude’s accent","limits":"Limits · Claude’s accent","data":"Data · Claude’s accent"}, B = {"home":"Back to the results","models":"Back to Models","timeline":"Back to Timeline","base":"Back to Base models","compare":"Back to Compare","method":"Back to Method","controls":"Back to Controls","limits":"Back to Limits","data":"Back to Data"}, root = document.documentElement;
+  const V = ["home", "results", "models", "timeline", "base", "compare", "method", "controls", "limits", "data"], I = {"tl":"home","tl-h":"home","tl-map":"home","tl-h2":"home","tl-h3":"home","tl-h4":"home","tl-h5":"home","tl-shift":"home","tl-h6":"home","tl-h7":"home","tl-h8":"home","tl-h9":"home","tl-tip":"home","tl-card":"home","tl-data":"home","hm-h":"results","map":"results","hm-h3":"results","hm-tip":"results","hm-data":"results","models-slot":"models","shift":"timeline","countries":"timeline","gens":"timeline","bj-lfm25b":"base","bj-dsv4fb":"base","bj-zayab":"base","bj-q314b":"base","bj-ink2mb":"base","bj-q3cnxb":"base","bj-lfm26b":"base","bj-lfm3b":"base","bj-smol3b":"base","bj-q35ab":"base","bj-q359b":"base","bj-q2x7b":"base","bj-step35base":"base","bj-g426b":"base","bj-qwq32b":"base","bj-glm432b":"base","bj-trinb":"base","bj-ll31x8b":"base","bj-rnj1b":"base","bj-ms31b":"base","bj-seedb":"base","bj-afm45b":"base","bj-g431b":"base","bj-q25x32b":"base","bj-olmoh7bb":"base","bj-q25x7b":"base","bj-g4e4bb":"base","bj-grhb":"base","bj-mim25b":"base","bj-lfm12b":"base","bj-g4e2bb":"base","bj-gr41b":"base","bj-m7b":"base","bj-g327pb":"base","bj-gr401bb":"base","bj-olmo3b":"base","cp-over":"compare","cp-runwrap":"compare","cp-back":"compare","cp-h":"compare","cp-run":"compare","cp-answer":"compare","cp-sub":"compare","cp-msg":"compare","cp-strip":"compare","cp-cline":"compare","cp-key":"compare","cp-src":"compare","cp-ret":"compare","cp-steps":"compare","cp-sback":"compare","cp-snext":"compare","cp-p2":"compare","cp-p3":"compare","cp-p4":"compare","cp-p5":"compare","cp-dlg":"compare","cp-dlgh":"compare","cp-dlgx":"compare","cp-dlgb":"compare","cp-hover":"compare","cp-live":"compare","cmp-data":"compare","how":"method","h-how":"method","how-worked-example":"method","walk-data":"method","how-bits":"method","how-weights":"method","how-reference-set":"method","how-two-p-values":"method","how-company-value-and-threshold":"method","how-trend-test":"method","h-ct":"controls","h-li":"limits","excluded":"limits","score-check":"limits","h-data":"data","dt-q":"data","dt-c":"data","dt-p":"data","dt-n":"data","dt-b":"data","data-columns":"data","kimi":"timeline"}, T = {"home":"Claude’s accent","results":"Results · Claude’s accent","models":"Models · Claude’s accent","timeline":"Timeline · Claude’s accent","base":"Base models · Claude’s accent","compare":"Compare · Claude’s accent","method":"Method · Claude’s accent","controls":"Controls · Claude’s accent","limits":"Limits · Claude’s accent","data":"Data · Claude’s accent"}, B = {"home":"Back to the results","results":"Back to Results","models":"Back to Models","timeline":"Back to Timeline","base":"Back to Base models","compare":"Back to Compare","method":"Back to Method","controls":"Back to Controls","limits":"Back to Limits","data":"Back to Data"}, root = document.documentElement;
   let mv = false;
   // the view under the page: its tab, its title, and the label of the model view's back button, which returns to it
   function mark(v) {
@@ -2108,7 +2814,7 @@ window.drawDistribution = function (root, data, opts) {
   const ptBox = ([x, y], m) => ({x0: x - m, x1: x + m, y0: y - m, y1: y + m});
   const NB = {'font-family': SANS, 'font-size': 14, 'font-weight': 600}, NH = {'font-family': HAND, 'font-size': 14.8};
   const CHF = {'font-family': HAND, 'font-size': 17.2}, L80 = {'font-family': HAND, 'font-size': 16.4}, DF = {'font-family': SERIF, 'font-size': 12, 'font-weight': 600};
-  const BIG = {'font-family': SERIF, 'font-size': 30, 'font-weight': 600}, SM = {'font-family': SANS, 'font-size': 15};
+  const BIG = {'font-family': SERIF, 'font-size': 20, 'font-weight': 400}, SM = {'font-family': SANS, 'font-size': 15};   // a label in the figure's type, no stat tile
   let legMemo = null, legH = [0, 0], legW = 0;
   function render() {
     if (!onScreen()) { dirty = true; light(); return; }
@@ -2432,7 +3138,7 @@ window.drawDistribution = function (root, data, opts) {
     [[U, -Hu + 2, 'up'], [D, BAND + GAPH + 2, 'dn']].forEach(([L, yt, h]) => {
       const b = L.blk, x = b.xr.toFixed(1), at = {'text-anchor': 'end', 'data-h': h, 'font-feature-settings': '"lnum" 1, "tnum" 1'};
       el(gTop, 'text', {class: 'dm-xf dm-cnt', x, y: yt + 59, fill: INK, ...at, ...BIG}, b.t[0]);
-      el(gTop, 'text', {class: 'dm-xf dm-chn', x, y: yt + 83, fill: INK2, ...at, ...SM}, b.t[1]);
+      el(gTop, 'text', {class: 'dm-xf dm-chn', x, y: yt + 81, fill: INK, ...at, ...SM}, b.t[1]);
     });
     // the names of the significant models left out of the counts and of the lower half's counted ones
     HALVES.forEach(([L, , off]) => L.names.forEach(({r, b, y, lead, lines}) => {
@@ -2698,7 +3404,7 @@ window.drawModelTable = function (mapRoot, api, data, INFO) {
 
   const host = document.createElement('section');
   host.className = 'dm mt'; host.id = 'models'; host.setAttribute('aria-labelledby', 'h-models');
-  host.innerHTML = '<h2 id="h-models">21 of 64 counted models released in 2026 are statistically significant in their ability to predict Claude’s choices, 19 of them from Chinese labs, and 0 of 64 in their ability to predict GPT’s choices</h2><p class="mt-z">Public models: training link unknown unless a source we cite names another lab’s model as their base or as a source of their training data. The z score is how far the match of a model to the company sits above the average reference model, in standard deviations of the reference models. Reference models come from other companies and state no training link to the company on their model cards. A <i>z</i> of 2.24 or more is statistically significant (<i>p</i>&nbsp;≤&nbsp;0.0125) and is set in bold. The table also lists the 38 models released in 2026 that are left out of the counts: base models, and models for which a source we cite lists output of other labs’ models or of Claude among their training data, or that are built on a Chinese lab’s model.</p><div class="mt-top">' +
+  host.innerHTML = '<h2 id="h-models" class="vq">Which models predict Claude’s choices best?</h2><p class="va">21 of 64 counted models released in 2026 are statistically significant in their ability to predict Claude’s choices, 19 of them from Chinese labs, and 0 of 64 in their ability to predict GPT’s choices.</p><p class="mt-z">Public models: training link unknown unless a source we cite names another lab’s model as their base or as a source of their training data. A <i>z</i> of 2.24 or more is statistically significant (<i>p</i>&nbsp;≤&nbsp;0.0125). The table also lists the 38 models released in 2026 that are left out of the counts: base models, and models for which a source we cite lists output of other labs’ models or of Claude among their training data, or that are built on a Chinese lab’s model.</p><div class="mt-top">' +
     '<div class="mt-co" role="group" aria-label="Company">' + COS.map(c => `<button type="button" data-co="${c}">${c}</button>`).join('') + '</div>' +
     '<div class="mt-find"><label for="mt-q">Search</label>' +
     '<input id="mt-q" type="search" autocomplete="off" spellcheck="false" placeholder="model, lab or country"></div><div class="mt-bar"></div></div>' +
@@ -3266,7 +3972,7 @@ var BITS = (function () {
     let man, RT, RB, N, T, BSTEP, WSC, CTX = null, MAP = null;
     const mods = {}, FM = {}, FP = {}, L = {};
     // step: the question shown under the call (1 who is ahead, 2 what Claude was doing, 3 this character, 4 across the run, 5 the map)
-    const st = {a: C.a, b: C.b, run: null, t: C.t, call: null, ch: null, company: 'Anthropic', step: 1};
+    const st = {a: C.a, b: C.b, run: null, t: C.t, call: null, ch: null, company: 'Anthropic', step: 1, view: null};
     const STEPS = ['Who is ahead', 'What Claude was doing', 'This character', 'Across the run', 'The map'];
     let V = null, lines = null, tok = 0, waitT = 0, opener = null, fail = null;
 
@@ -3490,10 +4196,11 @@ var BITS = (function () {
     E.over.addEventListener('change', e => { if (e.target.id === 'cp-ov-t') { OV.t = e.target.value; location.hash = ovHash(null); } });
     E.back.addEventListener('click', () => { OV.a = st.a; OV.b = st.b; OV.t = st.t; OV.co = st.company; location.hash = ovHash(null); });
 
-    // ---- the hash: #compare?a=&b=&run=&t=&call=&char=&company=&step=, call and char one-based, run the manifest id, step 2 to 5 when open
+    // ---- the hash: #compare?a=&b=&run=&t=&call=&char=&company=&step=&view=, call and char one-based, run the manifest id, step 2 to 5 when open, view=all for every call of the run
     function url(push) {
       const q = {a: st.a, b: st.b, run: st.run, t: slug(st.t), call: st.call + 1, char: st.ch + 1, company: st.company};
       if (st.step > 1) q.step = st.step;
+      if (st.view === 'all') q.view = 'all';
       const h = '#compare?' + new URLSearchParams(q).toString();
       if (location.hash === h) return;
       history[push ? 'pushState' : 'replaceState'](history.state, '', location.pathname + location.search + h);
@@ -3509,6 +4216,7 @@ var BITS = (function () {
       if (Number.isInteger(c) && c >= 1) s.call = c - 1;
       if (Number.isInteger(x) && x >= 1) s.ch = x - 1;
       s.step = Number.isInteger(k) && k >= 1 && k <= 5 ? k : 1;
+      s.view = p.get('view') === 'all' ? 'all' : null;
       if (p.get('company') === 'OpenAI' || p.get('company') === 'Anthropic') s.company = p.get('company');
       return s;
     }
@@ -3546,7 +4254,7 @@ var BITS = (function () {
     }
     function apply(n, s, o) {
       const first = !V, prev = {call: st.call, ch: st.ch};
-      const ch = {a: n.a !== st.a, b: n.b !== st.b, run: n.run !== st.run, t: n.t !== st.t, company: n.company !== st.company, step: n.step !== st.step};
+      const ch = {a: n.a !== st.a, b: n.b !== st.b, run: n.run !== st.run, t: n.t !== st.t, company: n.company !== st.company, step: n.step !== st.step, view: n.view !== st.view};
       const data = first || ch.a || ch.b || ch.run || ch.t;
       Object.assign(st, n);
       if (data) derive();
@@ -3892,7 +4600,7 @@ var BITS = (function () {
       if (!V) return null;
       const R = V.R, p = pos();
       return {run: R.r, text: R.text, cmds: R.cmds, start: R.start, ends: R.ends, tools: R.tools, base: R.base, ws: R.ws, w: V.w, tk: V.tk, tot: R.tot, callW: R.callW,
-        bits: V.bits, stats: V.stats, matched: V.matched, runGap: V.runGap, p: p, call: st.call, ch: st.ch, keys: [st.a, st.b]};
+        bits: V.bits, stats: V.stats, matched: V.matched, runGap: V.runGap, cut: V.cut, p: p, call: st.call, ch: st.ch, keys: [st.a, st.b]};
     }
     const api = {
       state: st, set: set, on: on, off: off, view: snapshot,
@@ -3930,7 +4638,7 @@ var BITS = (function () {
     }).catch(err => { note('The comparison could not load. <button type="button" class="cp-link" onclick="location.reload()">Retry</button>', true); throw err; });
     api.ready = ready;
     function openRun(h, url) {
-      const s0 = {a: h.a || C.a, b: h.b || C.b, run: h.run != null ? h.run : C.run, t: h.t || C.t, company: h.company || 'Anthropic', step: h.step || 1, call: null, ch: null};
+      const s0 = {a: h.a || C.a, b: h.b || C.b, run: h.run != null ? h.run : C.run, t: h.t || C.t, company: h.company || 'Anthropic', step: h.step || 1, view: h.view || null, call: null, ch: null};
       if (h.call != null) { s0.call = h.call; s0.ch = h.ch; }
       return set(s0, {url: url});
     }
@@ -4102,6 +4810,182 @@ var BITS = (function () {
     api.on('change', ch => { if (ch.first || ch.a || ch.b || ch.run || ch.t || ch.call || ch.ch || ch.step || ch.context) redraw(); });
     choices(redraw);
     if (api.view()) redraw();
+  });
+})();
+
+// Compare part: the whole run in one scroll (view=all in the address). It draws into its own layer in #compare from window.bitsview only (API.md):
+// every call of the run in order, each character coloured as in step 3 (the classes of the coloured call: a or b for the model that gave the higher
+// chance, s for the characters that move the lead most), one span for each run of characters that share a colour, the readout of step 3 on hover or
+// tap, a click sets the call and character. A call is drawn when it nears the screen.
+(function () {
+  'use strict';
+  const ok = Number.isFinite;
+
+  window.cmpMount(function (api) {
+    const root = document.getElementById('compare'), ctl = document.getElementById('cp-cline'); if (!root || !ctl) return;
+    const u = api.util, st = api.state, P = window.cmpPlain;
+    // the control, next to the call line under the call strip: shown on step 3 only
+    const row = document.createElement('div'); row.className = 'cp-lrow';
+    ctl.parentNode.insertBefore(row, ctl); row.appendChild(ctl);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cp-link'; btn.id = 'cp-all-open'; btn.textContent = 'All calls'; btn.hidden = true;
+    btn.setAttribute('aria-haspopup', 'dialog'); row.appendChild(btn);
+
+    const O = document.createElement('div'); O.id = 'cp-all'; O.className = 'tj'; O.hidden = true; O.setAttribute('role', 'dialog'); O.setAttribute('aria-label', 'All calls'); O.tabIndex = -1;
+    O.innerHTML = '<div class="tj-top"><button type="button" class="cp-btn tj-x">Close</button><span class="tj-key"></span></div><div class="tj-col"></div>';
+    root.appendChild(O);
+    const COL = O.querySelector('.tj-col'), KEY = O.querySelector('.tj-key');
+    let io = null, shown = false, back = 0, runId = null, tkey = null, pair = '', mc = -1, lh = 26, cols = 1, raf = 0;
+    const done = new Set(), wait = [];
+
+    // the colour class of one character, as the coloured call of step 3 gives it
+    function cls(V, i) {
+      const sA = V.base[i] - V.bits[0][i], sB = V.base[i] - V.bits[1][i], w = V.w[i], side = P.lean(sA, sB, w);
+      return side ? (side > 0 ? 'a' : 'b') + (Math.abs(P.contrib(sA, sB, w, V.tot[V.tk])) >= V.cut ? ' s' : '') : '';
+    }
+    // the text of one character as drawn: a newline shows its mark and then breaks the line
+    const glyph = c => c === '\n' ? '↵\n' : c === '\t' ? '→' : c;
+    // the lines a call fills at the width of the column: words wrap at spaces, a word wider than the line breaks where it must
+    function lines(V, j) {
+      let s = '';
+      for (let i = V.start[j]; i < V.ends[j]; i++) s += glyph(V.text[i]);
+      let n = 0;
+      s.split('\n').forEach(p => {
+        let cur = 0, k = 1;
+        (p.match(/[^ ]* */g) || []).forEach(ch => {
+          const w = ch.replace(/ +$/, '').length;
+          if (!w) return;
+          if (w > cols) { if (cur) k++; k += Math.ceil(w / cols) - 1; cur = w % cols || cols; }
+          else if (cur && cur + w > cols) { k++; cur = w; } else cur += w;
+          cur += ch.length - w;
+        });
+        n += k;
+      });
+      return n;
+    }
+    function measure() {
+      const x = document.createElement('span'); x.className = 'tj-probe'; x.textContent = '0'.repeat(100); COL.appendChild(x);
+      const cw = x.getBoundingClientRect().width / 100 || 9; lh = parseFloat(getComputedStyle(x).lineHeight) || 26; x.remove();
+      const cs = getComputedStyle(COL), w = COL.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      cols = Math.max(8, Math.floor(w / cw));
+    }
+    function sections(V) {
+      const h = [];
+      for (let j = 0; j < V.start.length; j++) h.push('<div class="tj-c" data-c="' + j + '" style="min-height:' + (lines(V, j) * lh + 40) + 'px;contain-intrinsic-block-size:auto ' + (lines(V, j) * lh + 23) + 'px"><div class="tj-n">' + (j + 1) + '</div><div class="tj-b"></div></div>');
+      COL.innerHTML = h.join('');
+      done.clear(); wait.length = 0;
+      if (io) io.disconnect();
+      io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+        es.forEach(e => { const j = +e.target.dataset.c; if (e.isIntersecting && !done.has(j) && !wait.includes(j)) wait.push(j); });
+        if (wait.length && !raf) raf = requestAnimationFrame(next);
+      }, {root: O, rootMargin: '1400px 0px'}) : null;
+      Array.prototype.forEach.call(COL.children, n => { if (io) io.observe(n); else draw(+n.dataset.c); });
+    }
+    // one call a frame, the one nearest the middle of the screen first
+    function next() {
+      raf = 0;
+      if (!shown) { wait.length = 0; return; }
+      const mid = O.scrollTop + O.clientHeight / 2;
+      let k = 0, d = Infinity;
+      wait.forEach((j, q) => { const n = COL.children[j], x = Math.abs(n.offsetTop + n.offsetHeight / 2 - mid); if (x < d) { d = x; k = q; } });
+      draw(wait.splice(k, 1)[0]);
+      if (wait.length) raf = requestAnimationFrame(next);
+    }
+    // the runs of one call: a new span where the colour changes; the selected character is a span of its own
+    function draw(j, again) {
+      if (done.has(j) && !again) return; done.add(j);
+      const V = api.view(); if (!V) return;
+      const b = COL.children[j].lastChild, h = [], pin = j === st.call ? st.ch : -1, a0 = V.start[j], n = V.ends[j] - a0;
+      let k = 0;
+      while (k < n) {
+        const c0 = cls(V, a0 + k); let e = k + 1, g = glyph(V.text[a0 + k]);
+        if (k !== pin) while (e < n && e !== pin && cls(V, a0 + e) === c0) g += glyph(V.text[a0 + e++]);
+        h.push('<span data-a="' + k + '" data-n="' + (e - k) + '"' + (/[ \n]/.test(g) || g.length > cols ? '' : ' data-w')  + (c0 || k === pin ? ' class="' + (c0 + (k === pin ? ' sel' : '')).trim() + '"' : '') + '>' + u.esc(g) + '</span>');
+        k = e;
+      }
+      b.innerHTML = h.join('<wbr>');   // a break may fall between runs, so a word of several runs wraps at a run's edge
+      COL.children[j].style.minHeight = '';
+    }
+    function selEl() { const s = COL.children[st.call]; return s ? s.querySelector('span.sel') : null; }
+    function toMark() {
+      const el = selEl(); if (!el) return;
+      O.scrollTop += el.getBoundingClientRect().top - O.getBoundingClientRect().top - O.clientHeight / 2;
+    }
+    function legend(V) {
+      const nm = k => u.esc(u.name(V.keys[k]));
+      KEY.innerHTML = '<span class="cp-k"><i class="cp-sw sa"></i><i class="cp-sw ta"></i><b class="cp-a">' + nm(0) + '</b></span>' +
+        '<span class="cp-k"><i class="cp-sw sb"></i><i class="cp-sw tb"></i><b class="cp-b">' + nm(1) + '</b></span>' +
+        '<span class="cp-k">Solid: moves the lead most</span><span class="cp-k">Pale: moves it less</span>';
+    }
+
+    function open() {
+      const V = api.view(); if (!V) return;
+      const first = !shown, id = V.run.id + '|' + V.tk + '|' + V.keys.join('|');
+      if (first) back = window.scrollY;
+      shown = true; O.hidden = false; document.documentElement.classList.add('tj-on');
+      if (pair !== id) { pair = id; COL.innerHTML = ''; legend(V); }
+      mc = st.call;
+      if (!COL.children.length) { measure(); sections(V); }
+      // the call and its neighbours are drawn first, so that the scroll lands on the character; once more after the calls near it have their height
+      for (let j = Math.max(0, st.call - 1); j <= Math.min(V.start.length - 1, st.call + 1); j++) draw(j, j === st.call);
+      toMark();
+      requestAnimationFrame(() => requestAnimationFrame(toMark));
+      if (first) O.querySelector('.tj-x').focus({preventScroll: true});
+    }
+    function close() {
+      if (!shown) return;
+      shown = false; O.hidden = true; document.documentElement.classList.remove('tj-on'); u.hide(); window.scrollTo(0, back);
+    }
+    function sync() {
+      btn.hidden = st.step !== 3 || !!st.view;
+      if (st.view === 'all') open(); else if (shown) { close(); if (st.step === 3) btn.focus({preventScroll: true}); }
+    }
+
+    btn.addEventListener('click', () => api.set({view: 'all'}, {push: true}));
+    O.querySelector('.tj-x').addEventListener('click', () => api.set({view: null}, {push: true}));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && shown && !document.querySelector('dialog[open]')) { e.preventDefault(); api.set({view: null}, {push: true}); } });
+
+    // the character under the pointer: the run under it, then the character of the run at that point
+    const runOf = e => { const n = e.target.closest && e.target.closest('.tj-b span[data-a]'); return n && COL.contains(n) ? n : null; };
+    function charAt(n, e) {
+      const V = api.view(), j = +n.closest('.tj-c').dataset.c, a = +n.dataset.a, len = +n.dataset.n, tn = n.firstChild;
+      if (len === 1 || !tn) return {j: j, k: a, el: n};
+      let off = 0;
+      if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(e.clientX, e.clientY); if (c && c.offsetNode === tn) off = c.offset; }
+      else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(e.clientX, e.clientY); if (r && r.startContainer === tn) off = r.startOffset; }
+      const at = [0];
+      for (let q = 0; q < len; q++) at.push(at[q] + glyph(V.text[V.start[j] + a + q]).length);
+      let best = null;
+      for (let q = 0; q < len; q++) {
+        const r = document.createRange(); r.setStart(tn, at[q]); r.setEnd(tn, at[q + 1]);
+        const rs = Array.prototype.slice.call(r.getClientRects()).filter(x => e.clientX >= x.left - 0.5 && e.clientX <= x.right + 0.5 && e.clientY >= x.top && e.clientY <= x.bottom);
+        if (rs.length) { best = {j: j, k: a + q, el: r}; break; }
+      }
+      if (best) return best;
+      let q = 0; while (q < len - 1 && at[q + 1] <= off) q++;
+      const r = document.createRange(); r.setStart(tn, at[q]); r.setEnd(tn, at[q + 1]);
+      return {j: j, k: a + q, el: r};
+    }
+    // the readout and the click are this layer's own: the page's handlers for the call above do not see them
+    function over(e) {
+      e.stopPropagation();
+      const n = runOf(e); if (!n) { u.hide(); return; }
+      const c = charAt(n, e); u.hover(api.view().start[c.j] + c.k, c.el);
+    }
+    O.addEventListener('pointerover', over);
+    O.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') over(e); });
+    O.addEventListener('click', e => {
+      e.stopPropagation();
+      const n = runOf(e); if (!n || !window.getSelection().isCollapsed) return;
+      const c = charAt(n, e);
+      u.select(api.view().start[c.j] + c.k, false);
+    });
+    api.on('change', ch => {
+      if (ch.first || ch.view || ch.step) sync();
+      else if (shown && (ch.a || ch.b || ch.run || ch.t)) { pair = ''; open(); }
+      else if (shown && (ch.call || ch.ch)) { const old = mc; mc = st.call; if (old !== mc && done.has(old)) draw(old, true); draw(mc, true); }
+    });
+    window.addEventListener('resize', () => { if (shown && COL.clientWidth) { const V = api.view(); if (V) { COL.innerHTML = ''; measure(); sections(V); toMark(); } } });
+    if (api.view()) sync();
   });
 })();
 
@@ -5530,11 +6414,11 @@ Promise.all(Array.from(document.fonts).map(function(f){return f.load();})).then(
     gens: function(){ window.gens = drawGens(document.getElementById('gens'), SHIFT_DATA); },
     shift: function(){ window.shift = drawShift(document.getElementById('shift'), SHIFT_DATA); },
     countries: function(){ window.countries = drawCountries(document.getElementById('countries'), SHIFT_DATA); }
-  }, NEED = {home:['map'], models:['map','table'], timeline:['shift'], gens:['gens'], countries:['countries'], model:['map']};
+  }, NEED = {home:[], results:['map'], models:['map','table'], timeline:['shift'], gens:['gens'], countries:['countries'], model:['map']};
   function run(k){ if (DONE[k]) return; if (k === 'table') run('map'); DONE[k] = 1; J[k](); }
   // the Timeline draws the figure of the tab shown, then at once the other tabs' figures, which skip layout while their tabs are hidden,
   // so that a tab clicked at any time after the view opens is drawn already
-  window.dmDraw = function(v){ var tl = v === 'timeline'; if (tl) { var t = document.querySelector('.tl'); if (t && t.dataset.tl === 'country') v = 'countries'; else if (t && t.dataset.tl === 'gen') v = 'gens'; }
+  window.dmDraw = function(v){ if (v === 'home' && window.tldrDraw) window.tldrDraw(); var tl = v === 'timeline'; if (tl) { var t = document.querySelector('.tl'); if (t && t.dataset.tl === 'country') v = 'countries'; else if (t && t.dataset.tl === 'gen') v = 'gens'; }
     (NEED[v] || []).forEach(run);
     if (tl) NEED.timeline.concat(['countries', 'gens']).forEach(run); };
   var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
@@ -6276,7 +7160,7 @@ window.drawModelView = function (data, INFO) {
     const api = window.distmap, st = api && api.state;
     const t = usable(k, st ? (st.t || st.c) : 'Anthropic');
     // the markers of the map that are on screen now (none while another view is shown), and the clicked one
-    const v = document.documentElement.dataset.v, src = !v || v === 'home' ? [...document.querySelectorAll('#map .dm-mk[data-k]')].map(m => [m.dataset.k, m]) : [];
+    const v = document.documentElement.dataset.v, src = !v || v === 'results' ? [...document.querySelectorAll('#map .dm-mk[data-k]')].map(m => [m.dataset.k, m]) : [];
     const first = rectsOf(src);
     // the clicked logo travels to the header; the chosen model's mark in the figure fades in
     const lg = from && (from.matches && from.matches('tr') ? from.querySelector('svg') : from);
@@ -6389,7 +7273,7 @@ window.drawModelView = function (data, INFO) {
   function leave() {
     if (pushed) { pushed = false; history.back(); return; }
     const v = document.documentElement.getAttribute('data-v');
-    history.replaceState(null, '', location.pathname + location.search + (v && v !== 'home' ? '#' + v : ''));
+    history.replaceState(null, '', location.pathname + location.search + (v && v !== 'results' ? '#' + v : ''));
     close();
     if (window.dmView) window.dmView.go(false);
   }
