@@ -221,7 +221,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .views{position:relative}
 .view:not([data-view=results]){padding-top:56px}
 .view>section:first-child,.view>div:first-child>section:first-child{margin-top:0}
-[id]{scroll-margin-top:76px}
+[id]{scroll-margin-top:calc(var(--bar-h,53px) + 23px)}   /* --bar-h is the sticky nav's measured height (script below), so a jump clears it however its rows wrap */
 .view .mt-wrap>table>thead>tr>th{top:52px}
 .doc{display:grid;grid-template-columns:180px minmax(0,900px);grid-template-areas:". h" "toc txt";column-gap:72px;align-items:start}
 .doc>h2{grid-area:h}
@@ -277,7 +277,7 @@ details.sub[open]{padding-bottom:4px}
   .bar nav a{height:44px;min-width:44px;padding:0 7px;justify-content:center}
   .bar nav a[data-v=method],.bar nav a[data-v=method]~a{order:2;margin-left:0}
   .view:not([data-view=results]){padding-top:32px}
-  [id]{scroll-margin-top:102px}
+  [id]{scroll-margin-top:calc(var(--bar-h,89px) + 13px)}
   .view .mt-wrap>table>thead>tr>th{top:89px}
 }
 /* Models view (table and model card), phone: the model name link and the Hugging Face link are 40 px tap boxes */
@@ -829,7 +829,7 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="tl-go"><a href="#results
   const root = document.getElementById('tl'); if (!root) return;
   const D = JSON.parse(document.getElementById('tl-data').textContent);
   const NS = 'http://www.w3.org/2000/svg', INK = '#1D2117';
-  let lastW = 0, shiftOn = false, mode = '';
+  let lastW = 0, mode = '';
   const el = (p, t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
   function symbols() {
     if (document.getElementById('dm-symbols')) return;
@@ -904,18 +904,19 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="tl-go"><a href="#results
   addEventListener('scroll', () => { if (Math.abs(scrollY - cardY) > 24) card.hidden = true; }, {passive: true});
   document.addEventListener('click', e => { if (!e.target.closest('.tl-mk')) card.hidden = true; });
   // the timeline figure of the third section draws when it nears the screen
-  function strip(h) {
+  function strip(h, yr) {
     const W = Math.floor(h.clientWidth); if (!W) return; h.textContent = '';
     symbols();
-    const M = D.months, c0 = Math.min(...M.map(m => m[5])), c1 = Math.max(...M.map(m => m[5])), n = c1 - c0 + 1, cw = W / n, r = Math.min(5.5, cw / 2 - 0.4), step = 2 * r + 1.5, fs = 12;
+    const c1a = Math.max(...D.months.map(m => m[5])), M = yr ? D.months.filter(m => m[5] >= Math.floor(c1a / 12) * 12) : D.months, c0 = yr ? Math.floor(c1a / 12) * 12 : Math.min(...M.map(m => m[5])), c1 = yr ? c0 + 11 : c1a, n = c1 - c0 + 1, cw = W / n, r = Math.min(5.5, cw / 2 - 0.4), step = 2 * r + 1.5, fs = 12;
     let y = 0; const parts = [];
     [[1, D.groups[0]], [0, D.groups[1]]].forEach(([cn, title], li) => {
       const up = [], dn = [];
       M.filter(m => m[2] === cn).forEach(m => (m[3] ? up : dn).push(m));
       const col = a => { const by = new Map(); a.sort((p, q) => q[7] - p[7]).forEach(m => (by.get(m[5]) || by.set(m[5], []).get(m[5])).push(m)); return by; };
       const U = col(up), Dn = col(dn), nu = Math.max(1, ...[...U.values()].map(v => v.length)), nd = Math.max(1, ...[...Dn.values()].map(v => v.length));
+      const low = Math.max(0, ...[...Dn.entries()].filter(([c]) => (c - c0) * cw < 98).map(([, v]) => v.length)) >= nd ? fs + 4 : 0;   // the word under the stacks needs a row when its columns are the tallest
       parts.push({title, U, Dn, y0: y, base: y + fs + 8 + nu * step + 2, nu, nd});
-      y += fs + 8 + nu * step + 2 + nd * step + 8 + (li ? fs + 8 : 12);
+      y += fs + 8 + nu * step + 2 + nd * step + 8 + low + (li ? fs + 8 + (yr ? fs + 8 : 0) : 12);
     });
     const svg = el(h, 'svg', {width: W, height: y, viewBox: `0 0 ${W} ${y}`});
     parts.forEach((P, li) => {
@@ -936,21 +937,30 @@ Toward GPT: z 4.80, significant"/></svg></div><p class="tl-go"><a href="#results
       el(svg, 'text', {class: 'tl-l8', x: 0, y: P.base + 4 + fs + clear(P.Dn, wN) * step}, D.nsig);
     });
     const ly = y - 4;
-    for (let yr = Math.floor(c0 / 12); yr <= Math.floor(c1 / 12); yr++) {
+    if (yr) for (let c = c0; c <= c1; c++) {   // the months of the year, a tick and its name under the axis
+      const mx = (c - c0 + 0.5) * cw;
+      el(svg, 'text', {class: 'tl-l8', x: mx, y: ly, 'text-anchor': 'middle'}, ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][c % 12]);
+      el(svg, 'line', {class: 'tl-bs', x1: mx, x2: mx, y1: ly - fs - 4, y2: ly - fs}); 
+    } else for (let yr = Math.floor(c0 / 12); yr <= Math.floor(c1 / 12); yr++) {
       const c = Math.max(c0, yr * 12);
       el(svg, 'text', {class: 'tl-l8', x: (c - c0) * cw, y: ly}, String(2000 + yr));
     }
     wire(svg, g => g.__row);
   }
+  // the 2026 | All years switch above the figure: both widths open on All years; a phone draws the month strip, a desktop the wide figure
+  let yrSel = null;
   function shift() {
     if (!window.tldrOn) return;
-    const h = document.getElementById('tl-shift'), ph = h.clientWidth < 700, want = ph ? 'strip' : 'fig';
+    const h = document.getElementById('tl-shift'), ph = h.clientWidth < 700, y = !!yrSel, want = (ph ? 'strip' : 'fig') + (y ? 1 : 0);
     if (mode === want) return;
-    if (ph) { mode = want; strip(h); return; }
-    if (shiftOn || typeof drawShift !== 'function' || !window.SHIFT_DATA) return; shiftOn = true; mode = want;
-    const go = () => { try { h.textContent = ''; window.tlShift = drawShift(h, window.SHIFT_DATA); } catch (e) { h.textContent = ''; } };
+    const tg = h.previousElementSibling;
+    if (tg && tg.classList.contains('sh-yr')) tg.querySelectorAll('input').forEach(i => { i.checked = (i.value === '1') === y; i.parentNode.classList.toggle('on', i.checked); });
+    else if (typeof shiftYearToggle === 'function' && window.SHIFT_DATA) shiftYearToggle(h, window.SHIFT_DATA.from.slice(0, 4), y, v => { yrSel = v; shift(); });
+    if (ph) { mode = want; if (h.__shOff) h.__shOff(); strip(h, y); return; }
+    if (typeof drawShift !== 'function' || !window.SHIFT_DATA) return; mode = want;
+    const go = () => { try { h.textContent = ''; window.tlShift = drawShift(h, window.SHIFT_DATA, y); } catch (e) { h.textContent = ''; } };
     // drawn when the browser is idle after the first screen, so that the scroll that follows has no drawing in it
-    if ('requestIdleCallback' in window) requestIdleCallback(go, {timeout: 2500}); else setTimeout(go, 1200);
+    if (!window.tlShift) { if ('requestIdleCallback' in window) requestIdleCallback(go, {timeout: 2500}); else setTimeout(go, 1200); } else go();
   }
   window.tldrDraw = function () { window.tldrOn = true; lead(); shift(); };
   let q = 0;
@@ -1802,22 +1812,16 @@ html .view[data-view=compare]{padding-top:18px}
 .cp-back{margin:0 0 8px}
 .cp-over{max-width:1140px}
 .cp-over .cp-ov-scope{font-size:15px;line-height:22px;color:var(--c2);margin:0 0 12px}
-.cp-over .cp-best{margin:0 0 44px;max-width:80ch}
-.cp-over .cp-best ol{margin:0;padding:0 0 0 2.2em}
-.cp-over .cp-best li{margin:0 0 10px;line-height:24px;padding-left:2px}
-.cp-over .cp-best a{color:#1D2117;text-decoration:underline;text-underline-offset:3px}
-.cp-over .cp-best,.cp-over .cp-best h2{scroll-margin-top:53px}   /* the sticky nav with its rule is 53 px high, 89 px on a phone where its two rows wrap */
-@media (max-width:699px){.cp-over .cp-best,.cp-over .cp-best h2{scroll-margin-top:89px}}
+.cp-over .cp-ov-scope{max-width:80ch}
+.cp-over .cp-ov-lead{margin:12px 0 10px}
 .cp-over .cp-ov-picks{display:flex;flex-wrap:wrap;gap:12px 56px;margin:16px 0 26px}
 .cp-over .cp-ov-pk small{display:block;margin:0 0 0 38px;font-size:14px;line-height:20px;color:var(--c2)}
 .cp-over .cp-ov-pk .cp-pick{font-size:17px;line-height:24px}
 .cp-over .cp-ov-chead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid #1D2117;padding-bottom:6px}
-.cp-over .cp-ov-chead .cp-ov-sub{margin:0}
 .cp-over .cp-ov-ctl{font-size:15px;color:var(--c2);white-space:nowrap}
 .cp-over .cp-ov-ctl select{font:inherit;color:#1D2117;margin-left:4px}
 .cp-over .cp-ov-fam{margin-top:22px}
 .cp-over .cp-ov-h{font:400 28px/34px var(--serif);margin:0 0 4px;text-wrap:balance}
-.cp-over .cp-ov-sub{font-size:14px;line-height:20px;color:var(--c2);margin:0 0 8px}
 .cp-over .cp-ov-head{display:grid;grid-template-columns:34% 8% 1fr 15%;font-size:13px;line-height:18px;color:var(--c2);padding-bottom:4px;border-bottom:1px solid #777E70}
 .cp-over .cp-ov-scale{display:flex;justify-content:space-between;padding:0 4px}
 .cp-over .cp-ov-head span:last-child{text-align:right}
@@ -1839,12 +1843,14 @@ html .view[data-view=compare]{padding-top:18px}
 .cp-over .cp-ov-co button:focus-visible{outline:2px solid #1D2117;outline-offset:-3px}
 .cp-over .cp-ov-row[data-d=""] .cp-ov-zero{display:none}
 .cp-over .cp-ov-why{position:absolute;left:0;top:-2px;font-size:13px;line-height:20px;color:var(--c2);white-space:nowrap}
-.cp-over .cp-ov-foot{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 0;font-size:14px;line-height:20px;color:var(--c2)}
 .cp-over .cp-ov-lab small,.cp-over .cp-ov-task small{display:block;font-size:13px;line-height:18px;color:var(--c2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cp-over .cp-ov-task small{padding-left:0}
 .cp-over .cp-ov-row{min-height:54px}
-.cp-over .cp-ov-gapline{font-size:15px;line-height:22px;color:var(--c2);margin:0 0 12px;max-width:80ch}
-.cp-over .cp-ov-def{font-size:14px;line-height:21px;color:var(--c2);margin:18px 0 0;max-width:72ch}
+.cp-over .cp-ov-gp{grid-template-columns:34% 8% 1fr}
+.cp-over .cp-ov-say{font-size:15px;line-height:22px;padding:2px 0 2px 10px}
+.cp-over .cp-ov-say .cp-a,.cp-over .cp-ov-say .cp-b{white-space:nowrap}
+.cp-over .cp-ov-row[aria-current=true]{background:#ECEDE6}
+.cp-over .cp-ov-open{white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .cp-lg{flex:none;margin:0 10px 0 8px;display:block}
 .cp-msg{font-size:15px;line-height:22px;color:#1D2117;margin:0 0 12px}
 .cp-msg:empty{display:none}
@@ -1890,8 +1896,6 @@ html .view[data-view=compare]{padding-top:18px}
   .cp-over .cp-ov-ctl{display:flex;align-items:center;gap:8px;flex:1 1 100%;white-space:normal;font-size:16px}
   .cp-over .cp-ov-ctl select{flex:1 1 auto;min-width:0;min-height:40px;margin-left:0;font-size:16px}
   .cp-over .cp-ov-lab small,.cp-over .cp-ov-task small{white-space:normal;overflow:visible;text-overflow:clip}
-  .cp-over .cp-ov-foot{flex-wrap:wrap;gap:6px 16px;align-items:center}
-  .cp-over .cp-ov-foot .cp-link{min-height:40px;display:inline-flex;align-items:center}
   .cp-over .cp-ov-pk .cp-pick,.cp-head .cp-pick{min-height:40px}
   .cp-over .cp-ov-picks{gap:6px 32px}
   .cp .cp-pick,.cp .cp-dd,.cp .cp-back .cp-link{min-height:40px;display:inline-flex;align-items:center}
@@ -1903,6 +1907,8 @@ html .view[data-view=compare]{padding-top:18px}
   .cp .cp-tops{table-layout:fixed;width:100%}
   .cp .cp-tops code{white-space:normal;overflow-wrap:anywhere}
   .cp-over .cp-ov-row{grid-template-columns:34% 8% minmax(0,1fr) 84px}
+  .cp-over .cp-ov-gp{grid-template-columns:minmax(0,1fr) auto}
+  .cp-over .cp-ov-gp .cp-ov-say{grid-column:1/-1;padding:4px 0 2px}
 }
 .cp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 @media (prefers-reduced-motion:reduce){.bx-ring{transition:none}}
@@ -2260,6 +2266,8 @@ window.dmView = (function () {
     new MutationObserver(ask).observe(root, {attributes: true, attributeFilter: ['data-v']});
     jump();
   }
+  { const bar = document.querySelector('.bar'), setH = () => document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+    setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(bar); else addEventListener('resize', setH); }
   window.addEventListener('hashchange', () => go(false));
   go(true);
   return {go, back: () => B[root.getAttribute('data-v')] || B.home};
@@ -2393,6 +2401,8 @@ const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
 const fz = z => (z < 0 ? '−' : '') + Math.abs(z).toFixed(2);
 const fp = p => p >= 0.001 ? p.toPrecision(2) : p.toExponential(1).replace('-', '−');
 const other = c => c === 'Anthropic' ? 'OpenAI' : 'Anthropic';
+
+window.dmStyle = () => once('dm-style', () => { const s = document.createElement('style'); s.id = 'dm-style'; s.textContent = CSS; return s; });
 
 window.drawDistribution = function (root, data, opts) {
   opts = opts || {};
@@ -4078,15 +4088,38 @@ var BITS = (function () {
       return 'Character ' + c;
     }
 
-    // ---- the overview (design B): one signed difference per run of the selected company, one block; the run view is one click deeper
-    const OV = {a: C.a, b: C.b, t: C.t, co: 'Anthropic'};
+    // ---- the overview (design B): one signed difference per run of the selected company, one block; the run view is one click deeper.
+    // Its list is the largest gaps or the runs of one company; gap is the chosen entry of the largest gaps (−1 when the runs are listed), run the run chosen last
+    const OV = {a: C.a, b: C.b, t: C.t, co: 'Anthropic', gap: -1, run: null, last: 0, seen: false};
     const famOf = r => /^gpt/i.test(r.author) ? 'GPT' : 'Claude';
     const coOf = t => /^GPT/i.test(t) ? 'OpenAI' : 'Anthropic';
     const ovOn = () => !E.over.hidden;
     const vOf = (k, id) => { const m = mods[k] && mods[k].mean_saved[id]; const v = m ? m[OV.t] : null; return v != null && ok(v) ? v : null; };
     const ovLab = r => { const m = /-(may|aug)-tau3$/.exec(r.author); return r.column + (m ? ' (' + m[1][0].toUpperCase() + m[1].slice(1) + ')' : ''); };
-    const ovHash = (run, view) => { const q = {a: OV.a, b: OV.b, t: slug(OV.t), company: OV.co}; if (run != null) q.run = run; if (view) q.view = view; return '#compare?' + new URLSearchParams(q).toString(); };
-    function ovSync(h) {
+    const ovHash = (run, view) => {
+      const q = {a: OV.a, b: OV.b, t: slug(OV.t), company: OV.co};
+      if (run != null) q.run = run; else if (OV.gap >= 0) q.gap = OV.gap + 1;
+      if (view) q.view = view;
+      return '#compare?' + new URLSearchParams(q).toString();
+    };
+    // the largest gaps (compare_best.py): Claude runs where a Chinese-lab model (A) and an outside-China model (B) part furthest
+    const bestOk = () => { const B = C.best; return !!B && B.entries.length > 0 && B.entries.every(e => RT[e.run] && mods[e.a] && mods[e.b]); };
+    const bestCol = e => man.runs.find(r => r.id === e.run).column;
+    const bestHash = e => '#compare?' + new URLSearchParams({a: e.a, b: e.b, run: e.run, t: slug(man.runs.find(r => r.id === e.run).column), company: 'Anthropic'}).toString();
+    const bestOf = () => bestOk() ? C.best.entries.findIndex(e => e.run === st.run && slug(man.runs.find(r => r.id === e.run).column) === slug(st.t) && (e.a === st.a && e.b === st.b || e.a === st.b && e.b === st.a)) : -1;
+    // h.gap names an entry: its pair, its run and (unless the address names them) its weights. A bare #compare opens on the first entry,
+    // and later (the Compare tab again) keeps the view as the reader left it
+    function ovSync(h, bare) {
+      if (bare && OV.seen) return;
+      OV.seen = true;
+      if (bare && bestOk()) h = {gap: 0};
+      const g = h.gap != null && bestOk() && h.gap < C.best.entries.length ? h.gap : -1;
+      if (g >= 0) {
+        const e = C.best.entries[g];
+        Object.assign(OV, {gap: g, last: g, a: e.a, b: e.b, co: 'Anthropic', run: e.run, t: h.t && coOf(h.t) === 'Anthropic' ? h.t : bestCol(e)});
+        return;
+      }
+      OV.gap = -1;
       OV.co = h.company || st.company;
       if (h.a) OV.a = h.a; if (h.b) OV.b = h.b; if (h.t) OV.t = h.t;
       if (!mods[OV.a]) OV.a = C.a; if (!mods[OV.b]) OV.b = C.b; if (OV.a === OV.b) OV.b = OV.a === C.b ? C.a : C.b;
@@ -4109,36 +4142,22 @@ var BITS = (function () {
       const x = clip(firstLine(t), 400).replace(/^(hi|hello|hey)\b[^a-z]*(there\b[^a-z]*)?/i, '');
       return x ? clip(x.charAt(0).toUpperCase() + x.slice(1), 64) : '';
     }
-    // one line on the spread of the gaps: the largest and the smallest among the runs that have both scores
-    function ovGapLine(rows) {
-      const sc = rows.filter(x => x.d != null).sort((p, q) => Math.abs(q.d) - Math.abs(p.d));
-      if (sc.length < 2) return '';
-      const f = x => ovLab(x.r) + ', task ' + taskNo(x.r) + ' (' + window.cmpPlain.ratio(x.va, x.vb) + ')';
-      return '<p class="cp-ov-gapline">Largest gap on ' + esc(f(sc[0])) + ', smallest on ' + esc(f(sc[sc.length - 1])) + '.</p>';
-    }
+    const ovCur = on => on ? ' aria-current="true"' : '';
+    const ovRun = r => '<span class="cp-ov-lab">' + esc(ovLab(r)) + (ovTopic(r) ? '<small>' + esc(ovTopic(r)) + '</small>' : '') + '</span><span class="cp-ov-task">' + taskNo(r) + '<small>' + RT[r.id].length + ' calls</small></span>';
     function ovRow(x, mx) {
       const d = x.d, a = x.va == null ? '' : window.cmpPlain.likely(x.va), b = x.vb == null ? '' : window.cmpPlain.likely(x.vb);
       const lab = d == null ? 'No scores' : window.cmpPlain.ratio(x.va, x.vb).replace(/^close$/, 'Close');
       const bar = d == null || d === 0 ? '' : '<span class="cp-ov-bar ' + (d > 0 ? 'cp-ov-a' : 'cp-ov-b') + '" style="width:' + (Math.abs(d) / mx * 50).toFixed(2) + '%"></span>';
-      return '<button type="button" class="cp-ov-row" data-run="' + x.r.id + '" data-a="' + esc(a) + '" data-b="' + esc(b) + '" data-d="' + (d == null ? '' : d) + '">' +
-        '<span class="cp-ov-lab">' + esc(ovLab(x.r)) + (ovTopic(x.r) ? '<small>' + esc(ovTopic(x.r)) + '</small>' : '') + '</span><span class="cp-ov-task">' + taskNo(x.r) + '<small>' + RT[x.r.id].length + ' calls</small></span><span class="cp-ov-plot"><span class="cp-ov-zero"></span>' + bar + (d == null && ovWhy(x) ? '<span class="cp-ov-why">' + esc(ovWhy(x)) + '</span>' : '') + '</span><span class="cp-ov-val ' + (d > 0 ? 'cp-a' : d < 0 ? 'cp-b' : '') + '">' + esc(lab) + '</span></button>';
+      return '<button type="button" class="cp-ov-row" data-run="' + x.r.id + '" data-a="' + esc(a) + '" data-b="' + esc(b) + '" data-d="' + (d == null ? '' : d) + '"' + ovCur(x.r.id === OV.run) + '>' +
+        ovRun(x.r) + '<span class="cp-ov-plot"><span class="cp-ov-zero"></span>' + bar + (d == null && ovWhy(x) ? '<span class="cp-ov-why">' + esc(ovWhy(x)) + '</span>' : '') + '</span><span class="cp-ov-val ' + (d > 0 ? 'cp-a' : d < 0 ? 'cp-b' : '') + '">' + esc(lab) + '</span></button>';
     }
-    // the largest gaps (compare_best.py): Claude runs where a Chinese-lab model (A) and an outside-China model (B) part furthest; each entry opens its run
-    const bestOk = () => { const B = C.best; return !!B && B.entries.length > 0 && B.entries.every(e => RT[e.run] && mods[e.a] && mods[e.b]); };
-    const bestHash = e => '#compare?' + new URLSearchParams({a: e.a, b: e.b, run: e.run, t: slug(man.runs.find(r => r.id === e.run).column), company: 'Anthropic'}).toString();
-    const bestOf = () => bestOk() ? C.best.entries.findIndex(e => e.run === st.run && slug(man.runs.find(r => r.id === e.run).column) === slug(st.t) && (e.a === st.a && e.b === st.b || e.a === st.b && e.b === st.a)) : -1;
-    let bestLast = false, ovWrote = '';
-    function ovBest() {
-      if (!bestOk()) return '';
-      const B = C.best, F = window.cmpPlain.fig, ru = id => man.runs.find(r => r.id === id), n = B.entries.length;
-      const li = e => {
-        const r = ru(e.run), lead = e.ahead, trail = lead === 'a' ? 'b' : 'a';
-        const nm = s => '<span class="cp-' + s + '">' + esc(name(e[s])) + '</span>';
-        return '<li><a href="' + bestHash(e) + '">' + esc(ovLab(r) + ', task ' + taskNo(r)) + '</a>. ' + nm(lead) + ' gave the characters ' + esc(r.column) + ' wrote ' +
-          F(Math.pow(2, e.gap)) + ' times the chance ' + nm(trail) + ' gave them; on any one GPT run the two are at most ' + F(Math.pow(2, e.gpt_max)) + ' times apart.</li>';
-      };
-      return '<section class="cp-best"><h2 class="cp-ov-h">Largest gaps</h2><p class="cp-ov-scope">The ' + n + ' Claude runs where a Chinese-lab model and an outside-China model from 2026, within ' + B.near +
-        ' times of each other on average on GPT’s runs, differ most. Over all ' + B.pairs + ' such pairs on ' + B.runs + ' Claude runs, the median gap is ' + F(Math.pow(2, B.median)) + ' times.</p><ol>' + B.entries.map(li).join('') + '</ol></section>';
+    // one entry of the largest gaps in the run list's row: the run and task, then the entry's sentence; the chosen entry opens its run
+    function ovGapRow(e, j) {
+      const F = window.cmpPlain.fig, r = man.runs.find(x => x.id === e.run), lead = e.ahead, trail = lead === 'a' ? 'b' : 'a', on = j === OV.gap;
+      const nm = s => '<span class="cp-' + s + '">' + esc(name(e[s])) + '</span>';
+      return '<button type="button" class="cp-ov-row cp-ov-gp" data-best="' + j + '"' + ovCur(on) + '>' + ovRun(r) + '<span class="cp-ov-say">' + nm(lead) + ' gave the characters ' + esc(r.column) + ' wrote ' +
+        F(Math.pow(2, e.gap)) + ' times the chance ' + nm(trail) + ' gave them; on any one GPT run the two are at most ' + F(Math.pow(2, e.gpt_max)) + ' times apart.' +
+        (on ? ' <span class="cp-ov-open">Open run</span>' : '') + '</span></button>';
     }
     // under the answer of a listed run: its place in the list and the neighbours
     function bestNav() {
@@ -4150,7 +4169,7 @@ var BITS = (function () {
     // a new address that replaces the view brings the top of the section back into sight
     function lift() { const r = root.getBoundingClientRect(); if (r.top < 0) window.scrollTo(0, r.top + window.scrollY - 60); }
     function ovRender() {
-      const f = OV.co === 'OpenAI' ? 'GPT' : 'Claude';
+      const gaps = OV.gap >= 0 && bestOk(), f = OV.co === 'OpenAI' ? 'GPT' : 'Claude', B = C.best, F = window.cmpPlain.fig;
       const rows = runOrder().filter(r => famOf(r) === f).map(r => {
         const va = vOf(OV.a, r.id), vb = vOf(OV.b, r.id);
         return {r, va, vb, d: va != null && vb != null ? va - vb : null};
@@ -4158,29 +4177,40 @@ var BITS = (function () {
       const teach = T.filter(t => coOf(t) === OV.co).map(t => '<option value="' + esc(t) + '"' + (t === OV.t ? ' selected' : '') + '>' + esc(t) + ((C.score || T).indexOf(t) < 0 ? ' (not in score)' : '') + '</option>').join('');
       const pick = (k, j) => '<div class="cp-ov-pk"><button type="button" class="cp-pick ' + 'ab'[j] + '" data-model="' + j + '" aria-haspopup="dialog" aria-label="Model ' + 'AB'[j] + ', ' + esc(name(k)) + '. Choose another model"><b class="cp-' + 'ab'[j] + '">' + 'AB'[j] + '</b>' + logo(k) + '<span class="cp-' + 'ab'[j] + '">' + esc(name(k)) + '</span></button><small>' + esc(training(k, OV.co)) + '</small></div>';
       const mx = Math.max(0.001, ...rows.filter(x => x.d != null).map(x => Math.abs(x.d)));
-      let h = (bestLast ? '' : ovBest()) + '<h2 class="cp-ov-h">' + esc(ovTitle(f, rows)) + '</h2>' +
+      const lists = (bestOk() ? '<button type="button" data-list="gaps" aria-pressed="' + gaps + '">Largest gaps</button>' : '') +
+        [['Anthropic', 'Claude'], ['OpenAI', 'GPT']].map(c => '<button type="button" data-co="' + c[0] + '" aria-pressed="' + (!gaps && c[0] === OV.co) + '">' + c[1] + ' runs</button>').join('');
+      E.over.innerHTML = '<h2 class="cp-ov-h">' + esc(ovTitle(f, rows)) + '</h2>' +
         '<p class="cp-ov-scope">A run is one attempt at a banking task. Both models predict the same requests to banking tools.</p>' +
-        ovGapLine(rows) +
         '<div class="cp-ov-picks">' + pick(OV.a, 0) + pick(OV.b, 1) + '</div>' +
-        '<section class="cp-ov-fam"><div class="cp-ov-chead"><p class="cp-ov-sub">Gap between A and B, as a ratio of chances per character</p>' +
-        '<div class="cp-ov-ctls"><span class="cp-ov-co" role="group" aria-label="Calls by">' + [['Anthropic', 'Claude'], ['OpenAI', 'GPT']].map(c => '<button type="button" data-co="' + c[0] + '" aria-pressed="' + (c[0] === OV.co) + '">' + c[1] + ' runs</button>').join('') + '</span>' +
+        '<section class="cp-ov-fam"><div class="cp-ov-chead"><div class="cp-ov-ctls"><span class="cp-ov-co" role="group" aria-label="List">' + lists + '</span>' +
         '<label class="cp-ov-ctl">Weight by <select id="cp-ov-t">' + teach + '</select></label></div></div>' +
-        '<div class="cp-ov-head"><span>Calls by</span><span class="cp-ov-task">Task</span><span class="cp-ov-scale"><span>B ahead</span><span>0</span><span>A ahead</span></span><span>Gap</span></div>' +
-        rows.map(x => ovRow(x, mx)).join('') + '</section>';
-      h += '<p class="cp-ov-foot"><span>' + rows.length + ' ' + f + ' runs of ' + man.runs.length + ' in the study</span><button type="button" class="cp-link" data-copy>Copy link</button></p>';
-      if (bestLast) h += ovBest();
-      // a model with May and Aug rows has two sets of runs in the benchmark (dashboard/archive/case-file/accusations/tau3-group-plan-2026-11-05.md:101)
-      const two = [...new Set(rows.map(x => x.r.column))].filter(c => ['may', 'aug'].every(m => rows.some(x => x.r.column === c && x.r.author.endsWith('-' + m + '-tau3'))));
-      h += '<p class="cp-ov-def">Weights favour characters that a model trained on ' + esc(OV.t) + ' predicts especially well. Gaps that round to 1.00× count as close.' +
-        two.map(c => ' ' + esc(c) + ' (May) and ' + esc(c) + ' (Aug) are two separate sets of runs by the same model.').join('') + '</p>';
-      E.over.innerHTML = h;
+        (gaps ? '<p class="cp-ov-scope cp-ov-lead">The ' + B.entries.length + ' Claude runs where a Chinese-lab model and an outside-China model from 2026, within ' + B.near +
+          ' times of each other on average on GPT’s runs, differ most, with each model in at most two of them. Over all ' + B.pairs + ' such pairs on ' + B.runs + ' Claude runs, the median gap is ' + F(Math.pow(2, B.median)) + ' times.</p>' +
+          '<div class="cp-ov-head cp-ov-gp"><span>Calls by</span><span class="cp-ov-task">Task</span><span></span></div>' + B.entries.map(ovGapRow).join('')
+          : '<div class="cp-ov-head"><span>Calls by</span><span class="cp-ov-task">Task</span><span class="cp-ov-scale"><span>B ahead</span><span>0</span><span>A ahead</span></span><span>Gap</span></div>' +
+            rows.map(x => ovRow(x, mx)).join('')) + '</section>';
     }
-    // a pick on the overview sets the pair of the overview; choosing the model in the other slot swaps the two
+    // a chosen entry of the largest gaps sets the pair, the weights and the run in place: the row stays where the reader saw it while the panel above redraws
+    function ovGap(j, el) {
+      const y = el.getBoundingClientRect().top, sel = '[data-best="' + j + '"]';
+      ovSync({gap: j});
+      const h = ovHash(null);
+      if (location.hash !== h) history.pushState(history.state, '', location.pathname + location.search + h);
+      ovRender();
+      const fix = () => { const r = E.over.querySelector(sel); if (r) { const d = r.getBoundingClientRect().top - y; if (Math.abs(d) > 0.5) window.scrollBy(0, d); } };
+      const now = E.over.querySelector(sel); if (now) now.focus({preventScroll: true});
+      fix();
+      if (!window.ResizeObserver) return;
+      const ro = new ResizeObserver(fix), ev = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      const stop = () => { ro.disconnect(); ev.forEach(n => window.removeEventListener(n, stop, true)); };
+      ro.observe(E.over); ev.forEach(n => window.addEventListener(n, stop, {capture: true, passive: true})); setTimeout(stop, 4000);
+    }
+    // a pick on the overview sets the pair of the overview; choosing the model in the other slot swaps the two. A new pair lists its Claude runs
     function ovPick(k, m) {
       let a = OV.a, b = OV.b;
       if (m === (k ? a : b)) { const s = a; a = b; b = s; }
       else if (k) b = m; else a = m;
-      OV.a = a; OV.b = b; location.hash = ovHash(null);
+      OV.a = a; OV.b = b; OV.gap = -1; location.hash = ovHash(null);
     }
     // two depths: the overview and the run view one click down
     function showView(m) { E.over.hidden = m !== 'over'; E.runwrap.hidden = m !== 'run'; }
@@ -4188,27 +4218,30 @@ var BITS = (function () {
     function ovUrl() {
       if (/[?&]view=/.test(location.hash) || location.hash === ovHash(null)) return;
       history.replaceState(history.state, '', location.pathname + location.search + ovHash(null));
-      ovWrote = location.hash;
     }
-    // the route: the overview when the address names no run, no call and no character (a bare #compare included); view=overview forces it
+    // the route: the overview when the address names no run, no call and no character (a bare #compare included); view=overview forces it.
+    // bare: the address names nothing at all
     function route() {
       const h = location.hash; if (h.slice(0, 8) !== '#compare') return null;
       const i = h.indexOf('?'), p = new URLSearchParams(i < 0 ? '' : h.slice(i + 1));
       // a run that no longer exists in the manifest opens the overview, not a run the link did not name
       const gone = p.has('run') && !(RT && RT[p.get('run')]);
       const over = p.get('view') === 'overview' || gone || (!p.has('run') && !p.has('call') && !p.has('char'));
-      // the address the overview wrote for itself comes back once through popstate and hashchange: it keeps the place of the list
-      if (h !== ovWrote) bestLast = over && p.has('a') && !p.has('b');
-      return {over, h: fill(fromHash())};
+      return {over, h: fill(fromHash()), bare: !Array.from(p.keys()).length};
     }
-    E.over.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-run]'); if (b) location.hash = ovHash(+b.dataset.run); });
     E.over.addEventListener('click', e => {
-      const c = e.target.closest && e.target.closest('[data-co]'), k = e.target.closest && e.target.closest('[data-copy]');
-      if (c && c.dataset.co !== OV.co) { ovSync({company: c.dataset.co, a: OV.a, b: OV.b, t: OV.t}); location.hash = ovHash(null); }
-      if (k) copyLink(k);
+      const t = e.target; if (!t.closest) return;
+      const r = t.closest('[data-run]'), g = t.closest('[data-best]'), c = t.closest('[data-co]'), l = t.closest('[data-list]');
+      if (r) { OV.run = +r.dataset.run; location.hash = ovHash(+r.dataset.run); }
+      else if (g) { const j = +g.dataset.best; if (j === OV.gap) location.hash = ovHash(C.best.entries[j].run); else ovGap(j, g); }
+      else if (c && (c.dataset.co !== OV.co || OV.gap >= 0)) { ovSync({company: c.dataset.co, a: OV.a, b: OV.b, t: OV.t}); location.hash = ovHash(null); }
+      else if (l && OV.gap < 0) {
+        const L = C.best.entries, k = L.findIndex(x => x.run === OV.run && (x.a === OV.a && x.b === OV.b || x.a === OV.b && x.b === OV.a));
+        ovSync({gap: k >= 0 ? k : OV.last}); location.hash = ovHash(null);
+      }
     });
     E.over.addEventListener('change', e => { if (e.target.id === 'cp-ov-t') { OV.t = e.target.value; location.hash = ovHash(null); } });
-    E.back.addEventListener('click', () => { OV.a = st.a; OV.b = st.b; OV.t = st.t; OV.co = st.company; location.hash = ovHash(null); });
+    E.back.addEventListener('click', () => { OV.a = st.a; OV.b = st.b; OV.t = st.t; OV.co = st.company; OV.gap = -1; OV.run = st.run; location.hash = ovHash(null); });
 
     // ---- the hash: #compare?a=&b=&run=&t=&call=&char=&company=, call and char one-based, run the manifest id; step= and view=all from older links still open the run on its call
     function url(push) {
@@ -4230,6 +4263,7 @@ var BITS = (function () {
       s.step = Number.isInteger(k) && k >= 1 && k <= 5 ? k : 1;
       s.view = p.get('view') === 'all' ? 'all' : null;
       if (p.get('company') === 'OpenAI' || p.get('company') === 'Anthropic') s.company = p.get('company');
+      const g = Number(p.get('gap')); if (p.has('gap') && Number.isInteger(g) && g >= 1) s.gap = g - 1;
       return s;
     }
     // a link from elsewhere names one model, or one taken: the other comes from the opening pair
@@ -4414,10 +4448,6 @@ var BITS = (function () {
     }
     function jump(c) { const R = V.R; if (c < 0 || c >= R.ncall) return; return set({call: c, ch: null, named: true}, {push: false}); }
     E.run.addEventListener('click', () => runsDialog(E.run));
-    function copyLink(btn) {
-      const done = () => { btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = 'Copy link'; }, 1400); };
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => window.prompt('Copy link', location.href)); else window.prompt('Copy link', location.href);
-    }
     root.addEventListener('click', e => {
       const g = e.target.closest('[data-i],[data-call],[data-run],[data-model],[data-choose],[data-pair],[data-retry],[data-ctxretry],#cp-hist');
       if (!g || (!V && !ovOn())) return;
@@ -4484,8 +4514,8 @@ var BITS = (function () {
     const ctxP = loadCtx();
     const mapP = side(C.map, j => { if (j && j.version === 1 && j.rows) MAP = j; });
     const ready = Promise.all([shared, ctxP, mapP]).then(() => {
-      const rt = route() || {over: true, h: {}};
-      ovSync(rt.h); ovRender(); showView(rt.over ? 'over' : 'run'); if (rt.over) ovUrl();
+      const rt = route() || {over: true, h: {}, bare: true};
+      ovSync(rt.h, rt.bare); ovRender(); showView(rt.over ? 'over' : 'run'); if (rt.over) ovUrl();
       // the overview needs no model file and no decoded run: the run view loads on its first opening
       return rt.over ? true : openRun(rt.h, !!location.hash.match(/^#compare\?/));
     }).catch(err => { note('The comparison could not load. <button type="button" class="cp-link" onclick="location.reload()">Retry</button>', true); throw err; });
@@ -4498,8 +4528,8 @@ var BITS = (function () {
     const restore = () => {
       if (!man) return; const rt = route(); if (!rt) return;
       lift();
-      if (rt.over) { ovSync(rt.h); showView('over'); ovRender(); ovUrl(); return; }
-      showView('run'); ovWrote = '';
+      if (rt.over) { ovSync(rt.h, rt.bare); showView('over'); ovRender(); ovUrl(); return; }
+      showView('run');
       if (!V) { openRun(rt.h, false); return; }
       set(rt.h, {url: false});
     };
@@ -5170,7 +5200,7 @@ cmpMount(function (api) {
   function addCss() {
     if (css) return; css = true;
     const s = document.createElement('style');
-    s.textContent = '.cp-agg{margin:0 0 18px;padding:12px 0 14px;border-bottom:1px solid #d7d7cf}.cp-agg-sent{margin:0 0 10px;font-size:15px;line-height:1.45}' +
+    s.textContent = '.cp-agg{margin:0 0 18px;padding:12px 0 14px;border-bottom:1px solid #d7d7cf}.cp-agg-bars{max-width:760px}.cp-agg-sent{margin:0 0 10px;font-size:15px;line-height:1.45}' +
       '.cp-agg-wait{margin:0 0 10px;color:#6b6b62;font-size:13px}.cp-agg-bar{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:10px;align-items:center;margin:4px 0;font-size:13px}' +
       '.cp-agg-track{display:block;height:12px;}.cp-agg-track span{display:block;height:12px}.cp-agg-val{white-space:nowrap;font-variant-numeric:tabular-nums}';
     document.head.appendChild(s);
@@ -5605,14 +5635,17 @@ function keyHtml(withBase, more) {
   return items.map(([m, t]) => `<span class="sh-ki">${m}<span>${t}</span></span>`).join('') + (more || '') + '<span class="sh-ki">Public models: training link unknown unless a source we cite names another lab’s model as their base or as a source of their training data.</span>';
 }
 
-function stacks(root, data, mode) {
+function stacks(root, data, mode, yr) {
+  if (root.__shOff) root.__shOff();
   setup(data); logoCss(data); hostW(root);
   const ALL = mode === 'all', TL = tlOf(data), Yr = TL.year, FROM = ms(data.from);
-  const rows = data.rows.map(r => Object.assign({}, r, {t: ms(r.rel), up: !!r.named})).sort((a, b) => a.t - b.t || a.z - b.z);
-  const N = rows.length, first = new Date(rows[0].t), last = new Date(rows[N - 1].t);
+  const all = data.rows.map(r => Object.assign({}, r, {t: ms(r.rel), up: !!r.named})).sort((a, b) => a.t - b.t || a.z - b.z);
+  // the year only: the axis runs from the month of data.from through December of its year, and the counts keep the models before it
+  const drop = yr ? all.filter(r => r.t < FROM).length : 0, rows = all.slice(drop);
+  const N = rows.length, first = new Date(yr ? FROM : rows[0].t);
   const y0 = first.getUTCFullYear(), m0 = first.getUTCMonth();
   const mi = t => { const d = new Date(t); return (d.getUTCFullYear() - y0) * 12 + d.getUTCMonth() - m0; };
-  const nM = mi(rows[N - 1].t) + 1, t0 = Date.UTC(y0, m0, 1), t1 = Date.UTC(y0, m0 + nM, 1) - 1;
+  const nM = Math.max(mi(rows[N - 1].t) + 1, yr ? 12 - m0 : 0), t0 = Date.UTC(y0, m0, 1), t1 = Date.UTC(y0, m0 + nM, 1) - 1;
   const mStart = j => Date.UTC(y0, m0 + j, 1);
   for (const r of rows) r.m = mi(r.t);
   // the rows of the figure: one (All releases), or By country one for each country with more than 3 counted models of the year and one
@@ -5805,8 +5838,10 @@ function stacks(root, data, mode) {
         lanes.push({b, ta: b.ta, els: [gl], on: null});
       });
       if (head) {
-        head.setAttribute('x', (minTx - 14).toFixed(1)); head.setAttribute('text-anchor', 'end');
-        head.setAttribute('y', (4 + lp + lp / 2 + (fs - 0.5) * 0.36).toFixed(1));
+        if (minTx - 14 - tw(head.textContent, fs - 0.5) >= 2) {
+          head.setAttribute('x', (minTx - 14).toFixed(1)); head.setAttribute('text-anchor', 'end');
+          head.setAttribute('y', (4 + lp + lp / 2 + (fs - 0.5) * 0.36).toFixed(1));
+        }   // else it stays at the left of the free row above the lanes
       } else campList();
       cols = bands.map(() => el(gCol, 'rect', {y: (4 + lp + lp / 2 + 2.5).toFixed(1), height: (G.plotBot - 4 - lp - lp / 2 - 2.5).toFixed(1), width: 0, fill: INK2, 'fill-opacity': COL_A}));
       colKey = '';
@@ -5856,7 +5891,7 @@ function stacks(root, data, mode) {
       if (o.off !== off) { o.off = off; o.g.classList.toggle('sh-off', off); o.g.tabIndex = off ? -1 : 0; }
       if (!off) { const [x, y] = place(o.r); o.r.x = x; o.r.y = y; const tr = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; if (tr !== o.key) { o.key = tr; o.g.style.transform = tr; } }
     }
-    const c = counts(rows.slice(0, k), FROM, Infinity), add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    const c = counts(all.slice(0, drop + k), FROM, Infinity), add = (a, b) => [a[0] + b[0], a[1] + b[1]];
     const val = {cn: [c.cn.before, c.cn.y], out: [add(c.ot.before, c.ref.before), add(c.ot.y, c.ref.y)]};
     for (const g of ['cn', 'out']) for (const p of [0, 1]) { const s = `${val[g][p][0]} of ${val[g][p][1]}`; if (cells[g][p].textContent !== s) cells[g][p].textContent = s; }
     const mt = k === N ? `All ${N} releases, through ${DATE(rows[N - 1].t)}` : `${k} of ${N} releases, through ${st.playing ? month(t) : DATE(t)}`;
@@ -5869,9 +5904,10 @@ function stacks(root, data, mode) {
   // the shared row: each logo's country under it, in small type; the names of one level that would touch move apart, as little as they can
   function names() {
     const gN = el(svg, 'g', {class: 'sh-nm'}), fsz = PHONE() ? 12 : 10.5, pad = 4, lv = new Map();   // the names under the logos: 12 px on a phone
+    for (const o of D) o.r.noName = false;
     for (const o of D) { const r = o.r, row = G.R[r.gi]; if (!row.sh) continue;
       const t = short[r.c] || r.c, w = tw(t, fsz), y = r.y + G.lg / 2 + fsz + 0.5, k = row.base + '|' + y.toFixed(1);
-      if (!lv.has(k)) lv.set(k, []); lv.get(k).push({t, w, c: r.x, y}); }
+      if (!lv.has(k)) lv.set(k, []); lv.get(k).push({t, w, c: r.x, y, r}); }
     let n = 0;
     for (const a of lv.values()) {
       a.sort((p, q) => p.c - q.c);
@@ -5881,6 +5917,12 @@ function stacks(root, data, mode) {
         for (let i = 1; i < cl.length; i++) { const A = cl[i - 1], B = cl[i];
           if (A.m + A.w / 2 + pad > B.m - B.w / 2) { const items = A.items.concat(B.items), w = items.reduce((s, e) => s + e.w, 0) + pad * (items.length - 1);
             const m = items.reduce((s, e) => s + e.c, 0) / items.length; cl.splice(i - 1, 2, {items, w, m}); moved = true; break; } } }
+      if (PHONE()) {   // a phone has no room for the names of a crowded level: one that would touch the one before it, or the figure's edge, is left out and the hover card gives the country
+        let right = -1e9;
+        for (const e of a) { const l = e.c - e.w / 2, ok = l >= Math.max(G.ml, 2) && e.c + e.w / 2 <= G.ml + G.iw - 2 && l >= right + pad;
+          if (!ok) { e.r.noName = true; continue; }
+          el(gN, 'text', {x: e.c.toFixed(1), y: e.y.toFixed(1), 'text-anchor': 'middle', 'font-family': SANS, 'font-size': fsz, fill: INK2}, e.t); right = e.c + e.w / 2; n++; }
+        continue; }
       for (const C of cl) { let x = clamp(C.m - C.w / 2, G.ml, G.ml + G.iw - C.w);
         for (const e of C.items) { el(gN, 'text', {x: (x + e.w / 2).toFixed(1), y: e.y.toFixed(1), 'text-anchor': 'middle', 'font-family': SANS, 'font-size': fsz, fill: INK2}, e.t); x += e.w + pad; n++; } }
     }
@@ -5905,6 +5947,7 @@ function stacks(root, data, mode) {
     tip.appendChild(document.createTextNode(` · ${(data.logos[r.lab] && data.logos[r.lab].show) || r.lab} · ${DATE(r.t)} · `));
     const z = document.createElement('i'); z.textContent = 'z'; tip.appendChild(z);
     tip.appendChild(document.createTextNode(` = ${fz(r.z)}`));
+    if (r.noName) tip.appendChild(document.createTextNode(` · ${short[r.c] || r.c}`));
     if (roleOf(r)) { const s = document.createElement('span'); s.className = 'sh-tr'; s.textContent = roleOf(r); tip.appendChild(s); }
     tip.classList.add('sh-on');
     const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -5968,8 +6011,11 @@ function stacks(root, data, mode) {
 
   let rt = 0;
   const re = w => { if (w && G && w !== G.W && w !== G.box) render(); };   // G.box: the width of the box, which a phone's wider plot scrolls in   // 0: the tab is hidden
-  window.addEventListener('resize', () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => re(Math.floor(fig.clientWidth))); });
-  if (window.ResizeObserver) new ResizeObserver(es => { const w = Math.floor(es[es.length - 1].contentRect.width); cancelAnimationFrame(rt); rt = requestAnimationFrame(() => re(w)); }).observe(root);
+  const onRz = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => re(Math.floor(fig.clientWidth))); };
+  window.addEventListener('resize', onRz);
+  const ro = window.ResizeObserver ? new ResizeObserver(es => { const w = Math.floor(es[es.length - 1].contentRect.width); cancelAnimationFrame(rt); rt = requestAnimationFrame(() => re(w)); }) : null;
+  if (ro) ro.observe(root);
+  root.__shOff = () => { window.removeEventListener('resize', onRz); if (ro) ro.disconnect(); cancelAnimationFrame(rt); };
   render();
   if (PHONE()) {
     fig.scrollLeft = fig.scrollWidth;
@@ -5984,7 +6030,20 @@ function stacks(root, data, mode) {
   return {render, setTime: t => ALL && setT(t), play: () => ALL && play(), pause: () => ALL && pause(), state: st, t0, t1, get N() { return N; }, message: () => title,
     hover: k => { const o = D.find(o => o.r.k === k && !o.off); if (o) { cueOn(o); st.pinned = true; } }, clear: cueOff};
 }
-window.drawShift = (root, data) => stacks(root, data, 'all');
+window.drawShift = (root, data, yr) => stacks(root, data, 'all', !!yr);
+// the 2026 | All years switch of the Results page, above a host; cb(true) for the year only
+let uidY = 0;
+window.shiftYearToggle = (host, label, yr, cb) => {
+  if (window.dmStyle) window.dmStyle();
+  let w = host.previousElementSibling; if (w && w.classList.contains('sh-yr')) w.remove();
+  w = document.createElement('div'); w.className = 'dm sh-yr';
+  const id = ++uidY;
+  w.innerHTML = `<div class="dm-ctl"><span class="dm-sw" role="radiogroup" aria-label="Models">` +
+    [[1, label], [0, 'All years']].map(([v, t]) => `<label><input type="radio" name="sh-y${id}" value="${v}"><span>${t}</span></label>`).join('') + '</span></div>';
+  const ins = w.querySelectorAll('input'), mark = on => ins.forEach(i => { i.checked = (i.value === '1') === on; i.parentNode.classList.toggle('on', i.checked); });
+  ins.forEach(i => i.addEventListener('change', () => { mark(i.value === '1'); cb(i.value === '1'); }));
+  mark(yr); host.parentNode.insertBefore(w, host);
+};
 window.drawCountries = (root, data) => stacks(root, data, 'country');
 
 /* drawGens(container, data): one panel for each model line (Qwen, GLM, Gemma ...) with 2 or more generations among the drawn models (the
