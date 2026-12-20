@@ -1,0 +1,14 @@
+% Paper: github.com/mithils3/icml-distillation-paper, commit e6af8547923937d10f8f06a748c4d1c25d8d127d, sections/introduction.tex (Figure 1, fig:overview) and sections/appendix.tex (Figure 3, fig:weights), verbatim.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/figure-01/case.pdf}
+  \caption{A student of Opus 4.7 predicts its teacher's tool calls better than GPT students do, and our test finds it Claude-like. Bits saved are relative to the average student. Darker highlights in (a) add more to the gap between the two means, and the cutoff in (b) is $p = \alphaThreshold{}$.}
+  \label{fig:overview}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=3.25in]{figures/figure-02/weights.pdf}
+  \caption{The format is \fmtCharShare{} of the held-out characters (top) but \fmtWeightMin{} to \fmtWeightMax{} of each teacher's weight (rows).}
+  \label{fig:weights}
+\end{figure}

@@ -1,0 +1,87 @@
+% Paper: github.com/mithils3/icml-distillation-paper, commit e6af8547923937d10f8f06a748c4d1c25d8d127d, sections/problem-setup.tex (\section{Problem Setup} to its \budgetend) and sections/method.tex (\section{Method} to its \budgetend), verbatim.
+\section{Problem Setup}
+\label{sec:setup}
+\budget{setup}{0.55}
+
+We consider an auditor who seeks to determine whether a suspect model $M$ was trained on the outputs of a teacher model. Let $\mathcal{T} = \{T_1, \dots, T_K\}$ denote a set of candidate teachers (\cref{tab:teachers}), each accessible only through an API, which in our experiments are closed models of Anthropic and OpenAI. Given an input $x$, a teacher $T \in \mathcal{T}$ returns a final output $y \sim p_T(\cdot \mid x)$, and its chain of thought and logits are assumed to be unavailable. The auditor is assumed to have access to the token log-probabilities $\log p_M(y_t \mid x, y_{<t})$ that $M$ assigns to any supplied text $y = (y_1, \dots, y_n)$, which released weights provide. A detector is a function that assigns a score $s_T(M) \in \mathbb{R}$ to each suspect $M$ and teacher $T$, computed from these log-probabilities on recorded outputs of the teachers in $\mathcal{T}$.
+
+The log-probabilities are computed on a set $\mathcal{D}_T$ of recorded agent tool calls of each teacher $T$, for which we use trajectories from the banking domain of $\tau^3$-bench \citep{shi2026tauknowledge}. We split the tasks into a training set $\mathcal{D}_T^{\mathrm{train}}$, on which we train students, and a held-out set $\mathcal{D}_T^{\mathrm{held}}$, on which the final score is computed. The final output of our test is whether the model is Claude-like, GPT-like or neither. For each company $c$, let $\mathcal{T}_c \subseteq \mathcal{T}$ denote the set of its closed frontier models, and $\mathcal{S}_c \subseteq \mathcal{T}_c$ the selected ones, those whose own students pass a check on students with known teachers (\cref{sec:method}).
+
+For the null hypothesis, we use a set $\mathcal{R}_c$ of unrelated reference models whose developers are not accused of distillation in any public report and that do not state that they were trained on the outputs of $c$. Under the null hypothesis, $M$ is one more such model. We write $R$ for an unrelated model and estimate the distribution of its test statistic $v_c(R)$ from the reference models in $\mathcal{R}_c$. The threshold is $\alpha = \alphaThreshold{} = 0.05/\alphaCompanies{}$, which divides 0.05 over the \alphaCompanies{} companies of an earlier form of the test. We fixed it before the held-out students were scored, \cref{sec:limitations} gives its history, and \cref{sec:controls} examines how the results change when it is varied. Finally, we report the true positive rate on students with known teachers (\cref{sec:students}) and the false positive rate on unrelated models, where we call a model $M$ \emph{Claude-like} (for $c$ = Anthropic) or \emph{GPT-like} (for $c$ = OpenAI) only if
+\begin{equation}
+  \label{eq:setup}
+  \newcommand{\budstrut}{\vphantom{\frac{1}{|\mathcal{S}_c|}\sum_{T \in \mathcal{S}_c}}}
+  \overbrace{\Pr_{R}\biggl[\;\underbrace{v_c(R)\budstrut}_{\mathclap{\substack{\text{statistic of an}\\\text{unrelated model}}}} \;\ge\; \underbrace{\frac{1}{|\mathcal{S}_c|} \sum_{T \in \mathcal{S}_c} s_T(M)}_{\mathclap{\substack{\text{company statistic}\\v_c(M)}}}\;\biggr]}^{\text{$p$-value}} \;\le\; \alpha,
+\end{equation}
+and no other company has a smaller $p$-value. These terms describe how a model acts and leave open how it was trained.
+
+\budgetend
+
+% Sources and notes, in the order of the text. Each quote opens the sentence or line that the note below it followed.
+% "We fixed it before the held-out students"
+%   alpha = 0.05/4: docs/decisions.md, row 2026-12-08 "The history of the naming line", item (2); experiments/record/PREDICTIONS.md, line 651; src/distill/scores/wbdrop.py, line 27
+% "\end{equation}"
+%   smallest-p rule: docs/decisions.md, row 2026-12-08 "The naming call of each test"
+
+\section{Method}
+\label{sec:method}
+\budget{method}{1.15}
+
+We use $\tau^3$-bench as the starting point to build our score, since it has public runs of \teacherModels{} closed models from Anthropic and OpenAI on the same tasks, and a seeded split assigns \trainTasks{} of its tasks to training and \heldTasks{} to the held-out set. No student is trained on the held-out tasks, so a student is scored on its teacher's habits in runs it has never seen. Each student is a full fine-tune of Qwen3.5-9B \citep{qwen3.5} on about \trainTokens{} tool-call tokens of one teacher's training runs, in one pass with 8-bit AdamW \citep{loshchilov2019adamw,dettmers2022bit} at a learning rate of \learningRate{}, and its loss covers only the tool-call tokens. Each teacher's set of runs has five students that differ only in the random seed: seed 1 gives the students $A_T$ that set the weights, seed 2 gives the calibration students, and seeds 3 to 5 give the held-out students. Within a seed all students see the same tasks in the same order, so between two students of one seed only the teacher changes. The reference models are open-weight models with no size limit (\cref{tab:refs}).
+
+\paragraph{Bits per character.} For each model $M$, we do a forward pass over the text of the held-out runs (\cref{sec:appendix}) to extract the next-token probabilities. For the $i$-th character of a tool call $y \in \mathcal{D}^{\mathrm{held}} = \bigcup_{T \in \mathcal{T}} \mathcal{D}_T^{\mathrm{held}}$, we record
+\begin{equation}
+  \label{eq:bits}
+  b_M(i) = -\frac{1}{|y_t|}\log_2 p_M(y_t \mid x, y_{<t}),
+\end{equation}
+where $y_t$ is the token of $M$'s tokenizer that contains character $i$ and $|y_t|$ is its length in characters. Since the loss per token is not directly comparable across models due to differences in tokenization, we divide the loss of each token by its number of characters. As a running example, we follow a student of Claude Opus 4.7 \citep{anthropic2026opus47}, and \cref{fig:overview} shows one held-out call of Opus 4.7, with the tokens highlighted that its students predict better than the GPT students.
+
+\paragraph{Character weights.} To create a set of character weights for each teacher $T$, we calculate the bits per character that a student trained on $T$ saves over the students of the other teachers,
+\begin{equation}
+  \label{eq:weights}
+  w_T(i) = \max\Bigl(0,\; \frac{1}{K-1}\sum_{T' \neq T} b_{A_{T'}}(i) - b_{A_T}(i)\Bigr),
+\end{equation}
+where $A_T$ is a second student of $T$ that is trained with a different seed and used only to set the weights. These weights are designed to keep the choices that a student acquires from its teacher and to discount the shared tool format, which all students should learn about equally since they share the base model and the format. Clipping at zero drops the characters on which the student of $T$ is worse than the others. Over all \heldRuns{} held-out runs, the format (such as the \texttt{ToolCall} header before each call) makes up \fmtCharShare{} of the characters but carries only \fmtWeightMin{} to \fmtWeightMax{} of each teacher's weight, while tool names and argument values carry \choiceWeightMin{} to \choiceWeightMax{} (\cref{fig:weights}). In the call of \cref{fig:overview}, the query alone carries \caseArgShare{} of the weight. Our test therefore isolates what a model chooses to do, such as which tool it calls and what it searches for, while largely ignoring the shared format.
+
+\paragraph{Score for each teacher.} From the forward pass of a model $M$ over the held-out runs, we take its bits per character and compute, for each teacher $T$, the bits per character $\Delta_T(M)$ that $M$ saves over the mean $\bar b$ of the students $A_{T'}$ of all teachers on the characters weighted by $w_T$,
+\begin{equation}
+  \label{eq:saved}
+  \Delta_T(M) = \frac{\sum_i w_T(i)\,\bigl(\bar b(i) - b_M(i)\bigr)}{\sum_i w_T(i)}.
+\end{equation}
+A model that is better at tool calls in general saves bits on every teacher, so to account for this general skill, we subtract the mean of $M$ over all teachers,
+\begin{equation}
+  \label{eq:score}
+  s_T(M) = \Delta_T(M) - \frac{1}{K}\sum_{T' \in \mathcal{T}} \Delta_{T'}(M).
+\end{equation}
+The student of Opus 4.7 saves $\caseS{}$ bits per character on Opus 4.7 and $\caseSMean{}$ on average over the \teacherModels{} teachers, which gives $s_T(M) = \caseS{} - \caseSMean{} = \caseScore{}$. Its score is highest for Opus 4.7 and negative for all four OpenAI teachers, as expected if the student has learned the choices of its teacher.
+
+\paragraph{From scores to a $p$-value.} Once we train students for all teachers, we use our calibration students to pick the teachers for the test. A teacher $T \in \mathcal{T}_c$ enters the selected set $\mathcal{S}_c$ if each of its calibration students $B$ scores the highest on $T$, with a $p$-value of at most $\alpha$,
+\begin{equation}
+  \label{eq:cal}
+  \begin{gathered}
+    s_T(B) = \max_{T' \in \mathcal{T}} s_{T'}(B) \quad\text{and}\\
+    \Pr_{R}\bigl[s_T(R) \ge s_T(B)\bigr] \le \alpha.
+  \end{gathered}
+\end{equation}
+We also exclude a teacher $T$ if any model released before $T$ by a company that a public report accuses of distillation has a $p$-value of at most \strictThreshold{} on $T$, since such a model cannot have trained on the outputs of $T$. This selection keeps \selectedTeachers{} of the \teacherModels{} teachers, \selectedAnthropic{} from Anthropic and \selectedOpenAI{} from OpenAI (\cref{tab:teachers}).
+
+Both $p$-values, in \cref{eq:setup} and \cref{eq:cal}, are computed in the same way. Let $f$ be the test statistic ($v_c$ or $s_T$), and let $\mu_f$ and $\sigma_f$ be its sample mean and sample standard deviation over the $m = |\mathcal{R}_c|$ reference models. Assuming that under the null hypothesis $f(M)$ and these $m$ values are i.i.d.\ normal, the $p$-value is
+\begin{equation}
+  \label{eq:pvalue}
+  \Pr_{R}\bigl[f(R) \ge f(M)\bigr] = \Pr\Bigl[t_{m-1} \ge \frac{f(M) - \mu_f}{\sigma_f\sqrt{1 + 1/m}}\Bigr],
+\end{equation}
+where $t_{m-1}$ follows Student's $t$ distribution with $m-1$ degrees of freedom. The student of Opus 4.7 has $v_c(M) = \exValue{}$ for Anthropic, against $\mu_f = \workedMean{}$ and $\sigma_f = \workedSD{}$ over the \refModelsAnthropic{} reference models, which gives $t = \exT{}$ and a $p$-value of $\exP{} \le \alpha$, so it is Claude-like.
+
+We froze the weights, the selected teachers and the threshold before the held-out students (\cref{sec:known}) were scored. We use \refModelsAnthropic{} reference models for Anthropic and \refModelsOpenAI{} for OpenAI, and \cref{sec:refsets} gives their history.
+
+\budgetend
+
+% Sources and notes, in the order of the text. Each quote opens the sentence or line that the note below it followed.
+% "Within a seed all students see the"
+%   seeds: experiments/replicates/README.md, lines 15 to 17; dose 110,000 within a 2% band: same file, line 17, and dashboard/archive/case-file/accusations/tau3-group-plan-2026-11-05.md, line 36
+% "The reference models are open-weight models with"
+%   no size rule: experiments/clean-test/README.md, Experiment (set B is that list less the models PR #530 refuses)
+% "We also exclude a teacher $T$ if"
+%   reason: experiments/record/PREDICTIONS.md, line 494 ("They cannot have trained on v.")
+% "\le \alpha$, so it is named for"
+%   freeze: git tag score-of-record-2026-11-16 (src/distill/STATUS.md, line 3); version 2 reads: sec:limitations

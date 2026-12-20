@@ -1,0 +1,300 @@
+% Paper: github.com/mithils3/icml-distillation-paper, commit e6af8547923937d10f8f06a748c4d1c25d8d127d, numbers.tex then numbers-extra.tex, verbatim.
+\newcommand{\namedStudents}{15}
+\newcommand{\studentsTotal}{17}
+\newcommand{\namedActions}{13}
+\newcommand{\actionsTotal}{13}
+\newcommand{\namedNoFilter}{12}
+\newcommand{\wrongCompany}{0}
+\newcommand{\pOpusFourFive}{\ensuremath{7.70\times10^{-3}}}
+\newcommand{\nullCalls}{66}
+\newcommand{\nullFalseAlarms}{0}
+\newcommand{\nullExpected}{0.825}
+\newcommand{\singleBenchCalls}{82}
+\newcommand{\smallestNullP}{\ensuremath{1.78\times10^{-2}}}
+\newcommand{\nullUpperCalls}{0.054}
+\newcommand{\nullUpperModels}{0.148}
+\newcommand{\refModelsAnthropic}{19}
+\newcommand{\refModelsOpenAI}{17}
+\newcommand{\refModelsTotal}{23}
+\newcommand{\rawatRefLossNamed}{11}
+\newcommand{\rawatRefLossUnrelated}{9}
+\newcommand{\rawatRefLossRecord}{0}
+\newcommand{\weightedBitsRecord}{12}
+\newcommand{\weightedBitsUnrelated}{0}
+\newcommand{\plainBitsNamed}{13}
+\newcommand{\qwenNamedActions}{12}
+\newcommand{\graniteNamedActions}{13}
+\newcommand{\nemotronNamedActions}{12}
+\newcommand{\swapQwenNamed}{12}
+\newcommand{\swapGraniteNamed}{7}
+\newcommand{\swapNemotronNamed}{13}
+\newcommand{\pGLMAnthropic}{\ensuremath{2.34\times10^{-6}}}
+\newcommand{\pMiMoAnthropic}{\ensuremath{8.92\times10^{-5}}}
+\newcommand{\removalBound}{\ensuremath{1.83\times10^{-4}}}
+\newcommand{\rankFloorAnthropic}{\ensuremath{1.66\times10^{-2}}}
+\newcommand{\rankFloorOpenAI}{\ensuremath{2.31\times10^{-2}}}
+\newcommand{\strictNamed}{11}
+\newcommand{\releaseBeforeCross}{1}
+\newcommand{\releaseBeforeNoCross}{22}
+\newcommand{\releaseAfterCross}{4}
+\newcommand{\releaseAfterNoCross}{0}
+\newcommand{\releaseFisherP}{\ensuremath{2.85\times10^{-4}}}
+\newcommand{\workedValue}{0.0570}
+\newcommand{\workedMean}{\ensuremath{-0.0375}}
+\newcommand{\workedSD}{0.0344}
+\newcommand{\workedT}{2.6765}
+\newcommand{\exchangeCorr}{0.569}
+\newcommand{\namedFirstScoring}{6}
+\newcommand{\pShapiroTool}{\ensuremath{8.28\times10^{-3}}}
+\newcommand{\pShapiroCoding}{\ensuremath{3.66\times10^{-3}}}
+\newcommand{\crossAllNamed}{24}
+\newcommand{\crossGraniteNamed}{13}
+\newcommand{\crossNemotronNamed}{11}
+\newcommand{\commonMaskChange}{0.63}
+\newcommand{\sdRatioFable}{3.06}
+\newcommand{\removedNamedMax}{16}
+\newcommand{\removedFAMax}{1}
+\newcommand{\benchCorr}{0.225}
+\newcommand{\benchPairs}{16}
+\newcommand{\benchCorrLow}{\ensuremath{-0.30}}
+\newcommand{\benchCorrHigh}{0.65}
+\newcommand{\appTests}{29}
+\newcommand{\appWithP}{8}
+\newcommand{\appNoP}{21}
+\newcommand{\appCross}{4}
+\newcommand{\appNoRead}{16}
+\newcommand{\appDateRule}{5}
+\newcommand{\appAboveRef}{11}
+\newcommand{\appAboveRefOf}{12}
+\newcommand{\appBetweenCross}{3}
+\newcommand{\appBetweenTotal}{6}
+\newcommand{\appStudentGLMp}{\ensuremath{6.79\times10^{-2}}}
+\newcommand{\calibCommonNamed}{11}
+\newcommand{\pGptCalibAll}{\ensuremath{1.16\times10^{-2}}}
+\newcommand{\pGptCalibCommon}{\ensuremath{1.29\times10^{-2}}}
+\newcommand{\pOpusCalibAll}{\ensuremath{1.29\times10^{-2}}}
+\newcommand{\taskRunsTwelve}{39}
+\newcommand{\sweepLines}{13}
+\newcommand{\sweepLow}{\ensuremath{6.31\times10^{-3}}}
+\newcommand{\sweepHigh}{\ensuremath{2.24\times10^{-2}}}
+\newcommand{\sweepNamedLow}{11}
+\newcommand{\sweepRefMax}{1}
+\newcommand{\confirmNamedRight}{37}
+\newcommand{\confirmTested}{39}
+\newcommand{\confirmNamedWrong}{0}
+\newcommand{\confirmBootLow}{0.872}
+\newcommand{\confirmBootHigh}{1.0}
+\newcommand{\confirmTeachers}{13}
+\newcommand{\confirmAnthropicNamed}{19}
+\newcommand{\confirmAnthropicTested}{21}
+\newcommand{\confirmOpenAINamed}{18}
+\newcommand{\confirmOpenAITested}{18}
+\newcommand{\partBScored}{10}
+\newcommand{\partBNamed}{0}
+\newcommand{\partBUpper}{0.308}
+\newcommand{\partBToolTask}{9}
+\newcommand{\partBCoding}{1}
+\newcommand{\refSetSmallest}{9}
+\newcommand{\refSetLargest}{12}
+\newcommand{\pConfirmGptSeedThree}{\ensuremath{6.30\times10^{-3}}}
+\newcommand{\pConfirmGptSeedFour}{\ensuremath{2.12\times10^{-3}}}
+\newcommand{\pConfirmOpusSeedFive}{\ensuremath{6.65\times10^{-2}}}
+\newcommand{\pConfirmGptSeedFive}{\ensuremath{1.81\times10^{-3}}}
+\newcommand{\readRepeatReads}{3}
+\newcommand{\readRepeatRange}{\ensuremath{3.10\times10^{-2}}}
+\newcommand{\alphaThreshold}{\ensuremath{1.25\times10^{-2}}}
+\newcommand{\rawatRefLossWrong}{2}
+% Numbers that paper/numbers/numbers.tex on claude-vps does not have yet. Each line names its source in the distillation repo (origin/main).
+% Move them into numbers.tex and manifest.tsv there, then delete this file.
+\newcommand{\tauTasks}{97}          % dashboard/archive/case-file/accusations/tau3-group-plan-2026-11-05.md, section 1 (97 banking tasks)
+\newcommand{\tauTasksUsed}{77}      % same file, section 1 (run 0 with a tool call for all 13 sets)
+\newcommand{\trainTasks}{38}        % same file, section 1 (seed 20261029: 38 train)
+\newcommand{\heldTasks}{39}         % same file, section 1 (39 held out); experiments/record/PREDICTIONS.md, Nov 20 note (tasks 39)
+\newcommand{\runSets}{13}           % same file, section 1 table (13 sets of runs); PREDICTIONS.md, Nov 20 note (authors 13)
+\newcommand{\teacherModels}{10}     % experiments/record/machine/onewb/onewb.json, groups.T3.weights (10 teachers)
+\newcommand{\heldRuns}{507}         % tau3-group-plan, section 1 (39 tasks x 13 sets, run 0)
+\newcommand{\heldChars}{2{,}921{,}994} % experiments/record/PREDICTIONS.md, Nov 20 note (layout n_chars 2921994)
+\newcommand{\trialsPerTask}{4}      % tau3-group-plan, section 1 ("Runs per task: 4 for every author")
+\newcommand{\teachersTwoSets}{3}    % paper/plan/parts/a-front-to-method.tex, Benchmark paragraph (Opus 4.7, GPT-5.5, GPT-5.2 each have two sets)
+% Figure 1 counts the test at the 19 Anthropic and 17 OpenAI reference models: paper/numbers/ref19.json (its 13 students are \actionsTotal{}, 13 named is \namedActions{})
+\newcommand{\actionsNullCalls}{36}       % ref19.json fixed.references.normal.calls (19 Anthropic and 17 OpenAI reference models, each left out of its own null)
+\newcommand{\actionsNullFalseAlarms}{1}  % ref19.json fixed.references.normal.named (LFM2.5-24B-A2B for Anthropic, p 2.15e-3)
+\newcommand{\caseCallMinChars}{80}  % paper/figures/data/case-opus45.json, field rule (calls of 80 to 140 characters)
+\newcommand{\caseCallMaxChars}{140} % same field
+% The call of Figure 1: banking_knowledge/task_079, call 18, of Opus 4.7 (figures/data/case-opus47.json, made by extract_case.py of the distillation repo at ff15b05f, Delta job 25045987)
+\newcommand{\caseWeightFirst}{0.97}  % field w, the closing quote of the query (0.969805)
+\newcommand{\caseArgShare}{99\%}     % figures/data/compact-call.json: sum of w over the query value with its quotes / sum of w over the call (0.986)
+\newcommand{\caseCallPool}{15}        % compact-call.json n_calls
+\newcommand{\caseOwnStudents}{6}      % compact-call.json n_opus47_students
+\newcommand{\caseGPTStudents}{18}     % compact-call.json n_gpt_students
+% figures/data/weight-shares.json, from figures/data/weight_shares.py run on Delta (job 24994516) over the seed-1 weight students; known answer: call 22 weights equal case-opus45.json
+\newcommand{\fmtCharShare}{34\%}     % char_share_by_class.format 0.344
+\newcommand{\fmtWeightMin}{2\%}      % min over columns of weight_share_by_class.format 0.0189 (Opus 4.8)
+\newcommand{\fmtWeightMax}{4\%}      % max 0.0399 (Opus 4.5)
+\newcommand{\choiceWeightMin}{89\%}  % min over columns of name + value 0.890 (Opus 4.7)
+\newcommand{\choiceWeightMax}{96\%}  % max 0.965 (GPT-5.6 Sol)
+% The running example is the student of Opus 4.7 trained on its May set of runs (qwen__claude_opus_4_7_may_s2); it replaced the Opus 4.5 student on Dec 6, 2026.
+% experiments/record/machine/onewb/onewb.json, groups.T3, key qwen__claude_opus_4_7_may_s2 (the score of record, additive centring)
+\newcommand{\caseS}{0.607}      % S["Opus 4.7"] 0.606530
+\newcommand{\caseSMean}{0.084}  % mean of S over the 10 columns 0.083535
+\newcommand{\caseScore}{0.523}  % C["Opus 4.7"] 0.522995
+% paper/numbers/ref19.json, fig1.opener, key qwen__claude_opus_4_7_may_s2 (its baseline_mean and baseline_sd are the Opus 4.7 student's reference mean and sd at 19 models)
+\newcommand{\exValue}{0.184}    % value 0.183784
+\newcommand{\exT}{6.27}         % t 6.26756
+\newcommand{\exP}{\ensuremath{3.27\times10^{-6}}} % p_t 3.2730e-06
+% src/distill/scores/vt2.py, line 22 (LINE = 0.05 / 29 = 1.7241e-3, the threshold of each of the 29 public-model tests); the earlier-release rule of the calibration uses it (wbdrop.t3_gate)
+\newcommand{\strictThreshold}{\ensuremath{1.72\times10^{-3}}}
+% Heavy-tail check (appendix, sec:heavy-tail). Our score: experiments/checks/heavy-tail/machine/heavy-tail-record.json (ht_record.py, PR #580).
+% Log score: experiments/checks/heavy-tail/machine/heavy-tail-v3.json (src/distill/validate/heavy_tail.py at 84c258b78c). Rule: experiments/checks/heavy-tail/README.md, line 49.
+\newcommand{\htDf}{3}             % heavy-tail-v3.json df_t; ht_record.py p_t3 uses stats.t.sf(z, 3)
+\newcommand{\htCalN}{13}          % heavy-tail-record.json results.t3.seed2_v1.n
+\newcommand{\htFinalN}{39}        % heavy-tail-record.json results.t3.conf_v2.n
+\newcommand{\htRuleCal}{10}       % README.md line 49 (10 or more of 13)
+\newcommand{\htRuleFinal}{30}     % README.md line 49 (30 or more of 39)
+\newcommand{\htLogCalNorm}{13}    % heavy-tail-v3.json summary.record13.named_right_normal_v3
+\newcommand{\htLogCalT}{12}       % summary.record13.named_right_t3
+\newcommand{\htLogFinalNorm}{39}  % summary.partA39.named_right_normal_v3
+\newcommand{\htLogFinalT}{35}     % summary.partA39.named_right_t3
+\newcommand{\htLogWrong}{0}       % summary.record13.wrong_t3 and summary.partA39.wrong_t3
+\newcommand{\htLogRefNamed}{0}    % rule.refs_named_t3
+\newcommand{\htLogRefTests}{18}   % rows with set "reference" (9 models x 2 companies); README.md correction of Nov 28
+\newcommand{\htOurCalNorm}{12}    % heavy-tail-record.json results.rec.seed2_v1.right
+\newcommand{\htOurCalT}{9}        % results.t3.seed2_v1.right
+\newcommand{\htOurFinalNorm}{35}  % results.rec.conf_v2.right
+\newcommand{\htOurFinalT}{27}     % results.t3.conf_v2.right
+\newcommand{\htOurWrong}{0}       % results.t3.seed2_v1.wrong and results.t3.conf_v2.wrong
+\newcommand{\htOurRefNamed}{0}    % results.t3.refcalls_v1.named
+\newcommand{\htOurRefTests}{16}   % results.t3.refcalls_v1.n (9 Anthropic and 7 OpenAI, each left out of its own null)
+\newcommand{\htCaseT}{3.81}       % results.t3.seed2_v1 row qwen__claude_opus_4_5_s2, z_teacher 3.806601 (its p on t_{m-1} is \pOpusFourFive, results.rec.seed2_v1, 2.5938e-3)
+\newcommand{\htCasePT}{\ensuremath{1.59\times10^{-2}}} % same row, p_teacher 0.0159307
+\newcommand{\htCasePN}{\ensuremath{2.59\times10^{-3}}} % same row, p on t_{m-1} against the table's own reference set: results.rec.seed2_v1, 2.5938e-3 (scipy stats.t.sf(3.806601, 8) = 2.5938e-3, 8 = 9 Anthropic reference models minus 1)
+\newcommand{\htRefAnthropic}{9}  % heavy-tail-record.json ref_v1.Anthropic.n and ref_v2_solved.Anthropic.n (our score, seed2_v1 and conf_v2); heavy-tail-v3.json roster_v3 (log score, Nov 28 run)
+\newcommand{\htRefOpenAI}{7}     % heavy-tail-record.json ref_v1.OpenAI.n and ref_v2_solved.OpenAI.n; heavy-tail-v3.json roster_v3 (7 OpenAI)
+% The 30-day release rule: formal/Checker/Dec.lean line 13 (gapDays := 30); reason: dashboard/archive/public-dev/README.md line 364
+\newcommand{\releaseGapDays}{30}
+% experiments/checks/refs-release-rule/machine/refs-release-rule.json (distillation-stream PR #584), block sets.record (the 9 and 7 reference models)
+\newcommand{\relRefCallsNoRule}{36} % ref19.json fixed.release_rule.calls_no_rule; named_no_rule [LFM2.5-24B-A2B] (first sets: 16, none named)
+\newcommand{\relRefCallsRule}{13} % ref19.json fixed.release_rule.calls_rule; named_rule [LFM2.5-24B-A2B] (first sets: 5, none named)
+\newcommand{\relRefNoColAnthropic}{16} % ref19.json fixed.release_rule.no_column.Anthropic (first sets: 9 of 9)
+\newcommand{\relRefNoColOpenAI}{7} % ref19.json fixed.release_rule.no_column.OpenAI (first sets: 2 of 7)
+% Results (sec:known). Held-out students: experiments/confirmation/machine/confirm-v2.json, part_a.
+\newcommand{\trainTokens}{110{,}000} % experiments/replicates/README.md, Experiment ("the dose of 110,000 scored tokens")
+\newcommand{\confirmExactLow}{0.827} % exact (Clopper-Pearson) 95% interval for \confirmNamedRight of \confirmTested (ref19.json fixed.confirm, 37 of 39): scipy beta.ppf(0.025, 37, 3) = 0.8268
+\newcommand{\confirmExactHigh}{0.994} % beta.ppf(0.975, 38, 2) = 0.9937
+\newcommand{\confirmRuleRight}{31}    % part_a.summary.rule ("31 or more of 39 right, 0 wrong"); part_a.summary.pass true
+\newcommand{\confirmVOneRight}{36}    % experiments/confirmation/machine/confirm.json part_a.summary.named_right (version 1, reads frozen Nov 16)
+\newcommand{\confirmStrictNamed}{30} % ref19.json fixed.seed345.normal.rows with right and p <= 0.05/29: 30; 0 wrong (first sets: 24, confirm-v2.json)
+% Calibration students at the stricter threshold: experiments/record/machine/t3only/final.json
+\newcommand{\strictNamedTau}{10} % ref19.json fixed.seed2.normal.rows with right and p <= 0.05/29: 10; 0 wrong (first sets: 8, final.json counts_t3["0.00172"].ka_right)
+% Repeat training runs: experiments/replicates/pairs-final.tsv (20 rows); rule: experiments/replicates/README.md, Pass rule
+\newcommand{\replRuns}{20}            % rows of pairs-final.tsv (5 x 4 ordered seed pairs)
+\newcommand{\replRuleRuns}{18}        % README.md Pass rule ("18 or more of the 20 runs")
+\newcommand{\replRuleMin}{11}         % README.md Pass rule ("name 11 or more of 13 students")
+\newcommand{\replRunsMet}{11}         % rows with named_right_of_13 >= 11
+\newcommand{\replMedian}{11}          % median of named_right_of_13
+\newcommand{\replMin}{7}              % min of named_right_of_13 (weights 4, tested 2)
+\newcommand{\replMax}{12}             % max of named_right_of_13
+\newcommand{\replCalMin}{5}           % min of calibrated_count (weights seed 5)
+\newcommand{\replCalMax}{8}           % max of calibrated_count (weights seed 2, tested 1 and 3)
+% Leave-one-out reference tests and Part B: exact two-sided 95% upper bounds, 1 - 0.025^(1/n), the same form as \partBUpper
+\newcommand{\refLooExpected}{0.45} % \actionsNullCalls x 0.0125 = 36 x 0.0125
+\newcommand{\refLooUpper}{0.145} % 1 of \actionsNullCalls (36): exact two-sided 95% upper bound, scipy beta.ppf(0.975, 2, 35) = 0.1453
+\newcommand{\partBToolUpper}{0.336}   % 0 of \partBToolTask (9): 1 - 0.025^(1/9) = 0.3363
+% Controls and Robustness (sec:controls). Evidence at distillation-stream origin/main 14e0e50e2.
+% Rank floor and tail shape: experiments/checks/machine/tail-shape.json
+\newcommand{\rankFloorTauAnthropic}{0.05} % 1/(19+1), m = \refModelsAnthropic (first sets: 0.10 = 1/(9+1), tail-shape.json)
+\newcommand{\rankFloorTauOpenAI}{0.056} % 1/(17+1) = 0.0556, m = \refModelsOpenAI (first sets: 0.125)
+\newcommand{\rankNamedCal}{0}              % counts.students.T3.named_rank_at_1_25e_2 (of tested 13)
+% experiments/checks/heavy-tail/machine/heavy-tail-record.json, key above_all_refs (company value above every reference value of the teacher's company)
+\newcommand{\htAboveAllCal}{13}      % above_all_refs.seed2_v1
+\newcommand{\htAboveAllFinal}{39}    % above_all_refs.conf_v2
+% Placebo stop: experiments/record/machine/onewb/onewb.json, columns["T3/Fable 5"] and columns["T3/Opus 4.8"]
+\newcommand{\placeboFableStudentP}{\ensuremath{8.48\times10^{-8}}}    % columns["T3/Fable 5"].known_answer.students[0].p 8.4844e-08 (qwen__claude_fable_5_s2)
+\newcommand{\placeboFableDeepSeekP}{\ensuremath{4.56\times10^{-4}}}   % columns["T3/Fable 5"].placebo["DeepSeek-V4-Flash"].p 4.5586e-4
+\newcommand{\placeboFableMiniMaxP}{\ensuremath{1.15\times10^{-3}}}    % columns["T3/Fable 5"].placebo.mm27.p 1.1535e-3 (MiniMax-M2.7)
+\newcommand{\placeboOpusEightDeepSeekP}{\ensuremath{1.04\times10^{-2}}} % columns["T3/Opus 4.8"].placebo["DeepSeek-V4-Flash"].p 1.0367e-2
+\newcommand{\placeboOpusEightMiniMaxP}{\ensuremath{4.50\times10^{-3}}}  % columns["T3/Opus 4.8"].placebo.mm27.p 4.5049e-3
+% Second null: experiments/record/machine/second-null-record/second.json and second.txt; rule experiments/checks/second-null/README.md
+\newcommand{\secondNullModels}{5}    % second.json placebo (5 models); README section "Placebo models"
+\newcommand{\secondNullDf}{4}        % README section "Rule" (five models leave 4 degrees of freedom)
+\newcommand{\secondNullSigmaStrict}{6.79} % README section "Score of record version", Power: 6.20 x sqrt(1 + 1/5) = 6.79 at 1.72e-3 (scipy t.ppf(1-0.00172, 4) = 6.2009)
+\newcommand{\secondNullBothAlpha}{6} % count of second.json students with first <= 0.0125 and second <= 0.0125 (13 students)
+\newcommand{\secondNullAnthropicAlpha}{1} % the same count over the 7 students with lab Anthropic (qwen__claude_opus_5_s2)
+\newcommand{\secondNullAnthropicN}{7}     % students with lab Anthropic
+\newcommand{\secondNullOpenAIAlpha}{5}    % the same count over the 6 students with lab OpenAI
+\newcommand{\secondNullOpenAIN}{6}        % students with lab OpenAI
+\newcommand{\secondNullBothStrict}{1}     % second.txt last line: "students at or below 0.00172 against both nulls: 1 of 13"
+\newcommand{\secondNullExampleP}{\ensuremath{3.35\times10^{-2}}} % second.json students[qwen__claude_opus_4_7_may_s2].second 0.0335
+% Students: src/distill/train/train.py, line 11 (all weights, learning rate 1e-5, 8-bit AdamW) and line 301 (one pass)
+\newcommand{\learningRate}{\ensuremath{10^{-5}}}
+% Reference models: src/distill/scores/vt2.py, line 25 (MIN_PARAMS_B = 20.0); formal/Checker/Dec.lean (smallest reference model 20e9 parameters, docs/decisions.md row 2026-12-08 "The decision rules of the record")
+\newcommand{\refMinParams}{20}
+% Limitations: docs/decisions.md, row 2026-12-08 "The history of the naming line", item (2): 0.05/4, "0.05 over the 4 companies"; src/distill/scores/wbdrop.py, line 27
+\newcommand{\alphaCompanies}{4}
+% Calibration students of Opus 4.5 and Opus 4.6 named for Anthropic: experiments/record/machine/t3only/final.json, counts_t3.ka_named
+% (holds qwen__claude_opus_4_5_s2 and qwen__claude_opus_4_6_s2); experiments/record/results.tsv has one student of each teacher, lines 17 and 19, named yes
+\newcommand{\oldOpusNamed}{2}
+\newcommand{\oldOpusStudents}{2}
+% The map under the 30-day release rule, Anthropic: paper/figures/refmap.json at distillation-stream 7d67914a6, counts.fixed_r7.Anthropic.china_named and .china
+\newcommand{\mapRuleChinaNamed}{13}
+\newcommand{\mapRuleChinaTested}{25}
+
+% Reference sets after Dec 13, 2026 (docs/decisions.md, row 2026-12-13 "The paper uses the reference models of the site"): paper/numbers/ref19.json (copy: figures/data/ref19.json)
+\newcommand{\recordRefAnthropic}{9} % ref19.json record.sets.Anthropic.n (the first reference sets, frozen Nov 16)
+\newcommand{\recordRefOpenAI}{7}    % ref19.json record.sets.OpenAI.n
+\newcommand{\recordRefCalls}{16}    % ref19.json record.references.normal.calls (leave-one-out tests on the first sets)
+\newcommand{\confirmRecordRight}{35} % ref19.json record.confirm.named_right (= confirm-v2.json part_a.summary.named_right)
+\newcommand{\refLooNamedP}{\ensuremath{2.15\times10^{-3}}} % ref19.json fig1.reference_tests, LFM2.5-24B-A2B for Anthropic, p 0.0021452
+\newcommand{\pConfirmOpusSixSeedFour}{\ensuremath{1.57\times10^{-2}}} % ref19.json fixed.confirm.p["qwen__claude_opus_4_6_s4"] 0.015676
+\newcommand{\pOpusSevenHeldMin}{2.70\times10^{-7}} % ref19.json fixed.confirm.p["qwen__claude_opus_4_7_aug_s3"] 2.7019e-07
+\newcommand{\pOpusSevenHeldMax}{5.51\times10^{-5}} % ref19.json fixed.confirm.p["qwen__claude_opus_4_7_may_s3"] 5.5098e-05
+\newcommand{\tThreeCalNew}{10}      % ref19.json fixed.seed2.t3.right (wrong 0)
+\newcommand{\tThreeFinalNew}{30}    % ref19.json fixed.seed345.t3.right (wrong 0)
+\newcommand{\tThreeRefNamedNew}{0}  % ref19.json fixed.references.t3.named (of 36 calls)
+\newcommand{\caseScoreLater}{0.513} % ref19.json fig1.opener.C_site["Opus 4.7"] 0.513482 (the later read; the chain 0.607 - 0.084 = 0.523 is the first read, distillation-stream PR #1011)
+
+% Baselines on the calibration students (Results). All on the first reference sets (9 Anthropic, 7 OpenAI), where our test names \weightedBitsRecord{} of 13 and 0 of 16
+% Rawat et al.: experiments/baseline/README.md, "Result of the comparison (Nov 16, 2026)"; its other counts are \rawatRefLossNamed, \rawatRefLossWrong, \rawatRefLossUnrelated and \rawatRefLossRecord
+% ATLAS: experiments/baseline-atlas/machine/report.json (all closed commands), report-common.json (commands that closed in every model), counts.seed_2
+\newcommand{\atlasOwnRight}{12}      % report.json their_rule_right
+\newcommand{\atlasOwnWrong}{1}       % report.json their_rule_wrong
+\newcommand{\atlasOurRight}{0}       % report.json our_rule_right (wrong 0)
+\newcommand{\atlasCommonRight}{6}    % report-common.json our_rule_right (wrong 0)
+\newcommand{\atlasUnrelated}{18}     % 9 reference and 9 later models, unrelated.named [] in both files
+% SCOUT: experiments/baseline-scout/machine/scout.json, summary
+\newcommand{\scoutRight}{12}         % student.named_right
+\newcommand{\scoutWrong}{1}          % student.named_wrong (the student of Opus 4.8)
+\newcommand{\scoutCommonRight}{13}   % scout-common.json student.named_right (wrong 0; all 9 reference models named)
+\newcommand{\baseUnrelated}{9}       % scout.json and scout-common.json reference.n and reference.named; rawat-v4.json unrelated.Anthropic
+\newcommand{\scoutRefNamed}{7}       % reference.calls_named
+\newcommand{\scoutRefCalls}{16}      % reference.calls_n
+% Held-out students as a rate with its 95% intervals (ref19.json fixed.confirm, 37 of 39: 0.94872; the bounds of \confirmExactLow, \confirmExactHigh, \confirmBootLow and \confirmBootHigh in percent)
+\newcommand{\confirmRate}{94.9\%}
+\newcommand{\confirmCI}{[82.7\%, 99.4\%]}
+\newcommand{\confirmBootCI}{[87.2\%, 100\%]}
+% Held-out students by selected and other teachers, and leave-one-out tests by company (ref19.json fixed.seed345.normal.rows, fixed.calibrated, fig1.reference_tests)
+\newcommand{\heldSelAnthropic}{12}   % all named
+\newcommand{\heldOtherNamed}{7}
+\newcommand{\heldOtherTested}{9}     % Opus 4.5, Opus 4.6, Fable 5; every OpenAI teacher is selected
+\newcommand{\heldSelAll}{30}         % all named
+\newcommand{\looAnthropicNamed}{1}
+\newcommand{\looOpenAINamed}{0}
+% Map figure, labs outside China in 2026: every model drawn, with the reference and excluded models (figures/figure-10/build-merged.py from dist-anthropic.json: other 1 of 14, reference 1 of 10, excluded 2 of 19)
+\newcommand{\mergedOutNamed}{4}
+\newcommand{\mergedOutTested}{43}
+% Selected teachers: ref19.json fixed.calibrated (Opus 4.7, 4.8, 5; GPT-5.2, 5.4, 5.5, 5.6 Sol)
+\newcommand{\selectedTeachers}{7}
+\newcommand{\selectedAnthropic}{3}
+\newcommand{\selectedOpenAI}{4}
+% Public models released after Claude Opus 4.7 (2026-04-16, tables/tab_teachers.tex): rows of figures/data/dist-anthropic.json with released > 2026-04-16
+\newcommand{\postOpusChinaNamed}{17}
+\newcommand{\postOpusChinaTested}{27}
+\newcommand{\postOpusOutNamed}{4}
+\newcommand{\postOpusOutTested}{25}
+% The same models with one per generation, the newest (asserted in figures/figure-10/build-public.py)
+\newcommand{\postOpusChinaGenNamed}{10}
+\newcommand{\postOpusOutGenNamed}{4}
+\newcommand{\postOpusGenTested}{19}
+% Other labs after Opus 4.7 without the starred models (asserted in figures/figure-10/build-public.py)
+\newcommand{\postOpusOutPlainNamed}{2}
+\newcommand{\postOpusOutPlainTested}{12}

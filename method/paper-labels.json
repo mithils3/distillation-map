@@ -1,0 +1,55 @@
+{
+ "_comment": "commit e6af8547923937d10f8f06a748c4d1c25d8d127d, build/main.aux of the paper compiled with latexmk -pdf: section, figure, table and equation numbers, and the author-year text of each citation used",
+ "labels": {
+  "eq:bits": "2",
+  "eq:bits@cref": "[equation][2][]2",
+  "eq:cal": "6",
+  "eq:cal@cref": "[equation][6][]6",
+  "eq:pvalue": "7",
+  "eq:pvalue@cref": "[equation][7][]7",
+  "eq:saved": "4",
+  "eq:saved@cref": "[equation][4][]4",
+  "eq:score": "5",
+  "eq:score@cref": "[equation][5][]5",
+  "eq:setup": "1",
+  "eq:setup@cref": "[equation][1][]1",
+  "eq:weights": "3",
+  "eq:weights@cref": "[equation][3][]3",
+  "fig:map": "2",
+  "fig:overview": "1",
+  "fig:weights": "3",
+  "sec:appendix": "A",
+  "sec:controls": "7",
+  "sec:known": "5",
+  "sec:limitations": "8",
+  "sec:method": "4",
+  "sec:refsets": "A",
+  "sec:release-refs": "A.2",
+  "sec:setup": "3",
+  "sec:students": "5",
+  "tab:refs": "4",
+  "tab:teachers": "3"
+ },
+ "cites": {
+  "shi2026tauknowledge": [
+   "Shi et al.",
+   "2026"
+  ],
+  "qwen3.5": [
+   "Qwen Team",
+   "2026e"
+  ],
+  "anthropic2026opus47": [
+   "Anthropic",
+   "2026e"
+  ],
+  "loshchilov2019adamw": [
+   "Loshchilov & Hutter",
+   "2019"
+  ],
+  "dettmers2022bit": [
+   "Dettmers et al.",
+   "2022"
+  ]
+ }
+}
